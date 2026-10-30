@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "title": "候鸟迁徙生境体检演示框架",
+    "status": "framework_with_pending_evidence",
+    "note": "指标数值、观测日期和来源链接待人工补充；当前文件只定义接口和示范节点，不代表正式生境评价。",
+    "metricScale": "1-5，数值越高表示该指标在当前叙事中的相对强度",
+    "recommendedSources": [
+      "国家林业和草原局及保护区年度监测报告",
+      "黄河三角洲国家级自然保护区公开资料",
+      "中国观鸟记录中心 BirdReport",
+      "JRC Global Surface Water / Copernicus Data Space"
+    ]
+  },
+  "birds": {
+    "YR-C009": {
+      "intro": "跟随东方白鹳，从包头黄河经三门峡到黄河三角洲，观察迁徙链上的停歇生境。指标与证据卡待核验。",
+      "siteIds": ["w06", "w09", "w13"],
+      "sites": {
+        "w06": {
+          "metrics": {
+            "water": { "value": null, "protectedValue": null, "status": "pending", "note": "待补水面/浅滩指标来源" },
+            "pressure": { "value": null, "protectedValue": null, "status": "pending", "note": "待补人类干扰记录" },
+            "corridor": { "value": null, "protectedValue": null, "status": "pending", "note": "待补时序观测证据" }
+          },
+          "evidence": []
+        },
+        "w09": {
+          "metrics": {
+            "water": { "value": null, "protectedValue": null, "status": "pending", "note": "待补库区水面与浅滩资料" },
+            "pressure": { "value": null, "protectedValue": null, "status": "pending", "note": "待补保护区监测资料" },
+            "corridor": { "value": null, "protectedValue": null, "status": "pending", "note": "待补春秋过境记录" }
+          },
+          "evidence": []
+        },
+        "w13": {
+          "metrics": {
+            "water": { "value": null, "protectedValue": null, "status": "pending", "note": "待补河口潮滩/浅水资料" },
+            "pressure": { "value": null, "protectedValue": null, "status": "pending", "note": "待补围垦、干扰或巡护资料" },
+            "corridor": { "value": null, "protectedValue": null, "status": "pending", "note": "待补迁徙停歇时间序列" }
+          },
+          "evidence": []
+        }
+      }
+    }
+  }
+}

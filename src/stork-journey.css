@@ -1,0 +1,44 @@
+@media (min-width: 901px) {
+  .map-stage.journey-mode.journey-follow-locked.stork-journey-camera > .journey-camera-surface { contain: layout style; overflow: visible; }
+  .map-stage.journey-mode.journey-follow-locked.stork-journey-camera #map { overflow: visible; }
+  .map-stage.stork-journey-camera .stork-zone-fill-active { transition: none; }
+  .map-stage.stork-journey-camera .journey-zone-trace { stroke: var(--gold); filter: drop-shadow(0 0 3px rgba(178, 138, 80, .45)); }
+  .map-stage.stork-journey-camera .journey-zone-fill.is-revealed { filter: drop-shadow(0 0 3px rgba(178, 138, 80, .22)); }
+  .map-stage.stork-journey-camera .journey-zone-pulse > span { border-color: rgba(178, 138, 80, .9); }
+  .map-stage.stork-journey-camera .journey-zone-pulse > i { border-color: rgba(255, 241, 208, .96); }
+  .map-stage.stork-journey-camera .journey-zone-map-label span { width: max-content; transition: none; }
+  .map-stage.stork-journey-camera .journey-zone-map-label.is-visible span { transform: translate(calc(-50% + var(--zone-label-dx, 0px)), calc(-50% + var(--zone-label-dy, 0px))) rotate(calc(0deg - var(--journey-rotation, 0deg))); }
+  .journey-bird-marker > .stork-bird {
+    transform: scale(var(--stork-scale, 1));
+    transform-origin: 35px 35px;
+    pointer-events: none;
+  }
+  .journey-bird-marker .stork-bird .stork-pose {
+    opacity: 0;
+    width: 70px;
+    height: 70px;
+    transform: none;
+    filter: drop-shadow(0 2px 2px rgba(34, 65, 60, .19));
+    transition: opacity 280ms ease-out;
+  }
+  .journey-bird-marker .stork-bird .stork-pose[data-pose="resident"],
+  .journey-bird-marker .stork-bird .stork-pose[data-pose="stopover"] {
+    transform: translateY(-30.6px);
+  }
+  .journey-bird-marker .stork-bird .stork-pose.is-active { opacity: 1; }
+  .journey-bird-marker .stork-bird .stork-flight-trail {
+    opacity: 0;
+    transform: rotate(calc(var(--journey-bearing) * -1));
+    transform-origin: 31px 4px;
+    transition: opacity 250ms ease-out;
+  }
+  .journey-bird-marker .stork-bird[data-pose="flight"][data-motion="playing"] .stork-flight-trail { opacity: .5; }
+  .journey-bird-marker .stork-bird.is-instant .stork-pose { transition: none; }
+  .journey-node-label.stork-node-label span { transform-origin: 0 0; }
+  .journey-node-label.stork-node-label.is-left span { transform: scale(var(--stork-scale, 1)) translate(calc(-100% - 28px), -50%); }
+  .journey-node-label.stork-node-label.is-right span { transform: scale(var(--stork-scale, 1)) translate(28px, -50%); }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  .journey-bird-marker .stork-bird .stork-pose,
+  .journey-bird-marker .stork-bird .stork-flight-trail { transition: none; }
+}

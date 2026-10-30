@@ -1,0 +1,49 @@
+{
+  "crs": "EPSG:4326",
+  "bounds": [
+    95.87703717901591,
+    32.160770655545,
+    119.06564329049041,
+    41.86027947891739
+  ],
+  "size": [
+    1546,
+    647
+  ],
+  "layers": {
+    "terrain-relief.png": {
+      "inputs": [
+        "地图基本底图数据\\DEM\\黄河流域输出\\DEM_黄河流域_1.5km_WGS84.tif"
+      ],
+      "method": "hypsometric tint, multidirectional hillshade, multiscale local relief",
+      "cartographic_parameters": {
+        "primary_light": {
+          "azimuth": 315,
+          "altitude": 38,
+          "weight": 0.72
+        },
+        "fill_light": {
+          "azimuth": 45,
+          "altitude": 52,
+          "weight": 0.28
+        },
+        "local_relief_sigma_pixels": 7
+      }
+    },
+    "riparian-influence.png": {
+      "inputs": [
+        "public\\data\\rivers-major.geojson",
+        "public\\data\\lakes-major.geojson"
+      ],
+      "method": "distance fade from rasterized mapped rivers and lakes",
+      "meaning": "cartographic river-near emphasis; not a regulatory buffer or migration corridor"
+    },
+    "terrain-context.png": {
+      "inputs": [
+        "地图基本底图数据\\DEM\\DEM_90m_Copernicus_32-44N_90-120E.tif"
+      ],
+      "method": "percentile-scaled regional relief, multidirectional hillshade, warm-stone neutral palette",
+      "meaning": "visual terrain context; high relief is not encoded as water-blue"
+    }
+  }
+}

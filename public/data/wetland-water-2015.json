@@ -1,0 +1,196 @@
+{
+  "title": "2015年中国30 m分辨率沼泽湿地空间分布数据集 · 黄河流域分类概览",
+  "source": "地图基本底图数据\\研究区湿地\\2015年中国30m分辨率沼泽湿地空间分布数据集-数据实体\\2015年中国30 m分辨率沼泽湿地空间分布数据集-数据实体\\2015年中国30 m分辨率沼泽湿地空间分布数据集-数据实体.tif",
+  "scope": "public/data/basin.geojson · 黄河流域",
+  "crs": "EPSG:4326",
+  "resolution_degrees": 0.01,
+  "bounds": [
+    [
+      32.160770655545,
+      95.87703717901591
+    ],
+    [
+      41.860770655545004,
+      119.06564329049041
+    ]
+  ],
+  "nodata": 0,
+  "alpha": 190,
+  "classification_algorithm_version": "1.0.0",
+  "source_year_note": "湖泊面来自当前 HYDA 数据，分类栅格为 2015 年；湖泊边界优先，栅格只作为面内证据。",
+  "lake_priority": "current lake geometry and attributes take precedence over the 2015 raster",
+  "outside_lake_raster": {
+    "asset": "/data/wetland-water-2015-outside-lakes.png",
+    "scope": "basin pixels outside current lake polygons"
+  },
+  "lake_classification": {
+    "asset": "/data/lakes-classified-2015.geojson",
+    "minimum_valid_coverage": 0.1,
+    "pixel_inclusion": "pixel center within basin-clipped lake geometry",
+    "fallback_rule_version": "name-semantic-v1",
+    "fallback_rules": {
+      "reservoir_name": "name matches 水库 or ends with 库",
+      "saltwater_name": "name contains 盐湖, 盐池 or 盐田",
+      "default_lake": "all other names use 湖泊"
+    },
+    "summary": {
+      "total": 366,
+      "raster_dominant": 334,
+      "attribute_fallback": 32,
+      "class_counts": {
+        "1": 37,
+        "2": 31,
+        "3": 102,
+        "4": 1,
+        "5": 194,
+        "6": 0,
+        "7": 1,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0
+      },
+      "fallback_rule_counts": {
+        "reservoir_name": 6,
+        "saltwater_name": 0,
+        "default_lake": 26
+      },
+      "raster_insufficient_reason_counts": {
+        "no_valid_pixels": 22,
+        "coverage_below_10pct": 10,
+        "dominant_tie": 0
+      }
+    }
+  },
+  "categories": [
+    {
+      "value": 1,
+      "code": "12",
+      "name": "草本沼泽",
+      "color": "#7FA889",
+      "pixel_count": 17200,
+      "outside_lake_pixel_count": 16931,
+      "lake_count": 37
+    },
+    {
+      "value": 2,
+      "code": "14",
+      "name": "河流",
+      "color": "#4F8FA3",
+      "pixel_count": 4560,
+      "outside_lake_pixel_count": 3658,
+      "lake_count": 31
+    },
+    {
+      "value": 3,
+      "code": "13",
+      "name": "湖泊",
+      "color": "#315F87",
+      "pixel_count": 2238,
+      "outside_lake_pixel_count": 384,
+      "lake_count": 102
+    },
+    {
+      "value": 4,
+      "code": "11",
+      "name": "木本沼泽",
+      "color": "#5F876F",
+      "pixel_count": 50,
+      "outside_lake_pixel_count": 46,
+      "lake_count": 1
+    },
+    {
+      "value": 5,
+      "code": "31",
+      "name": "水库/坑塘",
+      "color": "#A98B5F",
+      "pixel_count": 2797,
+      "outside_lake_pixel_count": 1753,
+      "lake_count": 194
+    },
+    {
+      "value": 6,
+      "code": "32",
+      "name": "运河/水渠",
+      "color": "#B3945E",
+      "pixel_count": 280,
+      "outside_lake_pixel_count": 272,
+      "lake_count": 0
+    },
+    {
+      "value": 7,
+      "code": "22",
+      "name": "滨海草本沼泽",
+      "color": "#559A89",
+      "pixel_count": 39,
+      "outside_lake_pixel_count": 39,
+      "lake_count": 1
+    },
+    {
+      "value": 8,
+      "code": "21",
+      "name": "滨海木本沼泽",
+      "color": "#70AAA1",
+      "pixel_count": 0,
+      "outside_lake_pixel_count": 0,
+      "lake_count": 0
+    },
+    {
+      "value": 9,
+      "code": "34",
+      "name": "海水养殖池",
+      "color": "#A9819A",
+      "pixel_count": 202,
+      "outside_lake_pixel_count": 202,
+      "lake_count": 0
+    },
+    {
+      "value": 10,
+      "code": "25",
+      "name": "海滩",
+      "color": "#B1A387",
+      "pixel_count": 23,
+      "outside_lake_pixel_count": 23,
+      "lake_count": 0
+    },
+    {
+      "value": 11,
+      "code": "24",
+      "name": "河口水域",
+      "color": "#4B9785",
+      "pixel_count": 5,
+      "outside_lake_pixel_count": 3,
+      "lake_count": 0
+    },
+    {
+      "value": 12,
+      "code": "26",
+      "name": "浅海水域",
+      "color": "#5B7F9F",
+      "pixel_count": 25,
+      "outside_lake_pixel_count": 25,
+      "lake_count": 0
+    },
+    {
+      "value": 13,
+      "code": "23",
+      "name": "潟湖",
+      "color": "#73A4B9",
+      "pixel_count": 0,
+      "outside_lake_pixel_count": 0,
+      "lake_count": 0
+    },
+    {
+      "value": 14,
+      "code": "33",
+      "name": "盐田",
+      "color": "#99985F",
+      "pixel_count": 132,
+      "outside_lake_pixel_count": 132,
+      "lake_count": 0
+    }
+  ]
+}

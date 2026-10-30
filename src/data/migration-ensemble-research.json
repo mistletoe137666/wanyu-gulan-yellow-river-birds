@@ -1,0 +1,2284 @@
+{
+  "metadata": {
+    "title": "黄河流域候鸟群像 · 24 节气资料与点位转换底稿",
+    "version": "2.0.0",
+    "generatedAt": "2026-08-30",
+    "method": "公开物种账户、湿地网络资料和项目已有资料的广泛核对；点位是叙事性代表位置，不代表单只个体 GPS 轨迹。",
+    "statusModel": {
+      "phase": [
+        "arrival",
+        "stay",
+        "departure"
+      ],
+      "stayType": [
+        "stopover",
+        "breeding",
+        "wintering",
+        "resident"
+      ]
+    },
+    "termOrder": [
+      "立春",
+      "雨水",
+      "惊蛰",
+      "春分",
+      "清明",
+      "谷雨",
+      "立夏",
+      "小满",
+      "芒种",
+      "夏至",
+      "小暑",
+      "大暑",
+      "立秋",
+      "处暑",
+      "白露",
+      "秋分",
+      "寒露",
+      "霜降",
+      "立冬",
+      "小雪",
+      "大雪",
+      "冬至",
+      "小寒",
+      "大寒"
+    ]
+  },
+  "sharedSources": [
+    {
+      "id": "ramsar-china",
+      "title": "Ramsar Convention · China wetlands",
+      "url": "https://www.ramsar.org/country/china",
+      "kind": "wetland-network",
+      "note": "用于核对黄河下游及东亚湿地网络的区域背景。"
+    },
+    {
+      "id": "wetlands-international",
+      "title": "East Asian-Australasian Flyway Partnership",
+      "url": "https://www.eaaflyway.net/",
+      "kind": "flyway-context",
+      "note": "用于迁徙通道和湿地网络的区域性背景。"
+    },
+    {
+      "id": "movebank",
+      "title": "Movebank · Animal tracking data repository",
+      "url": "https://www.movebank.org/",
+      "kind": "tracking-repository",
+      "note": "用于确认公开追踪资料的可获得性；本项目不把未下载的轨迹当作节气点。"
+    },
+    {
+      "id": "china-flyway-action",
+      "title": "全国鸟类迁徙通道保护行动方案",
+      "url": "https://www.forestry.gov.cn/",
+      "kind": "china-policy",
+      "note": "用于中国迁徙通道和保护行动的政策背景。"
+    },
+    {
+      "id": "birdlife-datazone",
+      "title": "BirdLife International · DataZone",
+      "url": "https://datazone.birdlife.org/",
+      "kind": "species-account",
+      "note": "用于交叉查看全球分布范围、种群趋势和保护状态；页面资料按物种和地区持续更新。"
+    },
+    {
+      "id": "iucn-red-list",
+      "title": "IUCN Red List of Threatened Species",
+      "url": "https://www.iucnredlist.org/",
+      "kind": "species-account",
+      "note": "用于核对物种全球受胁等级和分布概况，不将等级直接等同于黄河流域内的局部数量。"
+    },
+    {
+      "id": "cornell-ebird",
+      "title": "Cornell Lab · eBird",
+      "url": "https://ebird.org/",
+      "kind": "species-account",
+      "note": "用于参考观鸟记录、季节分布和迁徙时间的公开观察线索；不把单条观察记录当作种群估计。"
+    },
+    {
+      "id": "wetlands-international-wpe",
+      "title": "Wetlands International · Waterbird Population Estimates",
+      "url": "https://wpe.wetlands.org/",
+      "kind": "wetland-network",
+      "note": "用于水鸟种群与湿地网络的区域背景核对，辅助判断停歇、越冬湿地的重要性。"
+    },
+    {
+      "id": "china-coastal-waterbird-census",
+      "title": "China Coastal Waterbird Census · Avian Research",
+      "url": "https://doi.org/10.1186/s40657-015-0021-2",
+      "kind": "wetland-network",
+      "note": "中国沿海水鸟同步调查与重要湿地评估，用于核对黄河三角洲及渤海湾沿岸停歇背景。"
+    }
+  ],
+  "birds": [
+    {
+      "birdId": "YR-C001",
+      "name": "黑颈鹤",
+      "latin": "Grus nigricollis",
+      "breedingArea": "青藏高原（青海、西藏、四川若尔盖、甘肃）",
+      "stopoverArea": "青海湖、若尔盖及黄河上游高原湿地（春秋过境）",
+      "winteringArea": "云南纳帕海、拉市海、昭通大山包、贵州草海、西藏雅鲁藏布江中游",
+      "routeSummary": "东线：若尔盖→云贵高原；中线：青海→云南；西线：藏北→雅鲁藏布江",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "繁殖地、停歇地",
+      "annualWindow": "春季3月中下旬迁到繁殖地；秋季9月开始南迁，10月中旬到达越冬地",
+      "migrationDirections": {
+        "arrivalFrom": "南方",
+        "departureTo": "南方"
+      },
+      "stayType": "breeding",
+      "mappedWetlandIds": [
+        "w01",
+        "w15",
+        "w16",
+        "w17",
+        "w18"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "high",
+      "evidenceNote": "有卫星追踪和保护区监测资料，可信度高",
+      "sourceText": "西藏自治区人民政府、百度百科",
+      "sourceFile": "中间八只鸟数据整理。.xlsx",
+      "sourceIds": [
+        "bow-YR-C001",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C001",
+          "title": "Birds of the World · 黑颈鹤",
+          "url": "https://birdsoftheworld.org/bow/species/blncra1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "西藏自治区人民政府、百度百科"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C002",
+      "name": "丹顶鹤",
+      "latin": "Grus japonensis",
+      "breedingArea": "黑龙江扎龙、内蒙古东部沼泽湿地",
+      "stopoverArea": "黄河三角洲、东平湖及渤海湾沿岸湿地",
+      "winteringArea": "江苏盐城、黄河三角洲湿地",
+      "routeSummary": "秋季由东北经辽东—渤海沿岸向黄河三角洲及华东南迁；春季北返",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "10—11月抵达黄河流域越冬，12—次年2月越冬，3—4月北返繁殖",
+      "migrationDirections": {
+        "arrivalFrom": "东北方",
+        "departureTo": "东北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w08",
+        "w09",
+        "w10",
+        "w11",
+        "w13"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "保护区长期同步监测，可信度高",
+      "sourceText": "黄河三角洲保护区调查报告",
+      "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
+      "sourceIds": [
+        "bow-YR-C002",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C002",
+          "title": "Birds of the World · 丹顶鹤",
+          "url": "https://birdsoftheworld.org/bow/species/reccra1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "黄河三角洲保护区调查报告"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C003",
+      "name": "白鹤",
+      "latin": "Grus leucogeranus",
+      "breedingArea": "俄罗斯西伯利亚北部苔原",
+      "stopoverArea": "内蒙古莫莫格、向海及黄河下游湿地",
+      "winteringArea": "鄱阳湖、长江中下游湿地",
+      "routeSummary": "秋季沿东亚通道，由西伯利亚向南经黄河流域南迁",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地",
+      "annualWindow": "9‑11月过境，12‑次年2月越冬，3‑4月北返",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "stopover",
+      "mappedWetlandIds": [
+        "w09",
+        "w10",
+        "w11",
+        "w12"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "high",
+      "evidenceNote": "黄河为关键停歇地，监测资料详实，可信度高",
+      "sourceText": "黄河流域鸟类分布公开监测资料",
+      "sourceFile": "小鸟.csv",
+      "sourceIds": [
+        "bow-YR-C003",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C003",
+          "title": "Birds of the World · 白鹤",
+          "url": "https://birdsoftheworld.org/bow/species/sibcra1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "黄河流域鸟类分布公开监测资料"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C004",
+      "name": "白枕鹤",
+      "latin": "Grus vipio",
+      "breedingArea": "蒙古高原、俄罗斯远东",
+      "stopoverArea": "黄河三角洲、三门峡至东平湖一线湿地",
+      "winteringArea": "黄河下游湿地、长江中下游湖区",
+      "routeSummary": "秋季由东北、蒙古向南迁徙，途经黄河湿地",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "9‑11月抵达，12‑次年2月越冬，3‑4月北返",
+      "migrationDirections": {
+        "arrivalFrom": "东北方",
+        "departureTo": "东北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w06",
+        "w11",
+        "w23"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "有保护区观测数据，可信度高",
+      "sourceText": "黄河流域鸟类分布公开监测资料",
+      "sourceFile": "小鸟.csv",
+      "sourceIds": [
+        "bow-YR-C004",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C004",
+          "title": "Birds of the World · 白枕鹤",
+          "url": "https://birdsoftheworld.org/bow/species/whncra1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "黄河流域鸟类分布公开监测资料"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C005",
+      "name": "灰鹤",
+      "latin": "Grus grus",
+      "breedingArea": "新疆北部、内蒙古、东北及西伯利亚中部",
+      "stopoverArea": "河套、黄河中下游浅滩及黄河三角洲",
+      "winteringArea": "黄河三角洲、长江中下游、云贵高原",
+      "routeSummary": "就近南北方向迁徙，秋季由北向南移动",
+      "routeNarrative": "黄河流域作为繁殖地或越冬地：从另一季节区域到达，完成季节活动后返回。",
+      "basinRole": "越冬地",
+      "annualWindow": "9月下旬—10月初离开繁殖地；10月中旬—11月到达越冬地；11月初至次年4月上旬在黄河三角洲越冬",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w03",
+        "w07",
+        "w08",
+        "w09",
+        "w10",
+        "w11",
+        "w15",
+        "w17",
+        "w18",
+        "w21",
+        "w23",
+        "w24"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "有保护区监测资料，可信度高",
+      "sourceText": "国家林业和草原局、百度百科",
+      "sourceFile": "中间八只鸟数据整理。.xlsx",
+      "sourceIds": [
+        "bow-YR-C005",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C005",
+          "title": "Birds of the World · 灰鹤",
+          "url": "https://birdsoftheworld.org/bow/species/comcra/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "国家林业和草原局、百度百科"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C007",
+      "name": "蓑羽鹤",
+      "latin": "Grus virgo",
+      "breedingArea": "新疆、宁夏、内蒙古等地",
+      "stopoverArea": "黄河三角洲及河套沿线湿地",
+      "winteringArea": "印度海滨",
+      "routeSummary": "独特环形迁徙：秋季由东北向西南，春季由西部返回",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地（黄河三角洲）",
+      "annualWindow": "秋季南迁越冬，春季北归繁衍；全程超过五千公里",
+      "migrationDirections": {
+        "arrivalFrom": "东北方",
+        "departureTo": "西南方"
+      },
+      "stayType": "stopover",
+      "mappedWetlandIds": [
+        "w05",
+        "w08"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "high",
+      "evidenceNote": "有卫星追踪研究，可信度高",
+      "sourceText": "央视网",
+      "sourceFile": "中间八只鸟数据整理。.xlsx",
+      "sourceIds": [
+        "bow-YR-C007",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C007",
+          "title": "Birds of the World · 蓑羽鹤",
+          "url": "https://birdsoftheworld.org/bow/species/demcra1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "央视网"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C008",
+      "name": "大鸨",
+      "latin": "Otis tarda",
+      "breedingArea": "内蒙古东部、黑龙江西部草原",
+      "stopoverArea": "河套、黄河中游农牧交错带与黄河三角洲",
+      "winteringArea": "河南长垣黄河滩、陕西山西交界黄河湿地",
+      "routeSummary": "秋季自蒙古高原向南沿黄河中游通道南迁",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "10月底—11月抵达黄河流域，11—次年3月上旬越冬，3月中下旬北返",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w03",
+        "w09",
+        "w10",
+        "w11",
+        "w23",
+        "w33"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "保护区实地监测，可信度高",
+      "sourceText": "国家林草局大鸨专项调查",
+      "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
+      "sourceIds": [
+        "bow-YR-C008",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C008",
+          "title": "Birds of the World · 大鸨",
+          "url": "https://birdsoftheworld.org/bow/species/grebus1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "国家林草局大鸨专项调查"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C009",
+      "name": "东方白鹳",
+      "latin": "Ciconia boyciana",
+      "breedingArea": "俄罗斯远东、中国东北（黑龙江、吉林）",
+      "stopoverArea": "黄河三角洲国家级自然保护区及黄河中下游浅滩",
+      "winteringArea": "江西鄱阳湖、湖南洞庭湖、安徽升金湖、江苏沿海、黄河三角洲",
+      "routeSummary": "春秋沿东亚迁飞通道往返，黄河三角洲是典型停歇与补给湿地",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地（黄河三角洲）",
+      "annualWindow": "9月末—10月初离开繁殖地；11月中下旬到达越冬地；春季3—5月返回",
+      "migrationDirections": {
+        "arrivalFrom": "东北方",
+        "departureTo": "西南方"
+      },
+      "stayType": "stopover",
+      "mappedWetlandIds": [
+        "w06",
+        "w08",
+        "w09",
+        "w10",
+        "w11",
+        "w13",
+        "w14",
+        "w25",
+        "w26",
+        "w30",
+        "w33",
+        "w34"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "high",
+      "evidenceNote": "有卫星追踪和保护区监测资料，可信度高",
+      "sourceText": "央视网",
+      "sourceFile": "中间八只鸟数据整理。.xlsx",
+      "sourceIds": [
+        "bow-YR-C009",
+        "china-coastal-waterbird-census",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C009",
+          "title": "Birds of the World · 东方白鹳",
+          "url": "https://birdsoftheworld.org/bow/species/oristo1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "央视网"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C010",
+      "name": "黑鹳",
+      "latin": "Ciconia nigra",
+      "breedingArea": "新疆、青海、甘肃、内蒙古、东北、华北等地",
+      "stopoverArea": "黄河上游河谷、晋陕峡谷与中游库区",
+      "winteringArea": "长江中下游、华南、西南及黄河中下游湿地",
+      "routeSummary": "秋季由北向南，春季由南向北",
+      "routeNarrative": "以黄河流域及周边河谷为全年活动范围，季节性移动不作为跨区迁徙路径。",
+      "basinRole": "繁殖地、停歇地、越冬地",
+      "annualWindow": "秋季9月下旬—10月初南迁；春季3月初—3月末到达繁殖地",
+      "migrationDirections": {
+        "arrivalFrom": "local",
+        "departureTo": "local"
+      },
+      "stayType": "resident",
+      "mappedWetlandIds": [
+        "w01",
+        "w02",
+        "w03",
+        "w04",
+        "w05",
+        "w06",
+        "w07",
+        "w08",
+        "w09",
+        "w10",
+        "w11",
+        "w13",
+        "w19",
+        "w20",
+        "w22",
+        "w24",
+        "w25",
+        "w26",
+        "w27",
+        "w30",
+        "w31",
+        "w32",
+        "w33",
+        "w34"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "有保护区监测资料，可信度高",
+      "sourceText": "百度百科、湿地科学期刊",
+      "sourceFile": "中间八只鸟数据整理。.xlsx",
+      "sourceIds": [
+        "bow-YR-C010",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C010",
+          "title": "Birds of the World · 黑鹳",
+          "url": "https://birdsoftheworld.org/bow/species/blasto1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "百度百科、湿地科学期刊"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C011",
+      "name": "青头潜鸭",
+      "latin": "Aythya baeri",
+      "breedingArea": "东北沼泽湿地、黑龙江流域",
+      "stopoverArea": "黄河三角洲、河南黄河湿地及华北湖泊",
+      "winteringArea": "长江中下游湖泊、部分黄河下游湿地",
+      "routeSummary": "秋季由东北向南迁徙，途经黄河中下游",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地",
+      "annualWindow": "9‑10月过境，11‑次年2月越冬，3‑4月北返",
+      "migrationDirections": {
+        "arrivalFrom": "东北方",
+        "departureTo": "东北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w05",
+        "w06",
+        "w09",
+        "w10",
+        "w11",
+        "w12",
+        "w14",
+        "w25",
+        "w26"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "generalized",
+      "evidenceNote": "种群稀少，监测样本有限，路线为概括性表达",
+      "sourceText": "黄河流域鸟类分布公开监测资料",
+      "sourceFile": "小鸟.csv",
+      "sourceIds": [
+        "bow-YR-C011",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C011",
+          "title": "Birds of the World · 青头潜鸭",
+          "url": "https://birdsoftheworld.org/bow/species/baepoc1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "黄河流域鸟类分布公开监测资料"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C012",
+      "name": "大天鹅",
+      "latin": "Cygnus cygnus",
+      "breedingArea": "西伯利亚北部、蒙古高原",
+      "stopoverArea": "黄河上游湖泊、河套湿地与黄河三角洲",
+      "winteringArea": "黄河湿地、长江中下游湖泊",
+      "routeSummary": "秋季由北方向南经华北、黄河流域南迁",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "9‑11月抵达，12‑次年2月越冬，3‑4月北返",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w01",
+        "w02",
+        "w03",
+        "w04",
+        "w05",
+        "w06",
+        "w07",
+        "w08",
+        "w09",
+        "w10",
+        "w11",
+        "w12",
+        "w13",
+        "w14",
+        "w16",
+        "w19",
+        "w20",
+        "w21",
+        "w22",
+        "w23",
+        "w24",
+        "w25",
+        "w26",
+        "w28",
+        "w29",
+        "w30",
+        "w31",
+        "w34"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "有湿地保护区长期监测，可信度高",
+      "sourceText": "黄河流域鸟类分布公开监测资料",
+      "sourceFile": "小鸟.csv",
+      "sourceIds": [
+        "bow-YR-C012",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C012",
+          "title": "Birds of the World · 大天鹅",
+          "url": "https://birdsoftheworld.org/bow/species/whoswa/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "黄河流域鸟类分布公开监测资料"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C014",
+      "name": "小天鹅",
+      "latin": "Cygnus columbianus",
+      "breedingArea": "西伯利亚苔原带",
+      "stopoverArea": "黄河三角洲、黄河中下游库区及华北湖泊",
+      "winteringArea": "黄河中下游湿地、长江中下游湖泊",
+      "routeSummary": "秋季自东北、西伯利亚向南迁徙，途经黄河流域",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "9‑11月到达，12‑次年2月越冬，3‑4月北迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w04",
+        "w09",
+        "w10",
+        "w11",
+        "w12",
+        "w13",
+        "w14",
+        "w24",
+        "w27",
+        "w33"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "保护区观测记录丰富，可信度高",
+      "sourceText": "黄河流域鸟类分布公开监测资料",
+      "sourceFile": "小鸟.csv",
+      "sourceIds": [
+        "bow-YR-C014",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C014",
+          "title": "Birds of the World · 小天鹅",
+          "url": "https://birdsoftheworld.org/bow/species/tunswa/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "黄河流域鸟类分布公开监测资料"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C015",
+      "name": "斑头雁",
+      "latin": "Anser indicus",
+      "breedingArea": "蒙古国、中国青海、西藏、新疆",
+      "stopoverArea": "青海湖、若尔盖及黄河源区湿地",
+      "winteringArea": "西藏日喀则、印度/孟加拉国、长江中下游",
+      "routeSummary": "中亚迁徙路线，秋季由北向南，春季由南向北",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地（高度依赖黄河流域湿地）",
+      "annualWindow": "秋季8月底—10月中下旬南迁；春季3月中旬—4月中下旬北迁；在黄河流域停留占比秋季75%",
+      "migrationDirections": {
+        "arrivalFrom": "南方",
+        "departureTo": "南方"
+      },
+      "stayType": "breeding",
+      "mappedWetlandIds": [
+        "w01",
+        "w15",
+        "w16",
+        "w17",
+        "w18"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "high",
+      "evidenceNote": "有卫星追踪数据，可信度高",
+      "sourceText": "生物多样性科学期刊",
+      "sourceFile": "中间八只鸟数据整理。.xlsx",
+      "sourceIds": [
+        "bow-YR-C015",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C015",
+          "title": "Birds of the World · 斑头雁",
+          "url": "https://birdsoftheworld.org/bow/species/bahgoo/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "生物多样性科学期刊"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C022",
+      "name": "普通秋沙鸭",
+      "latin": "Mergus merganser",
+      "breedingArea": "西伯利亚、北美北部、中国西北和东北地区",
+      "stopoverArea": "黄河中游库区、三门峡与河南黄河河湖",
+      "winteringArea": "华北、华东至华南沿海，遍及黄河中下游及长江流域",
+      "routeSummary": "沿河流迁徙，春季由南向北，秋季由北向南",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3月初—4月中旬到达繁殖地；秋季9月末—11月初到达越冬地",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w02",
+        "w04",
+        "w06",
+        "w09",
+        "w10",
+        "w11"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "generalized",
+      "evidenceNote": "仅有一般分布资料，路线为概括性表达",
+      "sourceText": "百度百科",
+      "sourceFile": "中间八只鸟数据整理。.xlsx",
+      "sourceIds": [
+        "bow-YR-C022",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C022",
+          "title": "Birds of the World · 普通秋沙鸭",
+          "url": "https://birdsoftheworld.org/bow/species/commer/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "百度百科"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C025",
+      "name": "遗鸥",
+      "latin": "Ichthyaetus relictus",
+      "breedingArea": "内蒙古鄂尔多斯高原荒漠湖泊（红碱淖、桃-阿海子）",
+      "stopoverArea": "红碱淖、黄河三角洲及华北盐碱湿地",
+      "winteringArea": "渤海湾沿海滩涂",
+      "routeSummary": "春季由渤海湾向西北上至鄂尔多斯；秋季沿黄河上游向东去往渤海湾",
+      "routeNarrative": "黄河流域作为繁殖地与过境停歇地：繁殖季到达后完成繁殖，迁徙季经黄河湿地补给并前往越冬区域。",
+      "basinRole": "繁殖地、过境地",
+      "annualWindow": "3月底抵达黄河上游繁殖地，5—7月繁殖，8—10月向东迁出越冬",
+      "migrationDirections": {
+        "arrivalFrom": "东方",
+        "departureTo": "东方"
+      },
+      "stayType": "breeding",
+      "mappedWetlandIds": [
+        "w03",
+        "w05",
+        "w06",
+        "w19",
+        "w22",
+        "w23"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "high",
+      "evidenceNote": "环志与定位监测，可信度高",
+      "sourceText": "国家林业和草原局遗鸥保护区资料",
+      "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
+      "sourceIds": [
+        "bow-YR-C025",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C025",
+          "title": "Birds of the World · 遗鸥",
+          "url": "https://birdsoftheworld.org/bow/species/relgul2/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "国家林业和草原局遗鸥保护区资料"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C029",
+      "name": "黑嘴鸥",
+      "latin": "Larus saundersi",
+      "breedingArea": "辽宁沿海、河北滦河口、黄河三角洲滩涂",
+      "stopoverArea": "黄河三角洲及渤海湾沿岸盐沼",
+      "winteringArea": "东南沿海、华南沿海滩涂",
+      "routeSummary": "春季自华南沿海向北沿东部海岸抵达黄河口；秋季向南返回华南沿海",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "繁殖地、停歇地",
+      "annualWindow": "4月抵达黄河三角洲，5—6月繁殖，9—10月向南迁飞",
+      "migrationDirections": {
+        "arrivalFrom": "南方",
+        "departureTo": "南方"
+      },
+      "stayType": "breeding",
+      "mappedWetlandIds": [
+        "w02",
+        "w13"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "high",
+      "evidenceNote": "保护区长期种群监测，可信度高",
+      "sourceText": "黄河三角洲保护区公开数据",
+      "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
+      "sourceIds": [
+        "bow-YR-C029",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C029",
+          "title": "Birds of the World · 黑嘴鸥",
+          "url": "https://birdsoftheworld.org/bow/species/saugul2/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "黄河三角洲保护区公开数据"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C040",
+      "name": "大白鹭",
+      "latin": "Ardea alba",
+      "breedingArea": "中国东北、新疆西北部，部分黄河上游湿地",
+      "stopoverArea": "黄河三角洲、黄河中下游河漫滩",
+      "winteringArea": "长江中下游、华南沿海、黄河中下游湿地",
+      "routeSummary": "秋季由北向南，沿黄河干流通道南迁",
+      "routeNarrative": "以黄河流域及周边河谷为全年活动范围，季节性移动不作为跨区迁徙路径。",
+      "basinRole": "繁殖地、停歇地、越冬地",
+      "annualWindow": "3—4月抵达繁殖地，10月向南迁飞，11—次年3月越冬",
+      "migrationDirections": {
+        "arrivalFrom": "local",
+        "departureTo": "local"
+      },
+      "stayType": "resident",
+      "mappedWetlandIds": [
+        "w02",
+        "w06",
+        "w09",
+        "w10",
+        "w11"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "有广泛野外调查记录，可信度高",
+      "sourceText": "中国科学院动物研究所物种库",
+      "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
+      "sourceIds": [
+        "bow-YR-C040",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C040",
+          "title": "Birds of the World · 大白鹭",
+          "url": "https://birdsoftheworld.org/bow/species/greegr/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "中国科学院动物研究所物种库"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C042",
+      "name": "白琵鹭",
+      "latin": "Platalea leucorodia",
+      "breedingArea": "蒙古国",
+      "stopoverArea": "黄河三角洲、河南黄河湿地与渤海湾沿岸",
+      "winteringArea": "长江中下游流域（洞庭湖、鄱阳湖、梁子湖等）",
+      "routeSummary": "秋季由北向南，春季由南向北",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地、度夏区",
+      "annualWindow": "秋季迁徙在黄河流域停留约173天；春季迁徙停留约33天；幼鸟在河套平原度夏",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "stopover",
+      "mappedWetlandIds": [
+        "w03",
+        "w05",
+        "w06",
+        "w07",
+        "w08",
+        "w09",
+        "w10",
+        "w11",
+        "w13",
+        "w14"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "high",
+      "evidenceNote": "有卫星追踪数据，可信度高",
+      "sourceText": "生物多样性科学期刊",
+      "sourceFile": "中间八只鸟数据整理。.xlsx",
+      "sourceIds": [
+        "bow-YR-C042",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C042",
+          "title": "Birds of the World · 白琵鹭",
+          "url": "https://birdsoftheworld.org/bow/species/eurspo1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "生物多样性科学期刊"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C044",
+      "name": "金雕",
+      "latin": "Aquila chrysaetos",
+      "breedingArea": "青藏高原、祁连山、内蒙古高原山地",
+      "stopoverArea": "黄河上游高原、晋陕峡谷与河套边缘",
+      "winteringArea": "黄河上游高山河谷、黄土高原山地",
+      "routeSummary": "多数种群不做长距离迁徙；冬季由高山下移至黄河河谷地带",
+      "routeNarrative": "以黄河流域及周边河谷为全年活动范围，季节性移动不作为跨区迁徙路径。",
+      "basinRole": "繁殖地、停歇地、越冬地",
+      "annualWindow": "全年可见；冬季11—次年2月更多出现在黄河河谷地带",
+      "migrationDirections": {
+        "arrivalFrom": "local",
+        "departureTo": "local"
+      },
+      "stayType": "resident",
+      "mappedWetlandIds": [
+        "w01",
+        "w09",
+        "w10",
+        "w11"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "medium",
+      "evidenceNote": "留鸟，零散野外观测记录，可信度较高",
+      "sourceText": "甘肃、青海保护区鸟类名录",
+      "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
+      "sourceIds": [
+        "bow-YR-C044",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C044",
+          "title": "Birds of the World · 金雕",
+          "url": "https://birdsoftheworld.org/bow/species/goleag/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "甘肃、青海保护区鸟类名录"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C045",
+      "name": "白尾海雕",
+      "latin": "Haliaeetus albicilla",
+      "breedingArea": "西伯利亚、东北大兴安岭林区",
+      "stopoverArea": "黄河三角洲、黄河下游及渤海湾湿地",
+      "winteringArea": "黄河中下游、华北沿海",
+      "routeSummary": "秋季由东北、蒙古高原向南扩散迁徙",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "10‑11月抵达，12‑次年2月越冬，3‑4月北返",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w01",
+        "w02",
+        "w04",
+        "w05",
+        "w06",
+        "w08",
+        "w09",
+        "w10",
+        "w11"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "有野外观测记录，可信度较高",
+      "sourceText": "黄河流域鸟类分布公开监测资料",
+      "sourceFile": "小鸟.csv",
+      "sourceIds": [
+        "bow-YR-C045",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C045",
+          "title": "Birds of the World · 白尾海雕",
+          "url": "https://birdsoftheworld.org/bow/species/whteag/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "黄河流域鸟类分布公开监测资料"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C046",
+      "name": "玉带海雕",
+      "latin": "Haliaeetus leucoryphus",
+      "breedingArea": "青藏高原、新疆高原湖泊",
+      "stopoverArea": "黄河中下游河谷与黄河三角洲（记录较少）",
+      "winteringArea": "南亚次大陆（印度、尼泊尔）",
+      "routeSummary": "春季自南亚向北翻越喜马拉雅进入黄河上游；秋季向南返回南亚",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "过境地、停歇地",
+      "annualWindow": "4—6月出现在黄河上游，8—9月向南迁出",
+      "migrationDirections": {
+        "arrivalFrom": "西南方",
+        "departureTo": "西南方"
+      },
+      "stayType": "breeding",
+      "mappedWetlandIds": [
+        "w03",
+        "w05",
+        "w06"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "medium",
+      "evidenceNote": "国内观测记录较少，路线为概括性表达，中等可信度",
+      "sourceText": "全国鸟类迁徙通道保护行动方案",
+      "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
+      "sourceIds": [
+        "bow-YR-C046",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C046",
+          "title": "Birds of the World · 玉带海雕",
+          "url": "https://birdsoftheworld.org/bow/species/pafeag1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "全国鸟类迁徙通道保护行动方案"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C056",
+      "name": "朱鹮",
+      "latin": "Nipponia nippon",
+      "breedingArea": "陕西秦岭南麓、黄河榆林横山野化放飞区",
+      "stopoverArea": "陕西秦岭及黄河中游河谷（少量过境记录）",
+      "winteringArea": "黄河三角洲、陕西关中河谷湿地",
+      "routeSummary": "秋季由秦岭向北扩散至黄河中下游湿地，春季短距离游荡",
+      "routeNarrative": "以黄河流域及周边河谷为全年活动范围，季节性移动不作为跨区迁徙路径。",
+      "basinRole": "停歇地、越冬地、繁殖地",
+      "annualWindow": "7—10月游荡，11—次年2月越冬，3—6月繁殖",
+      "migrationDirections": {
+        "arrivalFrom": "local",
+        "departureTo": "local"
+      },
+      "stayType": "resident",
+      "mappedWetlandIds": [
+        "w13"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "有保护区监测资料，可信度高",
+      "sourceText": "国家林业和草原局公开资料",
+      "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
+      "sourceIds": [
+        "bow-YR-C056",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C056",
+          "title": "Birds of the World · 朱鹮",
+          "url": "https://birdsoftheworld.org/bow/species/creibi1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "国家林业和草原局公开资料"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C057",
+      "name": "卷羽鹈鹕",
+      "latin": "Pelecanus crispus",
+      "breedingArea": "蒙古高原、西伯利亚南部",
+      "stopoverArea": "黄河三角洲、河套与黄河中游库区",
+      "winteringArea": "黄河三角洲、长江中下游湖泊",
+      "routeSummary": "秋季自北方向南迁徙，途经黄河湿地",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "9‑11月到达，12‑次年2月越冬，3‑4月北迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w04",
+        "w05",
+        "w11",
+        "w14"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "黄河三角洲有稳定越冬种群，可信度高",
+      "sourceText": "黄河流域鸟类分布公开监测资料",
+      "sourceFile": "小鸟.csv",
+      "sourceIds": [
+        "bow-YR-C057",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C057",
+          "title": "Birds of the World · 卷羽鹈鹕",
+          "url": "https://birdsoftheworld.org/bow/species/dalpel1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "黄河流域鸟类分布公开监测资料"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C062",
+      "name": "中华秋沙鸭",
+      "latin": "Mergus squamatus",
+      "breedingArea": "东北长白山、小兴安岭溪流",
+      "stopoverArea": "黄河中游清澈河段、三门峡及河南黄河湿地",
+      "winteringArea": "长江流域河流、南方山地溪流",
+      "routeSummary": "秋季由东北向南迁徙，沿河流通道南下",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地",
+      "annualWindow": "9‑10月过境，11‑次年2月越冬，3‑4月北返",
+      "migrationDirections": {
+        "arrivalFrom": "东北方",
+        "departureTo": "东北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w03",
+        "w09",
+        "w10",
+        "w11"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "generalized",
+      "evidenceNote": "黄河流域多为过境，越冬极少，路线概括表达",
+      "sourceText": "黄河流域鸟类分布公开监测资料",
+      "sourceFile": "小鸟.csv",
+      "sourceIds": [
+        "bow-YR-C062",
+        "china-flyway-action",
+        "ramsar-china",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C062",
+          "title": "Birds of the World · 中华秋沙鸭",
+          "url": "https://birdsoftheworld.org/bow/species/scsmer1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "黄河流域鸟类分布公开监测资料"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C006",
+      "name": "白头鹤",
+      "latin": "Grus monacha",
+      "breedingArea": "俄罗斯远东、蒙古北部及中国东北湿地",
+      "stopoverArea": "内蒙古东部草原湿地、黄河三角洲及华北湖泊",
+      "winteringArea": "中国东部及日本、韩国部分湿地",
+      "routeSummary": "春秋沿东亚迁飞通道南北往返，黄河下游为代表性过境区域",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地（黄河下游湿地）",
+      "annualWindow": "3—4月北返、9—11月南迁，春秋经过黄河下游",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "南方"
+      },
+      "stayType": "stopover",
+      "mappedWetlandIds": [],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "generalized",
+      "evidenceNote": "分布与迁徙方向有公开区域资料，黄河点位为概括性停歇叙事。",
+      "sourceText": "BirdLife DataZone、Cornell eBird、东亚—澳大利西亚迁飞区资料",
+      "sourceFile": "补充停歇鸟种资料整理（2026-08）",
+      "sourceIds": [
+        "bow-YR-C006",
+        "china-coastal-waterbird-census",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C006",
+          "title": "Birds of the World · 白头鹤",
+          "url": "https://birdsoftheworld.org/bow/species/hoocra1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "BirdLife DataZone、Cornell eBird、东亚—澳大利西亚迁飞区资料"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C016",
+      "name": "鸿雁",
+      "latin": "Anser cygnoides",
+      "breedingArea": "蒙古高原、俄罗斯南部及中国东北湿地",
+      "stopoverArea": "黄河三角洲、河南黄河湿地及华北浅水湖泊",
+      "winteringArea": "中国东部、中下游湖泊及沿海湿地",
+      "routeSummary": "春秋沿东亚内陆湿地通道迁徙，黄河流域为补给与停歇区域",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地（黄河中下游湿地）",
+      "annualWindow": "3—4月北返，9—11月南迁，秋季在黄河中下游补给",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "南方"
+      },
+      "stayType": "stopover",
+      "mappedWetlandIds": [
+        "w09",
+        "w10",
+        "w11",
+        "w20",
+        "w21",
+        "w24",
+        "w27",
+        "w28",
+        "w31"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "generalized",
+      "evidenceNote": "迁徙方向和湿地利用有公开观察资料，数量不作精确估计。",
+      "sourceText": "BirdLife DataZone、Cornell eBird、Wetlands International",
+      "sourceFile": "补充停歇鸟种资料整理（2026-08）",
+      "sourceIds": [
+        "bow-YR-C016",
+        "china-coastal-waterbird-census",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C016",
+          "title": "Birds of the World · 鸿雁",
+          "url": "https://birdsoftheworld.org/bow/species/swagoo1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "BirdLife DataZone、Cornell eBird、Wetlands International"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C031",
+      "name": "白腰杓鹬",
+      "latin": "Numenius arquata",
+      "breedingArea": "欧亚大陆北部草原、湿地与苔原边缘",
+      "stopoverArea": "黄河三角洲、渤海湾潮间带及黄河下游泥滩",
+      "winteringArea": "南亚、东南亚及中国东部沿海湿地",
+      "routeSummary": "跨区域迁徙，春秋利用黄河三角洲和渤海湾潮间带补给",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地（黄河三角洲潮间带）",
+      "annualWindow": "3—5月春季北迁，8—10月秋季南迁，春秋经过黄河三角洲",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "南方"
+      },
+      "stayType": "stopover",
+      "mappedWetlandIds": [
+        "w02"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "generalized",
+      "evidenceNote": "潮间带停歇为区域性概括，未使用单只个体 GPS 航迹。",
+      "sourceText": "BirdLife DataZone、Cornell eBird、东亚—澳大利西亚迁飞区资料",
+      "sourceFile": "补充停歇鸟种资料整理（2026-08）",
+      "sourceIds": [
+        "bow-YR-C031",
+        "china-coastal-waterbird-census",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C031",
+          "title": "Birds of the World · 白腰杓鹬",
+          "url": "https://birdsoftheworld.org/bow/species/eurcur/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "BirdLife DataZone、Cornell eBird、东亚—澳大利西亚迁飞区资料"
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C032",
+      "name": "大杓鹬",
+      "latin": "Numenius madagascariensis",
+      "breedingArea": "俄罗斯远东、蒙古北部及东北亚湿地",
+      "stopoverArea": "黄河三角洲及渤海湾沿岸潮间带",
+      "winteringArea": "东南亚、澳大利亚北部及中国南方沿海",
+      "routeSummary": "东亚—澳大利西亚迁飞区长距离迁徙，黄河三角洲为沿海停歇节点",
+      "routeNarrative": "黄河流域作为停歇地：由繁殖地或越冬地到达，停留补给后继续前往另一季节区域。",
+      "basinRole": "停歇地（黄河三角洲潮间带）",
+      "annualWindow": "4—5月北迁，8—10月南迁，春秋经过黄河三角洲",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "南方"
+      },
+      "stayType": "stopover",
+      "mappedWetlandIds": [],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "generalized",
+      "evidenceNote": "迁徙范围依据迁飞区公开资料概括，停歇地不代表完整种群分布。",
+      "sourceText": "BirdLife DataZone、Cornell eBird、East Asian–Australasian Flyway Partnership",
+      "sourceFile": "补充停歇鸟种资料整理（2026-08）",
+      "sourceIds": [
+        "bow-YR-C032",
+        "china-coastal-waterbird-census",
+        "wetlands-international"
+      ],
+      "sources": [
+        {
+          "id": "bow-YR-C032",
+          "title": "Birds of the World · 大杓鹬",
+          "url": "https://birdsoftheworld.org/bow/species/faecur/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+        },
+        {
+          "id": "china-flyway-action",
+          "title": "全国鸟类迁徙通道保护行动方案",
+          "url": "https://www.forestry.gov.cn/",
+          "kind": "china-policy",
+          "note": "BirdLife DataZone、Cornell eBird、East Asian–Australasian Flyway Partnership"
+        }
+      ]
+    }
+  ]
+}

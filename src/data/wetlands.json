@@ -1,0 +1,1181 @@
+{
+  "metadata": {
+    "title": "黄河研究区34个代表性湿地与迁飞关联节点",
+    "source": "地图基本底图数据/候鸟湿地表格数据/黄河流域14个重点湿地地理坐标汇编.xlsx；湿地候鸟及保护级别.xlsx；黄河湿地省份.xlsx；地图基本底图数据/研究区湿地/8.25更新湿地/湿地2.csv",
+    "sourceDate": "2026-08-25",
+    "crs": "EPSG:4326",
+    "pointType": "代表性点位，不等同于湿地或保护区法定边界",
+    "note": "原14个节点保持不变；8.25批次仅新增此前未收录的代表点。流域外节点用于迁飞通道背景，不计作黄河流域内湿地。",
+    "counts": {
+      "total": 34,
+      "original": 14,
+      "added": 20,
+      "addedInside": 4,
+      "addedOutsideContext": 16
+    }
+  },
+  "wetlands": [
+    {
+      "id": "w01",
+      "name": "扎陵湖—鄂陵湖国际重要湿地",
+      "waterClass": "lake",
+      "waterClassBasis": "高原淡水湖泊，归入现有“湖泊”图例类别。",
+      "province": "青海",
+      "flowSegment": "源头",
+      "longitude": 97.4917,
+      "latitude": 34.925,
+      "subsites": [
+        {
+          "name": "扎陵湖",
+          "longitude": 97.2667,
+          "latitude": 34.9167
+        },
+        {
+          "name": "鄂陵湖",
+          "longitude": 97.7167,
+          "latitude": 34.9333
+        }
+      ],
+      "type": "国际重要湿地·高原淡水湖泊",
+      "protection": "国际重要湿地（2005年列入）",
+      "totalBirds": "20余种（鄂陵湖记录）；黄河青海流域春季调查记录52种",
+      "nationalFirstClass": [
+        "黑颈鹤",
+        "黑鹳",
+        "金雕"
+      ],
+      "nationalSecondClass": [
+        "大天鹅",
+        "斑头雁",
+        "赤麻鸭"
+      ],
+      "featuredSpecies": [
+        "斑头雁",
+        "黑颈鹤"
+      ],
+      "status": "已收录点位",
+      "coordinateNote": "表格分别提供扎陵湖与鄂陵湖中心点；主点为两湖代表点的制图平均位置。"
+    },
+    {
+      "id": "w02",
+      "name": "兰州黄河湿地（银滩湿地）",
+      "waterClass": "river",
+      "waterClassBasis": "河流湿地，归入现有“河流”图例类别。",
+      "province": "甘肃",
+      "flowSegment": "上游",
+      "longitude": 103.713016,
+      "latitude": 36.087289,
+      "type": "城市湿地公园·河流湿地",
+      "protection": "城市湿地公园",
+      "totalBirds": "约68种（湿地鸟类）",
+      "nationalFirstClass": [
+        "黑嘴鸥",
+        "黑鹳",
+        "白尾海雕"
+      ],
+      "nationalSecondClass": [
+        "大天鹅",
+        "鸳鸯",
+        "鹮嘴鹬",
+        "白腰杓鹬",
+        "鹗"
+      ],
+      "featuredSpecies": [
+        "大天鹅",
+        "白尾海雕"
+      ],
+      "status": "已收录点位"
+    },
+    {
+      "id": "w03",
+      "name": "青铜峡库区湿地自然保护区",
+      "waterClass": "reservoir",
+      "waterClassBasis": "库区滩涂湿地，以库区水体为主要属性，归入现有“水库/坑塘”图例类别。",
+      "province": "宁夏",
+      "flowSegment": "上游",
+      "longitude": 105.8583,
+      "latitude": 37.7083,
+      "type": "自治区级自然保护区·库区滩涂湿地",
+      "protection": "自治区级自然保护区/国家重要湿地",
+      "totalBirds": "179种",
+      "nationalFirstClass": [
+        "黑鹳",
+        "中华秋沙鸭",
+        "金雕",
+        "玉带海雕",
+        "白尾海雕",
+        "大鸨",
+        "小鸨",
+        "胡兀鹫",
+        "遗鸥"
+      ],
+      "nationalSecondClass": [
+        "白琵鹭"
+      ],
+      "featuredSpecies": [
+        "白琵鹭"
+      ],
+      "status": "已收录点位"
+    },
+    {
+      "id": "w04",
+      "name": "银川黄河外滩国家重要湿地",
+      "waterClass": "river",
+      "waterClassBasis": "黄河外滩河流湿地，归入现有“河流”图例类别。",
+      "province": "宁夏",
+      "flowSegment": "上游",
+      "longitude": 106.35,
+      "latitude": 38.4,
+      "type": "国家重要湿地·河流湿地",
+      "protection": "国家重要湿地（2020年列入）/国家湿地公园",
+      "totalBirds": "94种（12目27科）",
+      "nationalFirstClass": [
+        "黑鹳",
+        "白尾海雕"
+      ],
+      "nationalSecondClass": [
+        "小天鹅",
+        "白琵鹭",
+        "鸢",
+        "灰鹤",
+        "红隼",
+        "苍鹰"
+      ],
+      "featuredSpecies": [
+        "黑鹳",
+        "灰鹤"
+      ],
+      "status": "已收录点位",
+      "coordinateNote": "精确中心点仍待官方公布，当前采用队友表格代表点。"
+    },
+    {
+      "id": "w05",
+      "name": "乌梁素海国际重要湿地",
+      "waterClass": "lake",
+      "waterClassBasis": "淡水湖泊，归入现有“湖泊”图例类别。",
+      "province": "内蒙古",
+      "flowSegment": "上游",
+      "longitude": 108.9589,
+      "latitude": 40.9492,
+      "type": "国际重要湿地·淡水湖泊",
+      "protection": "国际重要湿地（2002年列入）/国家重要湿地",
+      "totalBirds": "263种（2025年更新数据）",
+      "nationalFirstClass": [
+        "青头潜鸭",
+        "大鸨",
+        "遗鸥",
+        "黑鹳",
+        "玉带海雕",
+        "白尾海雕",
+        "斑嘴鹈鹕",
+        "彩鹮"
+      ],
+      "nationalSecondClass": [
+        "大天鹅",
+        "疣鼻天鹅",
+        "白琵鹭",
+        "蓑羽鹤",
+        "红胸黑雁"
+      ],
+      "featuredSpecies": [
+        "疣鼻天鹅",
+        "大红鹳"
+      ],
+      "status": "已收录点位"
+    },
+    {
+      "id": "w06",
+      "name": "包头黄河国家湿地公园",
+      "waterClass": "river",
+      "waterClassBasis": "黄河河流湿地，归入现有“河流”图例类别。",
+      "province": "内蒙古",
+      "flowSegment": "上游",
+      "longitude": 109.7808,
+      "latitude": 40.3944,
+      "type": "国家湿地公园·河流湿地",
+      "protection": "国家湿地公园（2016年正式命名）",
+      "totalBirds": "238种（2023年更新数据）",
+      "nationalFirstClass": [
+        "遗鸥",
+        "黑鹳",
+        "青头潜鸭"
+      ],
+      "nationalSecondClass": [
+        "大天鹅",
+        "疣鼻天鹅",
+        "白琵鹭"
+      ],
+      "featuredSpecies": [
+        "遗鸥",
+        "青头潜鸭"
+      ],
+      "status": "已收录点位"
+    },
+    {
+      "id": "w07",
+      "name": "运城湿地省级自然保护区",
+      "waterClass": "lake",
+      "waterClassBasis": "河流与盐湖复合湿地，以盐湖水体为主要制图属性，归入现有“湖泊”图例类别。",
+      "province": "山西",
+      "flowSegment": "中游",
+      "longitude": 111.5333,
+      "latitude": 35.0886,
+      "type": "省级自然保护区·河流与盐湖湿地",
+      "protection": "省级自然保护区",
+      "totalBirds": "240多种（2021年前100余种，现已增至240多种）",
+      "nationalFirstClass": [
+        "黑鹳",
+        "大鸨"
+      ],
+      "nationalSecondClass": [
+        "大天鹅",
+        "灰鹤",
+        "白琵鹭",
+        "鸳鸯"
+      ],
+      "featuredSpecies": [
+        "大天鹅",
+        "火烈鸟（记录）"
+      ],
+      "status": "已收录点位"
+    },
+    {
+      "id": "w08",
+      "name": "洽川黄河湿地",
+      "waterClass": "lake",
+      "waterClassBasis": "温泉湖泊型湿地，归入现有“湖泊”图例类别。",
+      "province": "陕西",
+      "flowSegment": "中游",
+      "longitude": 110.1833,
+      "latitude": 35.1583,
+      "type": "国家重点风景名胜区·温泉湖泊型湿地",
+      "protection": "国家重点风景名胜区（2004年批准）",
+      "totalBirds": "200余种（最新数据）",
+      "nationalFirstClass": [
+        "黑鹳",
+        "东方白鹳",
+        "丹顶鹤"
+      ],
+      "nationalSecondClass": [
+        "白琵鹭",
+        "大天鹅",
+        "鸳鸯",
+        "蓑羽鹤",
+        "灰鹤"
+      ],
+      "featuredSpecies": [
+        "丹顶鹤",
+        "黑鹳",
+        "大鸨"
+      ],
+      "status": "已收录点位"
+    },
+    {
+      "id": "w09",
+      "name": "黄河湿地国家级自然保护区（三门峡段）",
+      "waterClass": "river",
+      "waterClassBasis": "黄河河流湿地，归入现有“河流”图例类别。",
+      "province": "河南",
+      "flowSegment": "中下游",
+      "longitude": 111.266615,
+      "latitude": 34.801631,
+      "type": "国家级自然保护区·河流湿地",
+      "protection": "国家级自然保护区（2003年批准）",
+      "totalBirds": "310种（孟津段，2021年）；全保护区256种（2018年）",
+      "nationalFirstClass": [
+        "黑鹳",
+        "大鸨",
+        "青头潜鸭",
+        "中华秋沙鸭",
+        "白鹤",
+        "白头鹤",
+        "白肩雕",
+        "金雕",
+        "玉带海雕",
+        "白尾海雕",
+        "丹顶鹤",
+        "东方白鹳",
+        "乌雕",
+        "黄胸鹀",
+        "草原雕"
+      ],
+      "nationalSecondClass": [
+        "大天鹅",
+        "灰鹤",
+        "白琵鹭",
+        "鸿雁",
+        "棉凫",
+        "斑头秋沙鸭"
+      ],
+      "featuredSpecies": [
+        "大天鹅",
+        "黑鹳",
+        "大鸨"
+      ],
+      "status": "已收录点位"
+    },
+    {
+      "id": "w10",
+      "name": "新乡黄河湿地鸟类国家级自然保护区",
+      "waterClass": "river",
+      "waterClassBasis": "河流滩涂湿地，归入现有“河流”图例类别。",
+      "province": "河南",
+      "flowSegment": "下游",
+      "longitude": 114.5542,
+      "latitude": 34.9972,
+      "type": "国家级自然保护区·河流滩涂湿地",
+      "protection": "国家级自然保护区（2008年调整批准）",
+      "totalBirds": "作为河南黄河湿地组成部分，与河南黄河湿地整体数据一致",
+      "nationalFirstClass": [
+        "黑鹳",
+        "大鸨",
+        "青头潜鸭",
+        "中华秋沙鸭"
+      ],
+      "nationalSecondClass": [
+        "大天鹅",
+        "灰鹤",
+        "白琵鹭"
+      ],
+      "featuredSpecies": [
+        "大鸨",
+        "青头潜鸭"
+      ],
+      "status": "已收录点位"
+    },
+    {
+      "id": "w11",
+      "name": "民权黄河故道国际重要湿地",
+      "waterClass": "river",
+      "waterClassBasis": "黄河故道湿地，以河流故道为主要属性，归入现有“河流”图例类别。",
+      "province": "河南",
+      "flowSegment": "下游",
+      "longitude": 115.2,
+      "latitude": 34.7,
+      "type": "国际重要湿地·黄河故道湿地",
+      "protection": "国际重要湿地（2020年列入）/国家湿地公园",
+      "totalBirds": "186种（2026年最新数据）；国家湿地公园记录175种",
+      "nationalFirstClass": [
+        "青头潜鸭",
+        "中华秋沙鸭",
+        "东方白鹳",
+        "黑鹳",
+        "白枕鹤",
+        "卷羽鹈鹕"
+      ],
+      "nationalSecondClass": [
+        "大天鹅",
+        "小天鹅",
+        "鸳鸯",
+        "白琵鹭",
+        "鹗"
+      ],
+      "featuredSpecies": [
+        "青头潜鸭",
+        "大鸨"
+      ],
+      "status": "已收录点位"
+    },
+    {
+      "id": "w12",
+      "name": "东平湖国家级湿地公园",
+      "waterClass": "lake",
+      "waterClassBasis": "淡水湖泊，归入现有“湖泊”图例类别。",
+      "province": "山东",
+      "flowSegment": "下游",
+      "longitude": 116.1833,
+      "latitude": 35.9167,
+      "type": "国家级湿地公园·淡水湖泊",
+      "protection": "国家级湿地公园",
+      "totalBirds": "190多种",
+      "nationalFirstClass": [
+        "青头潜鸭",
+        "白鹤",
+        "白枕鹤",
+        "东方白鹳"
+      ],
+      "nationalSecondClass": [
+        "小天鹅",
+        "红头潜鸭",
+        "普通鵟"
+      ],
+      "featuredSpecies": [
+        "青头潜鸭",
+        "大天鹅"
+      ],
+      "status": "已收录点位"
+    },
+    {
+      "id": "w13",
+      "name": "黄河三角洲国家级自然保护区",
+      "waterClass": "coastal-herbaceous-marsh",
+      "waterClassBasis": "河口滩涂与滨海盐沼，归入现有“滨海草本沼泽”图例类别。",
+      "province": "山东",
+      "flowSegment": "入海口",
+      "longitude": 119.044466,
+      "latitude": 37.831697,
+      "type": "国家级自然保护区·河口滩涂与滨海盐沼",
+      "protection": "国家级自然保护区（1992年批准）/国际重要湿地（2013年列入）",
+      "totalBirds": "374种（2025年最新数据），建区时187种",
+      "nationalFirstClass": [
+        "东方白鹳",
+        "黑嘴鸥",
+        "丹顶鹤",
+        "白鹤",
+        "白头鹤",
+        "白枕鹤",
+        "大鸨",
+        "黑鹳",
+        "中华秋沙鸭",
+        "白尾海雕",
+        "金雕",
+        "朱鹮",
+        "黑脸琵鹭",
+        "卷羽鹈鹕",
+        "青头潜鸭",
+        "勺嘴鹬",
+        "白鹈鹕",
+        "火烈鸟"
+      ],
+      "nationalSecondClass": [
+        "大天鹅",
+        "小天鹅",
+        "灰鹤",
+        "白琵鹭",
+        "海鸬鹚",
+        "白尾鹞"
+      ],
+      "featuredSpecies": [
+        "东方白鹳",
+        "黑嘴鸥",
+        "丹顶鹤",
+        "朱鹮"
+      ],
+      "status": "已收录点位",
+      "featured": true
+    },
+    {
+      "id": "w14",
+      "name": "白云湖国家重要湿地",
+      "waterClass": "lake",
+      "waterClassBasis": "天然淡水湖泊，归入现有“湖泊”图例类别。",
+      "province": "山东",
+      "flowSegment": "下游",
+      "longitude": 117.3833,
+      "latitude": 36.7917,
+      "type": "国家重要湿地·天然淡水湖泊",
+      "protection": "国家重要湿地（2025年列入）/国家湿地公园",
+      "totalBirds": "145种",
+      "nationalFirstClass": [
+        "东方白鹳",
+        "青头潜鸭",
+        "卷羽鹈鹕"
+      ],
+      "nationalSecondClass": [
+        "大天鹅",
+        "小天鹅",
+        "白琵鹭"
+      ],
+      "featuredSpecies": [
+        "青头潜鸭",
+        "白鹭"
+      ],
+      "status": "已收录点位"
+    },
+    {
+      "id": "w15",
+      "name": "隆宝滩湿地",
+      "waterClass": "herbaceous-marsh",
+      "waterClassBasis": "高原沼泽湿地，归入现有“草本沼泽”图例类别。",
+      "province": "青海",
+      "city": "青海玉树州玉树市",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 96.5,
+      "latitude": 33.116667,
+      "type": "高原沼泽湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "水鸟40余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "黑颈鹤",
+        "斑头雁",
+        "灰鹤"
+      ],
+      "linkedBirdNames": [
+        "黑颈鹤",
+        "斑头雁",
+        "灰鹤"
+      ],
+      "migrationRole": "黑颈鹤核心繁殖地，夏季繁殖，秋季迁徙离开",
+      "flyway": "青藏高原迁徙通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w16",
+      "name": "青海湖",
+      "waterClass": "lake",
+      "waterClassBasis": "高原湖泊天然湿地，归入现有“湖泊”图例类别。",
+      "province": "青海",
+      "city": "青海海北州、海南州",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 100.75,
+      "latitude": 36.75,
+      "type": "高原湖泊天然湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "湿地鸟类90+种，水鸟70余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "大天鹅",
+        "黑颈鹤",
+        "斑头雁",
+        "渔鸥",
+        "普通鸬鹚"
+      ],
+      "linkedBirdNames": [
+        "大天鹅",
+        "黑颈鹤",
+        "斑头雁",
+        "渔鸥",
+        "普通鸬鹚"
+      ],
+      "migrationRole": "越冬+迁徙驿站；大天鹅越冬；春秋候鸟大规模停歇补给",
+      "flyway": "青藏高原+东亚‑澳大利西亚交汇",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w17",
+      "name": "尕海",
+      "waterClass": "lake",
+      "waterClassBasis": "高原湖泊沼泽湿地，以尕海湖水体为主要属性，归入现有“湖泊”图例类别。",
+      "province": "甘肃",
+      "city": "甘肃甘南州碌曲县",
+      "flowSegment": "流域内关联区",
+      "longitude": 102.083333,
+      "latitude": 33.966667,
+      "type": "高原湖泊沼泽湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "水鸟50余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "黑颈鹤",
+        "灰鹤",
+        "斑头雁",
+        "赤麻鸭"
+      ],
+      "linkedBirdNames": [
+        "黑颈鹤",
+        "灰鹤",
+        "斑头雁",
+        "赤麻鸭"
+      ],
+      "migrationRole": "夏候鸟繁殖地，春秋迁徙停歇补给",
+      "flyway": "青藏高原迁徙通道",
+      "relationToBasin": "inside",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w18",
+      "name": "若尔盖高原湿地",
+      "waterClass": "herbaceous-marsh",
+      "waterClassBasis": "高原泥炭沼泽湿地，归入现有“草本沼泽”图例类别。",
+      "province": "四川",
+      "city": "四川阿坝州若尔盖县",
+      "flowSegment": "流域内关联区",
+      "longitude": 102.583333,
+      "latitude": 33.883333,
+      "type": "高原泥炭沼泽湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "水鸟50余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "黑颈鹤",
+        "灰鹤",
+        "赤麻鸭",
+        "斑头雁"
+      ],
+      "linkedBirdNames": [
+        "黑颈鹤",
+        "灰鹤",
+        "赤麻鸭",
+        "斑头雁"
+      ],
+      "migrationRole": "黄河上游夏候鸟繁殖地，春秋迁徙候鸟停歇",
+      "flyway": "青藏高原迁徙通道",
+      "relationToBasin": "inside",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w19",
+      "name": "红碱淖",
+      "waterClass": "lake",
+      "waterClassBasis": "内陆咸水湖泊湿地，归入现有“湖泊”图例类别。",
+      "province": "陕西",
+      "city": "陕西榆林市神木市",
+      "flowSegment": "流域内关联区",
+      "longitude": 109.916667,
+      "latitude": 39.116667,
+      "type": "内陆咸水湖泊湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "鸟类100余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "遗鸥",
+        "大天鹅",
+        "黑鹳"
+      ],
+      "linkedBirdNames": [
+        "遗鸥",
+        "大天鹅",
+        "黑鹳"
+      ],
+      "migrationRole": "遗鸥夏季繁殖；春秋迁徙水鸟停歇，冬季湖面封冻",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "inside",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w20",
+      "name": "岱海",
+      "waterClass": "lake",
+      "waterClassBasis": "内陆咸水湖泊湿地，归入现有“湖泊”图例类别。",
+      "province": "内蒙古",
+      "city": "内蒙古乌兰察布市凉城县",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 112.666667,
+      "latitude": 40.566667,
+      "type": "内陆咸水湖泊湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "水鸟70余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "大天鹅",
+        "鸿雁",
+        "豆雁",
+        "黑鹳"
+      ],
+      "linkedBirdNames": [
+        "大天鹅",
+        "鸿雁",
+        "豆雁",
+        "黑鹳"
+      ],
+      "migrationRole": "晋蒙高原迁徙驿站，春秋雁鸭集群过境",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w21",
+      "name": "黄旗海",
+      "waterClass": "lake",
+      "waterClassBasis": "内陆咸水湖湿地，归入现有“湖泊”图例类别。",
+      "province": "内蒙古",
+      "city": "内蒙古乌兰察布市察哈尔右翼前旗",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 113.25,
+      "latitude": 40.833333,
+      "type": "内陆咸水湖湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "水鸟55余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "大天鹅",
+        "灰鹤",
+        "鸿雁",
+        "红嘴鸥"
+      ],
+      "linkedBirdNames": [
+        "大天鹅",
+        "灰鹤",
+        "鸿雁",
+        "红嘴鸥"
+      ],
+      "migrationRole": "春秋迁徙候鸟停歇，部分水鸟繁殖",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w22",
+      "name": "居延海",
+      "waterClass": "lake",
+      "waterClassBasis": "荒漠湖泊湿地，归入现有“湖泊”图例类别。",
+      "province": "内蒙古",
+      "city": "内蒙古阿拉善盟额济纳旗",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 101.2,
+      "latitude": 42.283333,
+      "type": "荒漠湖泊湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "鸟类133种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "遗鸥",
+        "红嘴鸥",
+        "大天鹅",
+        "黑鹳"
+      ],
+      "linkedBirdNames": [
+        "遗鸥",
+        "红嘴鸥",
+        "大天鹅",
+        "黑鹳"
+      ],
+      "migrationRole": "西北迁徙通道驿站；荒漠绿洲，春秋候鸟过境补给",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w23",
+      "name": "达里诺尔湖",
+      "waterClass": "lake",
+      "waterClassBasis": "高原内陆湖泊湿地，归入现有“湖泊”图例类别。",
+      "province": "内蒙古",
+      "city": "内蒙古赤峰市克什克腾旗",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 116.633333,
+      "latitude": 43.266667,
+      "type": "高原内陆湖泊湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "鸟类230余种，水鸟100+",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "大天鹅",
+        "白枕鹤",
+        "灰鹤",
+        "大鸨",
+        "遗鸥"
+      ],
+      "linkedBirdNames": [
+        "大天鹅",
+        "白枕鹤",
+        "灰鹤",
+        "大鸨",
+        "遗鸥"
+      ],
+      "migrationRole": "重要迁徙停歇地；大天鹅、鹤类春秋集群；部分夏候鸟繁殖",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w24",
+      "name": "官厅水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "大型水库库塘湿地，归入现有“水库/坑塘”图例类别。",
+      "province": "河北",
+      "city": "河北张家口市怀来县、北京延庆区",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 115.75,
+      "latitude": 40.35,
+      "type": "大型水库库塘湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "水鸟70余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "大天鹅",
+        "小天鹅",
+        "黑鹳",
+        "鸿雁",
+        "灰鹤"
+      ],
+      "linkedBirdNames": [
+        "大天鹅",
+        "小天鹅",
+        "黑鹳",
+        "鸿雁",
+        "灰鹤"
+      ],
+      "migrationRole": "京津冀迁徙驿站，春秋雁鸭、鹤类过境停歇",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w25",
+      "name": "白洋淀",
+      "waterClass": "lake",
+      "waterClassBasis": "湖泊沼泽湿地，以白洋淀湖泊水体为主要属性，归入现有“湖泊”图例类别。",
+      "province": "河北",
+      "city": "河北保定市安新县",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 115.966667,
+      "latitude": 38.866667,
+      "type": "湖泊沼泽湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "鸟类190余种，水鸟70+",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "青头潜鸭",
+        "黑鹳",
+        "大天鹅",
+        "东方白鹳"
+      ],
+      "linkedBirdNames": [
+        "青头潜鸭",
+        "黑鹳",
+        "大天鹅",
+        "东方白鹳"
+      ],
+      "migrationRole": "华北平原候鸟驿站；春秋迁徙停歇，部分水鸟越冬繁殖",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w26",
+      "name": "衡水湖",
+      "waterClass": "lake",
+      "waterClassBasis": "淡水湖泊沼泽湿地，归入现有“湖泊”图例类别。",
+      "province": "河北",
+      "city": "河北衡水市桃城区",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 115.666667,
+      "latitude": 37.6,
+      "type": "淡水湖泊沼泽湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "鸟类320余种，水鸟120+",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "青头潜鸭",
+        "东方白鹳",
+        "黑鹳",
+        "大天鹅"
+      ],
+      "linkedBirdNames": [
+        "青头潜鸭",
+        "东方白鹳",
+        "黑鹳",
+        "大天鹅"
+      ],
+      "migrationRole": "华北关键迁徙停歇地，部分鸟类繁殖，冬候鸟越冬",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w27",
+      "name": "桑干河湿地（含东榆林水库）",
+      "waterClass": "river",
+      "waterClassBasis": "河流—库塘复合湿地，以桑干河河流系统为主要属性，归入现有“河流”图例类别。",
+      "province": "山西",
+      "city": "山西朔州市山阴县",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 112.75,
+      "latitude": 39.5,
+      "type": "河流‑库塘复合湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "水鸟50余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "黑鹳",
+        "小天鹅",
+        "鸿雁",
+        "豆雁"
+      ],
+      "linkedBirdNames": [
+        "黑鹳",
+        "小天鹅",
+        "鸿雁",
+        "豆雁"
+      ],
+      "migrationRole": "黄土高原迁徙驿站；春秋北迁南迁雁鸭、黑鹳停歇觅食",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w28",
+      "name": "壶流河湿地（枕头河、下河湾水库群）",
+      "waterClass": "reservoir",
+      "waterClassBasis": "河流—水库群复合湿地，以水库群为主要制图属性，归入现有“水库/坑塘”图例类别。",
+      "province": "山西",
+      "city": "山西大同市广灵县",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 114.25,
+      "latitude": 39.75,
+      "type": "河流‑水库群湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "水鸟60余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "凤头潜鸭",
+        "大天鹅",
+        "鸿雁",
+        "红头潜鸭"
+      ],
+      "linkedBirdNames": [
+        "大天鹅",
+        "鸿雁",
+        "红头潜鸭"
+      ],
+      "migrationRole": "晋北高原候鸟停歇地，春季北归雁鸭集群栖息",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w29",
+      "name": "圣天湖",
+      "waterClass": "lake",
+      "waterClassBasis": "黄河故道湖泊湿地，归入现有“湖泊”图例类别。",
+      "province": "山西",
+      "city": "山西运城市芮城县",
+      "flowSegment": "流域内关联区",
+      "longitude": 110.666667,
+      "latitude": 34.7,
+      "type": "黄河故道湖泊湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "水鸟55余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "大天鹅",
+        "豆雁",
+        "灰雁",
+        "罗纹鸭"
+      ],
+      "linkedBirdNames": [
+        "大天鹅",
+        "豆雁",
+        "灰雁"
+      ],
+      "migrationRole": "黄河中游越冬地，冬季雁鸭集群，春秋迁徙过境",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "inside",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w30",
+      "name": "南四湖（微山湖）",
+      "waterClass": "lake",
+      "waterClassBasis": "大型淡水湖泊湿地，归入现有“湖泊”图例类别。",
+      "province": "山东",
+      "city": "山东济宁市、枣庄市",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 117.166667,
+      "latitude": 34.666667,
+      "type": "大型淡水湖泊湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "鸟类200余种，水鸟100+",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "东方白鹳",
+        "大天鹅",
+        "黑鹳",
+        "震旦鸦雀"
+      ],
+      "linkedBirdNames": [
+        "东方白鹳",
+        "大天鹅",
+        "黑鹳"
+      ],
+      "migrationRole": "黄淮迁徙‑越冬地，大量雁鸭越冬，春秋候鸟过境",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w31",
+      "name": "开封柳园口黄河湿地",
+      "waterClass": "river",
+      "waterClassBasis": "黄河滩涂湿地，归入现有“河流”图例类别。",
+      "province": "河南",
+      "city": "河南开封市",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 114.366667,
+      "latitude": 34.866667,
+      "type": "黄河滩涂湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "鸟类220种，水鸟80余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "黑鹳",
+        "大天鹅",
+        "鸿雁",
+        "黑翅长脚鹬"
+      ],
+      "linkedBirdNames": [
+        "黑鹳",
+        "大天鹅",
+        "鸿雁"
+      ],
+      "migrationRole": "黄河中下游迁徙停歇地，冬候鸟越冬，春季北迁过境",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w32",
+      "name": "丹江口水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "大型水库库塘湿地，归入现有“水库/坑塘”图例类别。",
+      "province": "湖北",
+      "city": "湖北十堰市丹江口市",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 111.166667,
+      "latitude": 32.666667,
+      "type": "大型水库库塘湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "水鸟70余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "黑鹳",
+        "鸳鸯",
+        "普通鸬鹚",
+        "白鹭"
+      ],
+      "linkedBirdNames": [
+        "黑鹳",
+        "普通鸬鹚"
+      ],
+      "migrationRole": "南水北调水源地；春秋迁徙候鸟停歇，部分水鸟越冬",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w33",
+      "name": "洪泽湖",
+      "waterClass": "lake",
+      "waterClassBasis": "大型淡水湖泊湿地，归入现有“湖泊”图例类别。",
+      "province": "江苏",
+      "city": "江苏宿迁市泗洪县",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 118.583333,
+      "latitude": 33.366667,
+      "type": "大型淡水湖泊湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "湿地鸟类200余种，水鸟90+",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "大鸨",
+        "东方白鹳",
+        "小天鹅",
+        "黑鹳"
+      ],
+      "linkedBirdNames": [
+        "大鸨",
+        "东方白鹳",
+        "小天鹅",
+        "黑鹳"
+      ],
+      "migrationRole": "黄淮平原越冬与迁徙驿站；大量雁鸭越冬，春秋候鸟过境",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w34",
+      "name": "高邮湖",
+      "waterClass": "lake",
+      "waterClassBasis": "淡水湖泊湿地，归入现有“湖泊”图例类别。",
+      "province": "江苏",
+      "city": "江苏扬州市高邮市",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 119.266667,
+      "latitude": 32.783333,
+      "type": "淡水湖泊湿地",
+      "protection": "来源表未提供保护级别",
+      "totalBirds": "水鸟80余种",
+      "nationalFirstClass": [],
+      "nationalSecondClass": [],
+      "featuredSpecies": [
+        "东方白鹳",
+        "大天鹅",
+        "黑鹳",
+        "震旦鸦雀"
+      ],
+      "linkedBirdNames": [
+        "东方白鹳",
+        "大天鹅",
+        "黑鹳"
+      ],
+      "migrationRole": "江淮地区冬候鸟越冬地，春秋迁徙过境",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "8.25 新增代表点",
+      "sourceBatch": "2026-08-25",
+      "sourceStatus": "team-compiled-unverified",
+      "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    }
+  ]
+}

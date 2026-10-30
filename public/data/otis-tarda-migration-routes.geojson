@@ -1,0 +1,25 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "route_id": "R1",
+        "name": "主通道（蒙古北部→陕西）",
+        "desc": "蒙古北部繁殖地经内蒙古河套停歇，南下至陕西黄河湿地越冬",
+        "color": "#a75f3f",
+        "role": "primary",
+        "geometry_status": "representative_route_not_gps_track",
+        "total_distance_km": 1450,
+        "display_coordinates": [[101,50],[107.42,40.74],[108.94,34.34]],
+        "cumulative_km": [0,930,1450],
+        "vertices": [
+          {"seq":1,"lon":101,"lat":50,"label":"蒙古库苏古尔省（繁殖起点）","distance_km":0,"route_progress":0},
+          {"seq":2,"lon":107.42,"lat":40.74,"label":"内蒙古巴彦淖尔（停歇）","distance_km":930,"route_progress":0.6414},
+          {"seq":3,"lon":108.94,"lat":34.34,"label":"陕西西安黄河湿地（越冬终点）","distance_km":1450,"route_progress":1}
+        ]
+      },
+      "geometry": {"type":"LineString","coordinates":[[101,50],[107.42,40.74],[108.94,34.34]]}
+    }
+  ]
+}

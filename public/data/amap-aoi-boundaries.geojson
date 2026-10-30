@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "title": "Selected AMap AOI boundaries",
+    "source": "AMap Place Detail and AOI Boundary APIs",
+    "source_crs": "GCJ-02",
+    "render_crs": null,
+    "status": "returned_unverified",
+    "requested_ids": [
+      "B0FFFQ6BH2",
+      "B0HDXZ8OTU",
+      "B0HKD93MY5",
+      "B021A023NC",
+      "B0GKMUSLU3",
+      "B03A30BCI0"
+    ],
+    "generated_at": "2026-08-22T15:17:27.578Z",
+    "raw_directory": "data\\raw\\amap-aoi\\2026-08-22T15-17-24-065Z",
+    "note": "AOI geometry is not a complete water/wetland inventory. Validate geometry, licensing and coordinate alignment before use."
+  },
+  "features": []
+}

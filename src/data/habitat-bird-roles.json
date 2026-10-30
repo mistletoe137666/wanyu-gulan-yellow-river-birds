@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "title": "重点栖息地鸟种季节角色",
+    "version": "habitat-role-v2",
+    "updated": "2026-08-31",
+    "note": "五处重点栖息地的每条鸟种关系只选择一个站点主角色；同一鸟种在当地的其他季节活动保留在说明中，不重复生成标签。"
+  },
+  "featuredWetlandIds": ["w09", "w13", "w15", "w16", "w19"],
+  "sources": [
+    {
+      "id": "wetland-profiles-20260825",
+      "title": "黄河研究区新增湿地与迁徙角色汇编",
+      "organization": "项目组湿地资料汇编",
+      "date": "2026-08-25",
+      "reference": "src/data/wetlands.json"
+    },
+    {
+      "id": "bird-catalog-20260822",
+      "title": "湿地候鸟种类、保护级别与物种介绍汇编",
+      "organization": "项目组候鸟资料汇编",
+      "date": "2026-08-22",
+      "reference": "src/data/birds.json"
+    },
+    {
+      "id": "sanmenxia-avifauna-survey",
+      "title": "三门峡黄河库区湿地自然保护区鸟类区系调查",
+      "organization": "三门峡黄河库区湿地鸟类调查",
+      "reference": "站点鸟类名录及居留型记录",
+      "url": "https://www.doc88.com/p-7317011264930.html"
+    },
+    {
+      "id": "sanmenxia-wintering-cnr-2016",
+      "title": "三门峡黄河湿地候鸟迁徙高峰期，5只大鸨来越冬",
+      "organization": "央广网",
+      "date": "2016-11-02",
+      "url": "http://hn.cnr.cn/hb_1/20161102/t20161102_523238707.shtml"
+    },
+    {
+      "id": "yellow-river-delta-checklist-2003",
+      "title": "黄河三角洲湿地鸟类名录",
+      "organization": "海洋湖沼通报",
+      "date": "2003",
+      "reference": "2003年第1期，第77-81页"
+    },
+    {
+      "id": "yellow-river-delta-reserve",
+      "title": "山东黄河三角洲国家级自然保护区资料",
+      "organization": "山东黄河三角洲国家级自然保护区",
+      "url": "https://www.fnrrc.com/ziranbaohuqujianjie/9718.html"
+    },
+    {
+      "id": "longbao-qinghai-gov-2024",
+      "title": "隆宝滩国际重要湿地又添鸟类新成员",
+      "organization": "青海省人民政府",
+      "date": "2024-05-13",
+      "url": "http://www.qinghai.gov.cn/zwgk/system/2024/05/13/030043993.shtml"
+    },
+    {
+      "id": "longbao-stopover-qinghai-gov-2024",
+      "title": "青海隆宝滩湿地迎来候鸟停歇高峰期",
+      "organization": "青海省人民政府",
+      "date": "2024-11-21",
+      "url": "http://www.qinghai.gov.cn/dmqh/system/2024/11/21/030058836.shtml"
+    },
+    {
+      "id": "qinghai-lake-breeding-waterbirds-2008",
+      "title": "Movement of four breeding waterbirds at Qinghai Lake, China",
+      "organization": "Biodiversity Science",
+      "date": "2008",
+      "doi": "10.3724/SP.J.1003.2008.07225",
+      "url": "https://doi.org/10.3724/SP.J.1003.2008.07225"
+    },
+    {
+      "id": "qinghai-lake-waterbird-monitoring-2023",
+      "title": "Monitoring Dataset on Waterbirds in Qinghai Lake Basin (2023)",
+      "organization": "全球变化数据学报",
+      "date": "2023",
+      "doi": "10.3974/geodp.2023.03.05",
+      "url": "https://doi.org/10.3974/geodp.2023.03.05"
+    },
+    {
+      "id": "qinghai-lake-government-2025",
+      "title": "青海湖鸟类名录再刷新",
+      "organization": "青海省人民政府",
+      "date": "2025-05-30",
+      "url": "http://www.qinghai.gov.cn/zwgk/system/2025/05/30/030073404.shtml"
+    },
+    {
+      "id": "hongjiannao-avifauna-2006",
+      "title": "陕西红碱淖湿地鸟类初步调查",
+      "organization": "陕西师范大学学报（自然科学版）",
+      "date": "2006",
+      "reference": "第34卷专辑"
+    },
+    {
+      "id": "hongjiannao-migration-forestry-2025",
+      "title": "万鸟翔集，我国最大沙漠淡水湖红碱淖飞抵近4万只候鸟",
+      "organization": "国家林业和草原局",
+      "date": "2025-11-14",
+      "url": "https://www.forestry.gov.cn/lyj/1/dfdt/20251114/648958.html"
+    },
+    {
+      "id": "relict-gull-migration-peerj-2017",
+      "title": "Seasonal dispersal and longitudinal migration in the Relict Gull across the Inner-Mongolian Plateau",
+      "organization": "PeerJ",
+      "date": "2017",
+      "doi": "10.7717/peerj.3380",
+      "url": "https://doi.org/10.7717/peerj.3380"
+    }
+  ],
+  "records": [
+    {"wetlandId":"w09","birdId":"YR-C012","roles":["wintering"],"seasonWindow":"10月至次年3月","summary":"秋末抵达库区，在开阔水面与浅滩集群越冬。","sourceIds":["sanmenxia-avifauna-survey","sanmenxia-wintering-cnr-2016","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C010","roles":["wintering"],"seasonWindow":"秋末至翌春","summary":"冬季利用黄河库区浅水带觅食和夜栖。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C008","roles":["wintering"],"seasonWindow":"11月至次年2月","summary":"在湿地周边开阔滩地和农田度过冬季。","sourceIds":["sanmenxia-wintering-cnr-2016","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C045","roles":["wintering"],"seasonWindow":"11月至次年3月","summary":"冬季沿库区水面活动，以鱼类和水禽为食。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C005","roles":["wintering"],"seasonWindow":"10月至次年3月","summary":"在河滩、浅水和周边农田集群越冬。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C002","roles":["wintering"],"seasonWindow":"冬季","summary":"冬季出现在黄河湿地浅滩，以开阔水域为主要活动空间。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C003","roles":["stopover"],"seasonWindow":"春秋迁徙期","summary":"迁徙途中短暂停留，在库区补给和休息。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C009","roles":["wintering"],"seasonWindow":"秋末至翌春","summary":"利用黄河库区浅水湿地觅食并度过冬季。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C011","roles":["wintering"],"seasonWindow":"冬季","summary":"在静水湾与水生植被带活动，冬季记录较集中。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C014","roles":["wintering"],"seasonWindow":"10月至次年3月","summary":"随雁鸭类进入库区，在开阔水面越冬。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C016","roles":["wintering"],"seasonWindow":"秋末至翌春","summary":"冬季在浅滩和农田之间取食与栖息。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C017","roles":["wintering"],"seasonWindow":"10月至次年3月","summary":"作为常见越冬雁类利用库区和周边农田。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C018","roles":["wintering"],"seasonWindow":"秋末至翌春","summary":"在黄河浅水区与滩地成群越冬。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C019","roles":["wintering"],"seasonWindow":"冬季","summary":"冬季利用未封冻水面和岸边浅滩觅食。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C022","roles":["wintering"],"seasonWindow":"11月至次年3月","summary":"在较深、流动的水面潜水捕鱼并越冬。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C024","roles":["breeding"],"seasonWindow":"5月至9月","summary":"暖季进入水草丰茂的静水区活动并繁殖。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C028","roles":["wintering"],"seasonWindow":"秋末至翌春","summary":"冬季在库区水面和滩地成群觅食。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C034","roles":["wintering"],"seasonWindow":"冬季","summary":"在裸露滩地、草地和农田度过冬季。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C040","roles":["wintering"],"seasonWindow":"秋末至翌春","summary":"冬季沿浅水岸线分散觅食。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C041","roles":["resident"],"seasonWindow":"全年","summary":"全年可在库湾、河滩和岸边林地观察到。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C042","roles":["wintering"],"seasonWindow":"秋末至翌春","summary":"在浅水滩涂成群扫食并越冬。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C044","roles":["resident"],"seasonWindow":"全年","summary":"常年利用库区周边山地和开阔滩地觅食。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C047","roles":["wintering"],"seasonWindow":"冬季","summary":"冬季进入黄河湿地周边开阔地带活动。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C048","roles":["wintering"],"seasonWindow":"秋末至翌春","summary":"在河滩与农牧交错地带停留越冬。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C049","roles":["wintering"],"seasonWindow":"冬季","summary":"冬季利用湿地边缘和农田觅食。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C061","roles":["wintering"],"seasonWindow":"秋末至翌春","summary":"在库湾静水区聚集，潜水取食并越冬。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+    {"wetlandId":"w09","birdId":"YR-C062","roles":["wintering"],"seasonWindow":"11月至次年3月","summary":"冬季在清澈河段和库区水面觅食。","sourceIds":["sanmenxia-avifauna-survey","bird-catalog-20260822"]},
+
+    {"wetlandId":"w13","birdId":"YR-C009","roles":["resident"],"seasonWindow":"全年；春夏繁殖","summary":"已形成稳定留居种群，并持续在保护区筑巢繁殖。","sourceIds":["yellow-river-delta-reserve","bird-catalog-20260822"]},
+    {"wetlandId":"w13","birdId":"YR-C002","roles":["wintering"],"seasonWindow":"10月至次年3月","summary":"利用河口浅滩与芦苇湿地越冬。","sourceIds":["yellow-river-delta-checklist-2003","yellow-river-delta-reserve","bird-catalog-20260822"]},
+    {"wetlandId":"w13","birdId":"YR-C029","roles":["breeding"],"seasonWindow":"4月至8月","summary":"在河口盐沼与潮间带筑巢并育幼。","sourceIds":["yellow-river-delta-checklist-2003","yellow-river-delta-reserve","bird-catalog-20260822"]},
+    {"wetlandId":"w13","birdId":"YR-C058","roles":["stopover"],"seasonWindow":"春秋迁徙期","summary":"作为少见旅鸟在河口水域短暂停留和补给。","sourceIds":["yellow-river-delta-reserve","bird-catalog-20260822"]},
+    {"wetlandId":"w13","birdId":"YR-C010","roles":["stopover"],"seasonWindow":"春秋迁徙期","summary":"迁徙途中利用河口浅水带觅食和休息。","sourceIds":["yellow-river-delta-checklist-2003","bird-catalog-20260822"]},
+    {"wetlandId":"w13","birdId":"YR-C012","roles":["wintering"],"seasonWindow":"11月至次年3月","summary":"冬季在河口开阔水面与浅滩集群活动。","sourceIds":["yellow-river-delta-checklist-2003","yellow-river-delta-reserve","bird-catalog-20260822"]},
+    {"wetlandId":"w13","birdId":"YR-C014","roles":["wintering"],"seasonWindow":"秋末至翌春","summary":"随雁鸭类抵达河口湿地越冬。","sourceIds":["yellow-river-delta-checklist-2003","bird-catalog-20260822"]},
+    {"wetlandId":"w13","birdId":"YR-C042","roles":["stopover"],"seasonWindow":"春秋迁徙期","summary":"在潮沟与浅滩成群补给，是河口迁徙鸟群的一部分。","sourceIds":["yellow-river-delta-checklist-2003","bird-catalog-20260822"]},
+    {"wetlandId":"w13","birdId":"YR-C056","roles":["resident"],"seasonWindow":"全年；春夏繁殖","summary":"重引入种群全年留在保护区，并已稳定繁殖。","sourceIds":["yellow-river-delta-reserve","bird-catalog-20260822"]},
+
+    {"wetlandId":"w15","birdId":"YR-C001","roles":["breeding"],"seasonWindow":"4月至9月","summary":"在高原沼泽筑巢育幼，秋季陆续离开。","sourceIds":["wetland-profiles-20260825","longbao-qinghai-gov-2024","bird-catalog-20260822"]},
+    {"wetlandId":"w15","birdId":"YR-C015","roles":["breeding"],"seasonWindow":"4月至8月","summary":"作为隆宝滩主要繁殖水鸟，在浅水草甸育幼。","sourceIds":["longbao-qinghai-gov-2024","bird-catalog-20260822"]},
+    {"wetlandId":"w15","birdId":"YR-C005","roles":["stopover"],"seasonWindow":"春秋迁徙期","summary":"沿高原迁徙通道经过，在湿地补充能量和休息。","sourceIds":["longbao-stopover-qinghai-gov-2024","wetland-profiles-20260825","bird-catalog-20260822"]},
+
+    {"wetlandId":"w16","birdId":"YR-C015","roles":["breeding"],"seasonWindow":"4月至8月","summary":"在湖区岛屿与岸边草地繁殖育幼。","sourceIds":["qinghai-lake-breeding-waterbirds-2008","qinghai-lake-government-2025","bird-catalog-20260822"]},
+    {"wetlandId":"w16","birdId":"YR-C027","roles":["breeding"],"seasonWindow":"4月至8月","summary":"暖季在湖区形成繁殖群，并利用开阔水面觅食。","sourceIds":["qinghai-lake-breeding-waterbirds-2008","qinghai-lake-waterbird-monitoring-2023","bird-catalog-20260822"]},
+    {"wetlandId":"w16","birdId":"YR-C060","roles":["breeding"],"seasonWindow":"4月至8月","summary":"在湖中岛屿集群筑巢，夏季完成繁殖育幼。","sourceIds":["qinghai-lake-breeding-waterbirds-2008","qinghai-lake-waterbird-monitoring-2023","bird-catalog-20260822"]},
+    {"wetlandId":"w16","birdId":"YR-C001","roles":["breeding"],"seasonWindow":"春末至夏季","summary":"在环湖高原沼泽与河口湿地繁殖。","sourceIds":["qinghai-lake-waterbird-monitoring-2023","qinghai-lake-government-2025","bird-catalog-20260822"]},
+    {"wetlandId":"w16","birdId":"YR-C012","roles":["wintering"],"seasonWindow":"9月至次年4月","summary":"在青海湖未封冻水域越冬，并利用湖岸浅水区觅食。","sourceIds":["qinghai-lake-waterbird-monitoring-2023","wetland-profiles-20260825","bird-catalog-20260822"]},
+
+    {"wetlandId":"w19","birdId":"YR-C025","roles":["breeding"],"seasonWindow":"4月至8月","summary":"春季抵达湖心鸟岛筑巢，夏季完成繁殖育幼。","sourceIds":["hongjiannao-avifauna-2006","relict-gull-migration-peerj-2017","wetland-profiles-20260825"]},
+    {"wetlandId":"w19","birdId":"YR-C012","roles":["stopover"],"seasonWindow":"春秋迁徙期","summary":"湖面封冻前后短暂停留，利用浅水区补给。","sourceIds":["hongjiannao-avifauna-2006","hongjiannao-migration-forestry-2025","wetland-profiles-20260825"]},
+    {"wetlandId":"w19","birdId":"YR-C010","roles":["stopover"],"seasonWindow":"春秋迁徙期","summary":"迁徙途中在湖岸浅滩觅食与休整。","sourceIds":["hongjiannao-avifauna-2006","hongjiannao-migration-forestry-2025","wetland-profiles-20260825"]}
+  ]
+}

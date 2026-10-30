@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "title": "东亚迁徙地图中国省会轻量注记",
+    "updatedAt": "2026-10-10",
+    "crs": "EPSG:4326",
+    "coordinateOrder": "latitude, longitude",
+    "note": "省会点位仅用于迁徙地图宽视野定位；北京、天津、重庆及已存在的核心城市由现有省名或城市层表达，运行时会自动去重。"
+  },
+  "capitals": [
+    { "id": "shijiazhuang", "nameZh": "石家庄", "province": "河北省", "position": [38.0428, 114.5149], "offset": [10, -11], "priority": 68 },
+    { "id": "taiyuan", "nameZh": "太原", "province": "山西省", "position": [37.8706, 112.5489], "offset": [-10, 11], "priority": 70 },
+    { "id": "hohhot", "nameZh": "呼和浩特", "province": "内蒙古自治区", "position": [40.8415, 111.7510], "offset": [11, -11], "priority": 64 },
+    { "id": "shenyang", "nameZh": "沈阳", "province": "辽宁省", "position": [41.8057, 123.4315], "offset": [10, -11], "priority": 66 },
+    { "id": "changchun", "nameZh": "长春", "province": "吉林省", "position": [43.8171, 125.3235], "offset": [-10, -11], "priority": 64 },
+    { "id": "harbin", "nameZh": "哈尔滨", "province": "黑龙江省", "position": [45.8038, 126.5350], "offset": [11, -11], "priority": 60 },
+    { "id": "nanjing", "nameZh": "南京", "province": "江苏省", "position": [32.0603, 118.7969], "offset": [10, 11], "priority": 60 },
+    { "id": "hangzhou", "nameZh": "杭州", "province": "浙江省", "position": [30.2741, 120.1551], "offset": [10, -11], "priority": 58 },
+    { "id": "hefei", "nameZh": "合肥", "province": "安徽省", "position": [31.8206, 117.2272], "offset": [-10, 11], "priority": 58 },
+    { "id": "fuzhou", "nameZh": "福州", "province": "福建省", "position": [26.0745, 119.2965], "offset": [10, -11], "priority": 55 },
+    { "id": "nanchang", "nameZh": "南昌", "province": "江西省", "position": [28.6829, 115.8582], "offset": [-10, -11], "priority": 56 },
+    { "id": "jinan", "nameZh": "济南", "province": "山东省", "position": [36.6512, 117.1201], "offset": [-10, -11], "priority": 62 },
+    { "id": "zhengzhou", "nameZh": "郑州", "province": "河南省", "position": [34.7466, 113.6254], "offset": [10, -11], "priority": 64 },
+    { "id": "changsha", "nameZh": "长沙", "province": "湖南省", "position": [28.2282, 112.9388], "offset": [10, 11], "priority": 56 },
+    { "id": "nanning", "nameZh": "南宁", "province": "广西壮族自治区", "position": [22.8170, 108.3669], "offset": [-10, -11], "priority": 52 },
+    { "id": "haikou", "nameZh": "海口", "province": "海南省", "position": [20.0311, 110.3312], "offset": [10, -11], "priority": 50 },
+    { "id": "chengdu", "nameZh": "成都", "province": "四川省", "position": [30.5728, 104.0668], "offset": [-10, -11], "priority": 60 },
+    { "id": "guiyang", "nameZh": "贵阳", "province": "贵州省", "position": [26.6470, 106.6302], "offset": [10, 11], "priority": 52 },
+    { "id": "kunming", "nameZh": "昆明", "province": "云南省", "position": [25.0406, 102.7123], "offset": [-10, -11], "priority": 52 },
+    { "id": "lhasa", "nameZh": "拉萨", "province": "西藏自治区", "position": [29.6456, 91.1409], "offset": [10, -11], "priority": 48 },
+    { "id": "xian", "nameZh": "西安", "province": "陕西省", "position": [34.3416, 108.9398], "offset": [-10, 11], "priority": 68 },
+    { "id": "lanzhou", "nameZh": "兰州", "province": "甘肃省", "position": [36.0611, 103.8343], "offset": [10, 11], "priority": 64 },
+    { "id": "xining", "nameZh": "西宁", "province": "青海省", "position": [36.6171, 101.7782], "offset": [-10, -11], "priority": 56 },
+    { "id": "yinchuan", "nameZh": "银川", "province": "宁夏回族自治区", "position": [38.4872, 106.2309], "offset": [10, -11], "priority": 60 },
+    { "id": "urumqi", "nameZh": "乌鲁木齐", "province": "新疆维吾尔自治区", "position": [43.8256, 87.6168], "offset": [11, -11], "priority": 48 },
+    { "id": "beijing", "nameZh": "北京", "province": "北京市", "position": [39.9042, 116.4074], "offset": [-10, -11], "priority": 78, "provinceLabel": true },
+    { "id": "tianjin", "nameZh": "天津", "province": "天津市", "position": [39.0842, 117.2010], "offset": [10, 11], "priority": 70, "provinceLabel": true },
+    { "id": "shanghai", "nameZh": "上海", "province": "上海市", "position": [31.2304, 121.4737], "offset": [10, 11], "priority": 70 },
+    { "id": "wuhan", "nameZh": "武汉", "province": "湖北省", "position": [30.5928, 114.3055], "offset": [-10, 11], "priority": 62 },
+    { "id": "guangzhou", "nameZh": "广州", "province": "广东省", "position": [23.1291, 113.2644], "offset": [10, 11], "priority": 62 },
+    { "id": "chongqing", "nameZh": "重庆", "province": "重庆市", "position": [29.5630, 106.5510], "offset": [10, 11], "priority": 70, "provinceLabel": true },
+    { "id": "taipei", "nameZh": "台北", "province": "台湾省", "position": [25.0330, 121.5654], "offset": [10, -11], "priority": 60 }
+  ]
+}

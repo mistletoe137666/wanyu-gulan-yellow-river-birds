@@ -1,0 +1,120 @@
+{
+  "title": "黄河流域关键自然地理单元注记",
+  "method": "文字采用代表性位置与避让注记；边界由独立的地貌来源数据表达，二者均不代表法定边界",
+  "boundaryDataset": "/data/geographic-unit-boundaries.geojson",
+  "boundaryAvailability": {
+    "available": ["qinghai_tibet_plateau", "loess_plateau", "ningxia_plain", "hetao_plain", "yellow_river_delta"],
+    "pendingConsistentGeomorphologySource": []
+  },
+  "sources": [
+    {
+      "title": "《中国自然地理图集》及常用自然地理区划资料",
+      "use": "单元名称与地理学分类依据"
+    },
+    {
+      "title": "中国科学院地理科学与资源研究所公开科普资料",
+      "use": "黄土高原、河套平原、黄河三角洲等空间关系交叉核对"
+    },
+    {
+      "title": "黄河水利委员会公开流域资料",
+      "use": "黄河干流、源区与河套—三角洲叙事位置核对"
+    },
+    {
+      "title": "维基百科中文条目（仅作公开资料交叉核对）",
+      "use": "黄土高原、河套、黄河三角洲、宁夏平原、青藏高原的范围描述交叉核对"
+    }
+  ],
+  "units": [
+    {
+      "id": "qinghai_tibet_plateau",
+      "name": "青藏高原",
+      "position": [34.45, 96.65],
+      "labelPosition": [35.18, 100.18],
+      "labelAlternates": [[35.48, 100.7], [34.9, 100.95]],
+      "approximateBounds": [[32.0, 95.6], [37.0, 101.8]],
+      "labelAngle": -9,
+      "rank": "major",
+      "labelClass": "plateau",
+      "color": "#d3e1dc",
+      "labelPriority": 60,
+      "sizes": [19, 22, 25],
+      "spacings": [0.28, 0.32, 0.36],
+      "opacities": [0.82, 0.86, 0.9],
+      "type": "高原",
+      "basis": "黄河源区位于青藏高原东北部，作为源区地形背景提示。"
+    },
+    {
+      "id": "loess_plateau",
+      "name": "黄土高原",
+      "position": [37.05, 109.15],
+      "labelPosition": [37.34, 109.2],
+      "labelAlternates": [[37.48, 109.92], [36.78, 109.2]],
+      "approximateBounds": [[34.2, 104.8], [40.8, 113.5]],
+      "labelAngle": -8,
+      "rank": "major",
+      "labelClass": "plateau",
+      "color": "#c6a36c",
+      "labelPriority": 100,
+      "sizes": [20.5, 24, 27],
+      "spacings": [0.3, 0.34, 0.38],
+      "opacities": [0.86, 0.9, 0.93],
+      "type": "高原",
+      "basis": "位于太行山以西、乌鞘岭以东、秦岭以北、长城以南的常用自然地理单元。"
+    },
+    {
+      "id": "ningxia_plain",
+      "name": "宁夏平原",
+      "position": [38.78, 106.28],
+      "labelPosition": [38.47, 105.38],
+      "labelAlternates": [[38.16, 105.12], [38.58, 106.88]],
+      "approximateBounds": [[37.0, 104.6], [39.8, 107.3]],
+      "labelAngle": 3,
+      "verticalLabel": true,
+      "rank": "major",
+      "labelClass": "plain",
+      "color": "#a5c887",
+      "labelPriority": 80,
+      "sizes": [16, 18.5, 21],
+      "spacings": [0.2, 0.24, 0.28],
+      "opacities": [0.82, 0.86, 0.9],
+      "type": "冲积平原",
+      "basis": "黄河冲积形成的河套西部平原，亦称银川平原。"
+    },
+    {
+      "id": "hetao_plain",
+      "name": "河套平原",
+      "position": [40.72, 109.62],
+      "labelPosition": [40.08, 108.62],
+      "labelAlternates": [[39.86, 109.02], [40.28, 108.08]],
+      "approximateBounds": [[39.2, 106.5], [41.8, 111.5]],
+      "labelAngle": -4,
+      "rank": "major",
+      "labelClass": "plain",
+      "color": "#5f9f7d",
+      "labelPriority": 90,
+      "sizes": [17, 19.5, 22],
+      "spacings": [0.23, 0.27, 0.31],
+      "opacities": [0.84, 0.88, 0.92],
+      "type": "冲积平原",
+      "basis": "黄河中游北向河段两岸的冲积—灌溉平原，包含宁夏平原与河套灌区东部。"
+    },
+    {
+      "id": "yellow_river_delta",
+      "name": "黄河三角洲",
+      "position": [37.91, 118.86],
+      "labelPosition": [38.26, 117.7],
+      "labelAlternates": [[38.5, 117.78], [38.02, 117.68], [37.72, 118.32]],
+      "approximateBounds": [[37.2, 117.9], [38.8, 119.7]],
+      "labelAngle": 2,
+      "rank": "secondary",
+      "labelClass": "delta",
+      "color": "#78adbf",
+      "labelPriority": 110,
+      "sizes": [16, 18.5, 21],
+      "spacings": [0.2, 0.24, 0.28],
+      "opacities": [0.8, 0.84, 0.88],
+      "type": "河口三角洲",
+      "basis": "黄河入渤海形成的现代河口三角洲，位于山东北部沿海。"
+    }
+  ]
+}

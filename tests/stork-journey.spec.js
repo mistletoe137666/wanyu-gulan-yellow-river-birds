@@ -1,0 +1,161 @@
+import { test, expect } from '@playwright/test'
+
+test.use({ launchOptions: { executablePath: process.env.LOCALAPPDATA + '/ms-playwright/chromium-1234/chrome-win64/chrome.exe' } })
+test.setTimeout(120000)
+const termFrame = (index) => Math.round(index * 719 / 23)
+const openJourney = async (page) => {
+  await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' })
+  if (await page.locator('#welcome-overlay').isVisible()) await page.locator('#welcome-enter').click()
+  await page.locator('.view-button[data-view="solar"]').click()
+  await page.locator('#toggle-migration-modes').click()
+  await page.locator('[data-migration-mode="individual"]').click()
+  await expect(page.locator('.stork-bird')).toHaveCount(1)
+  await expect.poll(() => page.locator('.stork-pose.is-active').evaluate((image) => image.currentSrc)).toContain('/resident-still.webp')
+}
+const selectTerm = async (page, index) => {
+  await page.locator('[data-journey-term="' + index + '"]').evaluate((button) => button.click())
+  await expect.poll(() => page.evaluate(() => window.__mapApp.state.termIndex)).toBe(index)
+  expect(await page.evaluate(() => window.__mapApp.state.journeyZoneState.lockReason)).toBe(null)
+}
+const scrub = async (page, frame) => page.locator('#term-slider').evaluate((slider, value) => { slider.value = value; slider.dispatchEvent(new Event('input', { bubbles: true })) }, frame)
+const capture = async (page) => page.evaluate(() => ({ coordinate: document.querySelector('.stork-bird')?.dataset.coordinate, camera: document.querySelector('#journey-camera-surface')?.style.transform, path: document.querySelector('.journey-route-traveled')?.getAttribute('d'), frame: window.__mapApp.state.migrationFrame }))
+
+for (const viewport of [{ width: 1366, height: 768 }, { width: 1600, height: 1000 }, { width: 1920, height: 1080 }]) {
+  test('stork poses remain legible and outside the story card at ' + viewport.width, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    const errors = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    await openJourney(page)
+    await expect(page.locator('.stork-bird')).toHaveAttribute('data-action', 'wintering')
+    await selectTerm(page, 4)
+    await expect(page.locator('.stork-bird')).toHaveAttribute('data-pose', 'stopover')
+    await expect.poll(() => page.locator('.stork-pose.is-active').evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true)
+    await page.waitForTimeout(700)
+    const geometry = await page.evaluate(() => {
+      const bird = document.querySelector('.stork-pose.is-active').getBoundingClientRect()
+      const card = document.querySelector('#habitat-check-overlay').getBoundingClientRect()
+      return { width: bird.width, height: bird.height, clear: bird.right < card.left || bird.bottom < card.top, visible: bird.left > 0 && bird.right < innerWidth && bird.top > 95 && bird.bottom < innerHeight - 105 }
+    })
+    expect(geometry.width).toBeCloseTo(70, 0)
+    expect(geometry.height).toBeCloseTo(70, 0)
+    expect(geometry.clear).toBe(true)
+    expect(geometry.visible).toBe(true)
+    await page.screenshot({ path: 'artifacts/stork-behavior/arrival-' + viewport.width + '.png' })
+    const arrivalScale = await page.locator('#journey-camera-surface').evaluate((surface) => new DOMMatrixReadOnly(getComputedStyle(surface).transform).a)
+    await scrub(page, (termFrame(2) + termFrame(3)) / 2)
+    await expect(page.locator('.stork-bird')).toHaveAttribute('data-action', 'cruising')
+    const cruiseScale = await page.locator('#journey-camera-surface').evaluate((surface) => new DOMMatrixReadOnly(getComputedStyle(surface).transform).a)
+    expect(cruiseScale).toBeLessThan(arrivalScale - .15)
+    expect(arrivalScale).toBeLessThan(1.7)
+    await selectTerm(page, 5)
+    await expect(page.locator('.stork-bird')).toHaveAttribute('data-action', 'breeding')
+    const label = await page.locator('.stork-node-label span').evaluate((element) => {
+      const box = element.getBoundingClientRect()
+      const map = document.querySelector('#map').getBoundingClientRect()
+      return { visible: box.left >= map.left && box.right <= map.right, width: box.width }
+    })
+    expect(label.visible).toBe(true)
+    expect(label.width).toBeLessThan(240)
+    await page.screenshot({ path: 'artifacts/stork-behavior/breeding-' + viewport.width + '.png' })
+    expect(errors).toEqual([])
+  })
+}
+
+test('residency advances terms without drifting, then departs; pause freezes all layers', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 1000 })
+  await openJourney(page)
+  await page.locator('#play-term').click()
+  await expect(page.locator('.stork-pose.is-active')).toHaveAttribute('src', /resident.webp$/)
+  const before = await capture(page)
+  await page.waitForTimeout(750)
+  const during = await capture(page)
+  expect(during.coordinate).toBe(before.coordinate)
+  expect(during.camera).toBe(before.camera)
+  expect(during.path).toBe(before.path)
+  expect(during.frame).toBeGreaterThan(before.frame)
+  await page.locator('#play-term').click()
+  await expect(page.locator('.stork-pose.is-active')).toHaveAttribute('src', /resident-still.webp$/)
+  const paused = await capture(page)
+  await page.waitForTimeout(300)
+  expect(await capture(page)).toEqual(paused)
+  await selectTerm(page, 2)
+  await page.locator('#play-term').click()
+  await expect(page.locator('.stork-bird')).toHaveAttribute('data-pose', 'flight')
+  const frames = await page.evaluate(() => new Promise((resolve) => {
+    const samples = []
+    const collect = () => { samples.push({ frame: window.__mapApp.state.migrationFrame, coordinate: document.querySelector('.stork-bird').dataset.coordinate }); if (samples.length < 30) requestAnimationFrame(collect); else resolve(samples) }
+    requestAnimationFrame(collect)
+  }))
+  expect(frames.filter((sample) => sample.frame % 1 !== 0).length).toBeGreaterThan(20)
+  expect(new Set(frames.map((sample) => sample.coordinate)).size).toBeGreaterThan(20)
+})
+
+test('both delta arrivals dwell then leave automatically with no blocking zone queue', async ({ page }) => {
+  await openJourney(page)
+  for (const index of [4, 18]) {
+    await selectTerm(page, index)
+    await page.locator('#play-term').click()
+    await expect(page.locator('.stork-pose.is-active')).toHaveAttribute('src', /stopover.webp$/)
+    const before = await capture(page)
+    await page.waitForTimeout(900)
+    const during = await capture(page)
+    expect(during.coordinate).toBe(before.coordinate)
+    expect(during.camera).toBe(before.camera)
+    expect(during.path).toBe(before.path)
+    await expect(page.locator('.stork-bird')).toHaveAttribute('data-pose', 'flight', { timeout: 5500 })
+    await page.locator('#play-term').click()
+    expect(await page.evaluate(() => window.__mapApp.state.journeyZoneState.queuedZoneIds)).toEqual([])
+  }
+})
+
+test('scrubbing resolves immediately, regional transfer flies, and panorama/species/exit clean up', async ({ page }) => {
+  await openJourney(page)
+  for (const index of [18, 0, 5, 23, 4]) { await selectTerm(page, index); expect(await page.evaluate(() => window.__mapApp.state.journeyZoneState.lockReason)).toBe(null) }
+  await scrub(page, (termFrame(10) + termFrame(11)) / 2)
+  await expect(page.locator('.stork-bird')).toHaveAttribute('data-pose', 'flight')
+  await scrub(page, termFrame(7))
+  await expect(page.locator('.stork-bird')).toHaveAttribute('data-pose', 'resident')
+  await page.locator('#journey-panorama').click()
+  await expect(page.locator('.stork-bird')).toHaveAttribute('data-motion', 'paused')
+  await page.locator('#journey-follow-toggle').click()
+  await selectTerm(page, 4)
+  await expect(page.locator('.stork-bird')).toHaveAttribute('data-pose', 'stopover')
+  await page.locator('#experience-bird-select').selectOption('YR-C008')
+  await expect(page.locator('.stork-bird')).toHaveCount(0)
+  await expect(page.locator('.journey-bird-marker')).toHaveCount(1)
+  await page.locator('#experience-bird-select').selectOption('YR-C009')
+  await expect(page.locator('.stork-bird')).toHaveCount(1)
+  await page.locator('#journey-exit').click()
+  await expect(page.locator('.stork-bird')).toHaveCount(0)
+})
+
+test('reduced motion and background tabs use stills and resume without time jumps', async ({ page }) => {
+  await openJourney(page)
+  await selectTerm(page, 4)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.locator('#play-term').click()
+  await expect(page.locator('.stork-pose.is-active')).toHaveAttribute('src', /stopover-still.webp$/)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(page.locator('.stork-pose.is-active')).toHaveAttribute('src', /stopover.webp$/)
+  await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, value: true }); document.dispatchEvent(new Event('visibilitychange')) })
+  const before = await capture(page)
+  await page.waitForTimeout(650)
+  expect(await capture(page)).toEqual(before)
+  await expect(page.locator('.stork-pose.is-active')).toHaveAttribute('src', /stopover-still.webp$/)
+  await page.evaluate(() => { delete document.hidden; document.dispatchEvent(new Event('visibilitychange')) })
+  await page.waitForTimeout(150)
+  const after = await capture(page)
+  expect(after.frame).toBeGreaterThan(before.frame)
+  expect(after.frame - before.frame).toBeLessThan(3)
+})
+
+test('unavailable animated artwork falls back to still poses without blocking playback', async ({ page }) => {
+  await page.route('**/assets/journey/stork/resident.webp', (route) => route.abort())
+  await page.route('**/assets/journey/stork/stopover.webp', (route) => route.abort())
+  await openJourney(page)
+  await selectTerm(page, 4)
+  await page.locator('#play-term').click()
+  await expect(page.locator('.stork-pose.is-active')).toHaveAttribute('src', /stopover-still.webp$/)
+  expect(await page.locator('.stork-pose.is-active').evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true)
+  await expect(page.locator('.stork-bird')).toHaveAttribute('data-pose', 'flight', { timeout: 6000 })
+})

@@ -1,0 +1,483 @@
+{
+  "metadata": {
+    "title": "东亚迁徙地图轻量注记",
+    "updatedAt": "2026-10-12",
+    "crs": "EPSG:4326",
+    "coordinateOrder": "longitude, latitude",
+    "source": "CSV + GMBA Inventory v2.0 + curated sea label anchors"
+  },
+  "wetlands": [
+    {
+      "id": "honghe",
+      "nameZh": "三江平原(洪河)",
+      "nameEn": "Honghe NNR",
+      "longitude": 133.6937,
+      "latitude": 47.7961,
+      "role": "繁殖地 · 停歇地",
+      "showMain": true,
+      "showMainLabel": true,
+      "showOverview": true,
+      "sourceNote": "保护区中心；范围47°42'18-47°52'00N/133°34'38-133°46'29E"
+    },
+    {
+      "id": "xingkai",
+      "nameZh": "兴凯湖",
+      "nameEn": "Xingkai Lake / Khanka Lake",
+      "longitude": 132.4167,
+      "latitude": 45,
+      "role": "停歇地",
+      "showMain": true,
+      "showMainLabel": true,
+      "showOverview": true,
+      "sourceNote": "湖心；范围44°27'-45°24'N/131°59'-132°53'E"
+    },
+    {
+      "id": "yellow-river-delta",
+      "nameZh": "黄河三角洲",
+      "nameEn": "Yellow River Delta",
+      "longitude": 119.0439,
+      "latitude": 37.8151,
+      "role": "停歇地",
+      "showMain": true,
+      "showMainLabel": true,
+      "showOverview": true,
+      "sourceNote": "保护区(河口)代表点；保护区范围37°35'-38°12'N/118°33'-119°20'E"
+    },
+    {
+      "id": "wuliangsuhai",
+      "nameZh": "乌梁素海",
+      "nameEn": "Wuliangsuhai Lake",
+      "longitude": 108.9096,
+      "latitude": 40.97,
+      "role": "停歇地",
+      "showMain": true,
+      "showMainLabel": true,
+      "showOverview": false,
+      "sourceNote": "湖区通用标注点；范围40°47'-41°08'N/108°41'-108°58'E"
+    },
+    {
+      "id": "bohai-bay",
+      "nameZh": "渤海湾",
+      "nameEn": "Bohai Bay",
+      "longitude": 118.21,
+      "latitude": 38.5933,
+      "role": "停歇地",
+      "showMain": true,
+      "showMainLabel": false,
+      "showOverview": false,
+      "sourceNote": "湾中心；范围38°00'-39°15'N/117°30'-118°50'E"
+    },
+    {
+      "id": "poyang",
+      "nameZh": "鄱阳湖",
+      "nameEn": "Poyang Lake",
+      "longitude": 116.2167,
+      "latitude": 29.1667,
+      "role": "越冬地",
+      "showMain": true,
+      "showMainLabel": true,
+      "showOverview": true,
+      "sourceNote": "湖心；范围28°24'-29°46'N/115°49'-116°46'E"
+    },
+    {
+      "id": "dongting",
+      "nameZh": "洞庭湖",
+      "nameEn": "Dongting Lake",
+      "longitude": 112.9514,
+      "latitude": 29.3106,
+      "role": "越冬地",
+      "showMain": true,
+      "showMainLabel": false,
+      "showOverview": false,
+      "sourceNote": "湖心；范围28°30'-30°20'N/110°40'-113°10'E"
+    }
+  ],
+  "cities": [
+    {
+      "id": "novosibirsk",
+      "nameZh": "新西伯利亚",
+      "nameEn": "Novosibirsk",
+      "position": [
+        55.0302,
+        82.9204
+      ],
+      "className": "siberia",
+      "tier": "reference",
+      "showMainLabel": true,
+      "showOverviewLabel": true,
+      "offset": [
+        13,
+        -14
+      ],
+      "isMigrationOverlay": true,
+      "sourceNote": "市中心(鄂毕河畔)；俄罗斯西伯利亚联邦区"
+    },
+    {
+      "id": "krasnoyarsk",
+      "nameZh": "克拉斯诺亚尔斯克",
+      "nameEn": "Krasnoyarsk",
+      "position": [
+        56.0153,
+        92.8932
+      ],
+      "className": "siberia",
+      "tier": "reference",
+      "showMainLabel": true,
+      "showOverviewLabel": true,
+      "offset": [
+        13,
+        14
+      ],
+      "isMigrationOverlay": true,
+      "sourceNote": "市中心(叶尼塞河畔)；俄罗斯克拉斯诺亚尔斯克边疆区"
+    },
+    {
+      "id": "vladivostok",
+      "nameZh": "海参崴",
+      "nameEn": "Vladivostok",
+      "position": [
+        43.1155,
+        131.8855
+      ],
+      "className": "reference",
+      "tier": "reference",
+      "showMainLabel": true,
+      "showOverviewLabel": false,
+      "offset": [
+        13,
+        -14
+      ],
+      "isMigrationOverlay": true,
+      "sourceNote": "市中心；俄罗斯远东滨海边疆区"
+    },
+    {
+      "id": "shenyang",
+      "nameZh": "沈阳",
+      "nameEn": "Shenyang",
+      "position": [
+        41.8057,
+        123.4315
+      ],
+      "className": "reference",
+      "tier": "reference",
+      "showMainLabel": true,
+      "showOverviewLabel": false,
+      "offset": [
+        -13,
+        -14
+      ],
+      "isMigrationOverlay": true,
+      "sourceNote": "市中心；辽宁省"
+    },
+    {
+      "id": "tianjin",
+      "nameZh": "天津",
+      "nameEn": "Tianjin",
+      "position": [
+        39.0842,
+        117.201
+      ],
+      "className": "reference",
+      "tier": "reference",
+      "showMainLabel": true,
+      "showOverviewLabel": false,
+      "offset": [
+        13,
+        14
+      ],
+      "isMigrationOverlay": true,
+      "sourceNote": "市中心；直辖市"
+    },
+    {
+      "id": "dalian",
+      "nameZh": "大连",
+      "nameEn": "Dalian",
+      "position": [
+        38.914,
+        121.6147
+      ],
+      "className": "reference",
+      "tier": "reference",
+      "showMainLabel": false,
+      "showOverviewLabel": false,
+      "offset": [
+        13,
+        -14
+      ],
+      "isMigrationOverlay": true,
+      "sourceNote": "市中心；辽宁省"
+    },
+    {
+      "id": "chongqing",
+      "nameZh": "重庆",
+      "nameEn": "Chongqing",
+      "position": [
+        29.563,
+        106.551
+      ],
+      "className": "major",
+      "tier": "major",
+      "showMainLabel": true,
+      "showOverviewLabel": false,
+      "isMigrationOverlay": true,
+      "offset": [
+        13,
+        14
+      ],
+      "sourceNote": "WGS84 city centre, approximate"
+    },
+    {
+      "id": "taipei",
+      "nameZh": "台北",
+      "nameEn": "Taipei",
+      "position": [
+        25.033,
+        121.565
+      ],
+      "className": "major",
+      "tier": "major",
+      "showMainLabel": true,
+      "showOverviewLabel": false,
+      "isMigrationOverlay": true,
+      "offset": [
+        13,
+        -14
+      ],
+      "sourceNote": "WGS84 city centre, approximate"
+    },
+    {
+      "id": "changchun",
+      "nameZh": "长春",
+      "nameEn": "Changchun",
+      "position": [
+        43.8171,
+        125.3235
+      ],
+      "className": "reference supplemental",
+      "tier": "reference",
+      "showMainLabel": true,
+      "showOverviewLabel": false,
+      "isMigrationOverlay": true,
+      "offset": [
+        -13,
+        -14
+      ],
+      "sourceNote": "WGS84 city centre, approximate"
+    },
+    {
+      "id": "jinan",
+      "nameZh": "济南",
+      "nameEn": "Jinan",
+      "position": [
+        36.6512,
+        117.1201
+      ],
+      "className": "reference supplemental",
+      "tier": "reference",
+      "showMainLabel": false,
+      "showOverviewLabel": false,
+      "isMigrationOverlay": true,
+      "offset": [
+        -13,
+        -14
+      ],
+      "sourceNote": "WGS84 city centre, approximate"
+    },
+    {
+      "id": "nanjing",
+      "nameZh": "南京",
+      "nameEn": "Nanjing",
+      "position": [
+        32.0603,
+        118.7969
+      ],
+      "className": "reference supplemental",
+      "tier": "reference",
+      "showMainLabel": true,
+      "showOverviewLabel": false,
+      "isMigrationOverlay": true,
+      "offset": [
+        13,
+        14
+      ],
+      "sourceNote": "WGS84 city centre, approximate"
+    },
+    {
+      "id": "hangzhou",
+      "nameZh": "杭州",
+      "nameEn": "Hangzhou",
+      "position": [
+        30.2741,
+        120.1551
+      ],
+      "className": "reference supplemental",
+      "tier": "reference",
+      "showMainLabel": false,
+      "showOverviewLabel": false,
+      "isMigrationOverlay": true,
+      "offset": [
+        13,
+        -14
+      ],
+      "sourceNote": "WGS84 city centre, approximate"
+    },
+    {
+      "id": "sapporo",
+      "nameZh": "札幌",
+      "nameEn": "Sapporo",
+      "position": [
+        43.0618,
+        141.3545
+      ],
+      "className": "reference supplemental",
+      "tier": "reference",
+      "showMainLabel": true,
+      "showOverviewLabel": false,
+      "isMigrationOverlay": true,
+      "offset": [
+        13,
+        -14
+      ],
+      "sourceNote": "WGS84 city centre, approximate"
+    },
+    {
+      "id": "kyoto",
+      "nameZh": "京都",
+      "nameEn": "Kyoto",
+      "position": [
+        35.0116,
+        135.7681
+      ],
+      "className": "reference supplemental",
+      "tier": "reference",
+      "showMainLabel": false,
+      "showOverviewLabel": false,
+      "isMigrationOverlay": true,
+      "offset": [
+        13,
+        14
+      ],
+      "sourceNote": "WGS84 city centre, approximate"
+    }
+  ],
+  "mountainLabels": [
+    {
+      "id": "greater-khingan",
+      "nameZh": "大兴安岭",
+      "longitude": 121.3,
+      "latitude": 47.2,
+      "showOverview": true,
+      "showMainLabel": true
+    },
+    {
+      "id": "lesser-khingan",
+      "nameZh": "小兴安岭",
+      "longitude": 128,
+      "latitude": 48.2,
+      "showOverview": false,
+      "showMainLabel": false
+    },
+    {
+      "id": "changbai",
+      "nameZh": "长白山",
+      "longitude": 128.1,
+      "latitude": 42.1,
+      "showOverview": true,
+      "showMainLabel": true
+    },
+    {
+      "id": "yan-mountains",
+      "nameZh": "燕山",
+      "longitude": 116.7,
+      "latitude": 40.5,
+      "showOverview": false,
+      "showMainLabel": false
+    },
+    {
+      "id": "yin-mountains",
+      "nameZh": "阴山山脉",
+      "longitude": 109.4,
+      "latitude": 40.9,
+      "showOverview": false,
+      "showMainLabel": false
+    },
+    {
+      "id": "qinling",
+      "nameZh": "秦岭",
+      "longitude": 108.4,
+      "latitude": 33.8,
+      "showOverview": true,
+      "showMainLabel": true
+    },
+    {
+      "id": "sikhote-alin",
+      "nameZh": "锡霍特山脉",
+      "longitude": 136.2,
+      "latitude": 45.8,
+      "showOverview": true,
+      "showMainLabel": true
+    }
+  ],
+  "seaLabels": [
+    {
+      "id": "sea-okhotsk",
+      "nameZh": "鄂霍次克海",
+      "nameEn": "Sea of Okhotsk",
+      "longitude": 149,
+      "latitude": 54.5,
+      "rotation": -12,
+      "axisLength": 178,
+      "showOverview": false
+    },
+    {
+      "id": "sea-japan",
+      "nameZh": "日本海",
+      "nameEn": "Sea of Japan",
+      "longitude": 135.5,
+      "latitude": 40.5,
+      "rotation": -24,
+      "axisLength": 148,
+      "showOverview": true
+    },
+    {
+      "id": "yellow-sea",
+      "nameZh": "黄海",
+      "nameEn": "Yellow Sea",
+      "longitude": 123,
+      "latitude": 35,
+      "rotation": -62,
+      "axisLength": 118,
+      "showOverview": true
+    },
+    {
+      "id": "bohai-sea",
+      "nameZh": "渤海",
+      "nameEn": "Bohai Sea",
+      "longitude": 119.5,
+      "latitude": 39.05,
+      "rotation": -16,
+      "axisLength": 88,
+      "showOverview": true
+    },
+    {
+      "id": "east-china-sea",
+      "nameZh": "东海",
+      "nameEn": "East China Sea",
+      "longitude": 127,
+      "latitude": 28,
+      "rotation": -26,
+      "axisLength": 166,
+      "showOverview": true
+    },
+    {
+      "id": "south-china-sea",
+      "nameZh": "南海",
+      "nameEn": "South China Sea",
+      "longitude": 114.3,
+      "latitude": 16.3,
+      "rotation": -18,
+      "axisLength": 184,
+      "showOverview": true
+    }
+  ]
+}

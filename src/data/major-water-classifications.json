@@ -1,0 +1,1127 @@
+{
+  "version": "manual-major-v1",
+  "title": "黄河流域140个代表性水体人工分类清单",
+  "classificationNote": "逐面显式分类；前端不得根据名称或2015栅格动态改写类别。",
+  "entries": [
+    {
+      "lake_id": "hyda-1252fdb0d0cf",
+      "source_index": 93,
+      "name": "万波爱马湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-a3fb351ec420",
+      "source_index": 94,
+      "name": "日玛错根",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-6bd273099116",
+      "source_index": 95,
+      "name": "错陇日阿",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-6247404fdcd6",
+      "source_index": 96,
+      "name": "邹玛错干",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-0e61e50f3af1",
+      "source_index": 97,
+      "name": "邹玛错干玛",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-f4629c872548",
+      "source_index": 98,
+      "name": "茶木错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-e48dc8488b08",
+      "source_index": 99,
+      "name": "桌让错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-bbc78b1b8e48",
+      "source_index": 100,
+      "name": "寇察",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-df485ebc4c4e",
+      "source_index": 101,
+      "name": "阿木措",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c7caaf666ad0",
+      "source_index": 102,
+      "name": "汪藏因姆错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-31574d7e7d36",
+      "source_index": 103,
+      "name": "烈拉烈姆错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-bf22e1ae798d",
+      "source_index": 104,
+      "name": "尕拉拉错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-81de48250638",
+      "source_index": 105,
+      "name": "刊穷哈勒错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-a111b4765d7b",
+      "source_index": 106,
+      "name": "哈姜盐池(哈姜茶卡)",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-60eb649f30bc",
+      "source_index": 107,
+      "name": "龙热错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-91e23074d6cc",
+      "source_index": 108,
+      "name": "阿涌贡玛错(上星星海)",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-11fdd661ef6c",
+      "source_index": 109,
+      "name": "阿涌哇玛错(中星星海)",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-76c83df5640c",
+      "source_index": 110,
+      "name": "阿涌尕玛错(下星星海)",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-bf2a119267f5",
+      "source_index": 111,
+      "name": "江蒙错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-4bd437a223ba",
+      "source_index": 112,
+      "name": "玛隆错根",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-d900720ffe6f",
+      "source_index": 113,
+      "name": "日格错岔玛(错岔玛)",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-8f93134dbfb3",
+      "source_index": 118,
+      "name": "龙羊峡水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-358c9fe6874d",
+      "source_index": 119,
+      "name": "岗纳格玛错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-176fe17be176",
+      "source_index": 120,
+      "name": "海狮湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c422f63f659e",
+      "source_index": 122,
+      "name": "鄂陵湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-fdab2fcea392",
+      "source_index": 124,
+      "name": "哈阿错纳霍玛",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-1cf148e4972b",
+      "source_index": 125,
+      "name": "扎让错尕库",
+      "waterClass": "lake",
+      "waterClassBasis": "“错”是藏语湖泊名称，按湖泊类别呈现。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-53613f2575b9",
+      "source_index": 126,
+      "name": "约日错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-e276b8c99925",
+      "source_index": 127,
+      "name": "错尔加拉",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-283a9048c274",
+      "source_index": 128,
+      "name": "热蒙错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-e4d0ed711e0c",
+      "source_index": 129,
+      "name": "冬拉错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-bff243066eaa",
+      "source_index": 130,
+      "name": "多格恰",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-7d5027de753e",
+      "source_index": 131,
+      "name": "夏曲错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-340664b9cea1",
+      "source_index": 132,
+      "name": "错尔根错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c556322e47b7",
+      "source_index": 133,
+      "name": "错斯多错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-a5291d5faa9b",
+      "source_index": 134,
+      "name": "希门错妖女湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-f801573658c5",
+      "source_index": 135,
+      "name": "日干错贡玛",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-1c0a6e03bbc1",
+      "source_index": 149,
+      "name": "希门错(仙女湖)",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-032bc44067dd",
+      "source_index": 150,
+      "name": "日干错尕玛",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-f31a5f870243",
+      "source_index": 151,
+      "name": "冬草阿隆",
+      "waterClass": "lake",
+      "waterClassBasis": "按命名水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-abd8e1b22962",
+      "source_index": 153,
+      "name": "扎陵湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-6ef4f6601202",
+      "source_index": 154,
+      "name": "公伯峡水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-ddae70e5cbb7",
+      "source_index": 156,
+      "name": "多石峡湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-6a460f37b772",
+      "source_index": 157,
+      "name": "平头湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-81d899877cac",
+      "source_index": 158,
+      "name": "独角湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-54e1eda4322a",
+      "source_index": 159,
+      "name": "茶错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-d83dbfb71004",
+      "source_index": 160,
+      "name": "河曲水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-87f5d9139cb4",
+      "source_index": 165,
+      "name": "宝鸡峡林家村水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-4f997a778908",
+      "source_index": 166,
+      "name": "九甸峡水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-3754a8c6c57e",
+      "source_index": 167,
+      "name": "冯家山水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-1baa33fb1023",
+      "source_index": 168,
+      "name": "宝鸡峡王家崖水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-cb839fc0c8be",
+      "source_index": 169,
+      "name": "石头河水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-9b15254a3c2d",
+      "source_index": 175,
+      "name": "沃布钦错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-fb327010f1f9",
+      "source_index": 176,
+      "name": "巴家咀水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-ac4abbb8902d",
+      "source_index": 177,
+      "name": "常爷池",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-107cb3c22bab",
+      "source_index": 178,
+      "name": "东峡水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-f4ac0f34a6d0",
+      "source_index": 180,
+      "name": "苏只水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c708269f7f35",
+      "source_index": 181,
+      "name": "幕错干",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-57c5ca09fd1d",
+      "source_index": 187,
+      "name": "黄河",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-560e28e43cc1",
+      "source_index": 188,
+      "name": "黄河(玛曲)",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-7ae55e235b87",
+      "source_index": 189,
+      "name": "瓦延诺尔错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-92c078492bcc",
+      "source_index": 190,
+      "name": "当尔嘎千错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-2ef90f5200f8",
+      "source_index": 191,
+      "name": "兴错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c770dfe8e16e",
+      "source_index": 192,
+      "name": "黄河",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-407eb75ed02c",
+      "source_index": 193,
+      "name": "错热洼坚",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-758c29a564c0",
+      "source_index": 194,
+      "name": "哈丘错干",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-93069a119adb",
+      "source_index": 195,
+      "name": "隆冈木措",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-e3493c81558e",
+      "source_index": 196,
+      "name": "尕海湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-386869bea548",
+      "source_index": 197,
+      "name": "金渭湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-ca45b14da5db",
+      "source_index": 198,
+      "name": "黄河",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-6697b59f89cd",
+      "source_index": 199,
+      "name": "黄河",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-d9737d2444d6",
+      "source_index": 201,
+      "name": "嘎尔当",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-eab27e5bbe66",
+      "source_index": 202,
+      "name": "黄河",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c2039fffa5b7",
+      "source_index": 204,
+      "name": "硝池",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-0559b3f1ef8a",
+      "source_index": 205,
+      "name": "圣天湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-b6dd1a21a494",
+      "source_index": 206,
+      "name": "伍姓湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-2589e40442e8",
+      "source_index": 207,
+      "name": "咸阳湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-df734c301618",
+      "source_index": 209,
+      "name": "硝池",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-2b1f23a06220",
+      "source_index": 210,
+      "name": "凤湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-38092abb3975",
+      "source_index": 211,
+      "name": "天骄湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-d0268d9a5162",
+      "source_index": 214,
+      "name": "任庄水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-8a0c06816323",
+      "source_index": 215,
+      "name": "窄口水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-bc09d6cb2fc3",
+      "source_index": 216,
+      "name": "陆浑水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-01240e0c2389",
+      "source_index": 217,
+      "name": "刘瑶水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-3bb639bf9c79",
+      "source_index": 218,
+      "name": "三门峡水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-602853275d84",
+      "source_index": 219,
+      "name": "张峰水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-a8175cb4922f",
+      "source_index": 220,
+      "name": "浍河二库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-864f3a163e34",
+      "source_index": 221,
+      "name": "浍河水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-1acf29282f3f",
+      "source_index": 222,
+      "name": "小河口水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-e1f613601e99",
+      "source_index": 223,
+      "name": "宝鸡峡泔河水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-e656f37403bc",
+      "source_index": 224,
+      "name": "羊毛湾水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-6028a876f8d5",
+      "source_index": 237,
+      "name": "尖岗水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-81fc17f56634",
+      "source_index": 287,
+      "name": "小浪底水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-5d667a9635a3",
+      "source_index": 288,
+      "name": "黑河金盆水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-1d51deb58704",
+      "source_index": 290,
+      "name": "故县水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-5907b3550724",
+      "source_index": 291,
+      "name": "黄河",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c9320f8be484",
+      "source_index": 298,
+      "name": "洛河",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c4a53d23e77d",
+      "source_index": 301,
+      "name": "洛河",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-a9f580bcbed2",
+      "source_index": 304,
+      "name": "黄河",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c947b9d734e2",
+      "source_index": 305,
+      "name": "西霞院水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-b0f9eb1136e2",
+      "source_index": 308,
+      "name": "龙湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-aaa2527def56",
+      "source_index": 316,
+      "name": "西安湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c74ef7d87a18",
+      "source_index": 319,
+      "name": "白墙水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-0ab5ac5e0be1",
+      "source_index": 322,
+      "name": "桃曲坡水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-7ed940e7102f",
+      "source_index": 323,
+      "name": "南沟门水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-7e3bbbb80f73",
+      "source_index": 324,
+      "name": "罗敷湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-8c3222be57ac",
+      "source_index": 325,
+      "name": "河口村水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-a1e719f37fb1",
+      "source_index": 326,
+      "name": "罗敷湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-e290e2ea21bc",
+      "source_index": 347,
+      "name": "黄河灌溉调蓄水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-ac35bfc88d8e",
+      "source_index": 350,
+      "name": "东周水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-096b379f4406",
+      "source_index": 351,
+      "name": "金斗水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-2befc3d7928f",
+      "source_index": 352,
+      "name": "光明水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-d25b93876343",
+      "source_index": 471,
+      "name": "东平湖水库（东平湖）",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-0c30d24e441b",
+      "source_index": 472,
+      "name": "东平湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-2fe66eaaf1ff",
+      "source_index": 572,
+      "name": "柳池",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-a0ee5b03c607",
+      "source_index": 573,
+      "name": "雁鸣湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-2a3f2760a3b7",
+      "source_index": 628,
+      "name": "日莫喀错",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c5423f8d5949",
+      "source_index": 631,
+      "name": "错尕尔当",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-5adedde9dae4",
+      "source_index": 643,
+      "name": "东大滩水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-5effeaabb3bd",
+      "source_index": 644,
+      "name": "黑泉水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-b382da6807e5",
+      "source_index": 659,
+      "name": "李家峡水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-1147a2f3b55f",
+      "source_index": 664,
+      "name": "石头峡水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c8c3bec68840",
+      "source_index": 665,
+      "name": "纳子峡水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-9502ac9210a2",
+      "source_index": 669,
+      "name": "康杨水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-39ceca049ed9",
+      "source_index": 671,
+      "name": "黄河(玛曲)",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-f1d8f0a6e64b",
+      "source_index": 672,
+      "name": "黄河",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-3014447ddc95",
+      "source_index": 675,
+      "name": "黄河",
+      "waterClass": "river",
+      "waterClassBasis": "根据水体属性归入河流类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-7a3f3cdaff11",
+      "source_index": 690,
+      "name": "直岗拉卡水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-82ab2ad6ef84",
+      "source_index": 693,
+      "name": "拉西瓦水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-cf36a79a7555",
+      "source_index": 694,
+      "name": "西夏水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c74388d4fa85",
+      "source_index": 695,
+      "name": "如意湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-f7b6a8fbaea9",
+      "source_index": 696,
+      "name": "南沙海",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-7c8d3284c017",
+      "source_index": 697,
+      "name": "长山头水库",
+      "waterClass": "reservoir",
+      "waterClassBasis": "根据水体属性归入水库/坑塘类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-b5fd4c8e5e2e",
+      "source_index": 708,
+      "name": "鹤泉湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-53168f8157ba",
+      "source_index": 709,
+      "name": "鹤泉湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-7596cbb4df54",
+      "source_index": 710,
+      "name": "鸣翠湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-f4783bdf6b5a",
+      "source_index": 711,
+      "name": "鸣萃湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-d4458fdb8854",
+      "source_index": 712,
+      "name": "七十二联湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-c49028df7f2d",
+      "source_index": 713,
+      "name": "清水湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    },
+    {
+      "lake_id": "hyda-1239a2e6baa7",
+      "source_index": 714,
+      "name": "罗家湖",
+      "waterClass": "lake",
+      "waterClassBasis": "根据水体属性归入湖泊类别。",
+      "reviewStatus": "approved"
+    }
+  ]
+}

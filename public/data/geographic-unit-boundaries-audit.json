@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-08-29T08:06:20.553Z",
+  "status": "complete",
+  "crs": "EPSG:4326 / CRS84 coordinate order",
+  "units": [
+    {
+      "id": "loess_plateau",
+      "name": "黄土高原",
+      "input": "地图基本底图数据\\地理单元范围\\黄土高原\\黄土高原空间范围\\黄土高原空间范围.shp",
+      "outputFeatureCount": 179,
+      "sourceAreaKm2": 648901,
+      "visibleAreaKm2": 648901,
+      "basinIntersectionAreaKm2": 573409,
+      "displayMask": [
+        "ningxia_plain",
+        "hetao_plain",
+        "qinghai_tibet_plateau"
+      ],
+      "status": "renderable"
+    },
+    {
+      "id": "qinghai_tibet_plateau",
+      "name": "青藏高原",
+      "input": "地图基本底图数据\\地理单元范围\\青藏高原\\DBATP\\DBATP_Polygon.shp",
+      "outputFeatureCount": 19,
+      "sourceAreaKm2": 2543347,
+      "visibleAreaKm2": 951072,
+      "basinIntersectionAreaKm2": 197735,
+      "displayMask": [
+        "loess_plateau"
+      ],
+      "status": "renderable"
+    },
+    {
+      "id": "yellow_river_delta",
+      "name": "黄河三角洲",
+      "input": "地图基本底图数据\\地理单元范围\\黄河三角洲\\现代黄河三角洲.shp",
+      "outputFeatureCount": 17,
+      "sourceAreaKm2": 7339,
+      "visibleAreaKm2": 7339,
+      "basinIntersectionAreaKm2": 1675,
+      "displayMask": [],
+      "status": "renderable"
+    },
+    {
+      "id": "ningxia_plain",
+      "name": "宁夏平原",
+      "input": "地图基本底图数据\\地理单元范围\\宁夏平原\\宁夏平原.shp",
+      "outputFeatureCount": 24,
+      "sourceAreaKm2": 10891,
+      "visibleAreaKm2": 10891,
+      "basinIntersectionAreaKm2": 10886,
+      "displayMask": [],
+      "status": "renderable"
+    },
+    {
+      "id": "hetao_plain",
+      "name": "河套平原",
+      "input": "地图基本底图数据\\地理单元范围\\河套平原\\河套平原.shp",
+      "outputFeatureCount": 23,
+      "sourceAreaKm2": 25679,
+      "visibleAreaKm2": 25681,
+      "basinIntersectionAreaKm2": 25681,
+      "displayMask": [],
+      "status": "renderable"
+    }
+  ],
+  "pendingUnits": [],
+  "checks": {
+    "falseBasinClipEdgesRenderedAsUnitBoundaries": false,
+    "administrativeBoundariesUsed": false,
+    "protectedAreaBoundariesUsedAsLandformUnits": false,
+    "hardUnitBoundaryLinesRenderedByDefault": false,
+    "priorityMaskingApplied": true,
+    "plateauOverlapTransitionPresent": true
+  }
+}

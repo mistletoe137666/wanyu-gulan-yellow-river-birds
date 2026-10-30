@@ -1,0 +1,64 @@
+# ============ 凭据与密钥（勿删）============
+.env
+.env.local
+.env.*.local
+amapAPI/
+amapAPI_key.env
+*key*.txt
+*key*.env
+
+# ============ 构建产物与依赖 ============
+node_modules/
+dist/
+.vite/
+
+# ============ 原始数据与过程资产（不入库）============
+地图基本底图数据/
+过程资料/
+promo-video/
+迁徙群像/
+迁徙群像_gif版/
+迁徙群像24只鸟图片/
+backups/
+_snapshots/
+tmp/
+output/
+artifacts/
+截图/
+抠图/
+cover/
+封面参考/
+image/
+无用/
+ARCGIS/
+答辩/
+星湖杯地图设计大赛/
+.playwright-mcp/
+test-results/
+project-data/
+data/raw/
+
+# ============ 运行时二进制素材（不入库）============
+public/assets/
+public/videos/
+*.mp4
+*.mov
+*.avi
+*.gif
+
+# ============ 系统与临时文件 ============
+*.log
+Thumbs.db
+desktop.ini
+
+# ============ 中文/其他命名的凭据兜底 ============
+*密钥*
+*密码*
+*secret*
+*.pem
+*.pfx
+current-cover-before*.png
+
+# ============ 第三方受限数据（沿用原规则）============
+public/data/amap-hydro-pois.json
+public/data/amap-hydro-pois-wgs84.geojson

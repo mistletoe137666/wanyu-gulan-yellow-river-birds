@@ -1,0 +1,14 @@
+type,site_id,name_cn,name_en,country,province_region,lon,lat,accuracy,note,source
+breeding,B1,蒙古库苏古尔省,Khovsgol Aimag,蒙古,库苏古尔省,101.00,50.00,approx,核心繁殖地(卫星追踪雌鸟起点),Kessler2013
+breeding,B2,蒙古东部乔巴山,Choibalsan East Mongolia,蒙古,东方省,114.53,48.07,approx,繁殖地(2018-19 GPS-GSM追踪),JOrnithol2022
+breeding,B3,俄罗斯外贝加尔,Transbaikalia Russia,俄罗斯,外贝加尔边疆区,113.50,52.03,approx,繁殖地,文献
+breeding,B4,内蒙古图牧吉,Tumuji NR,中国,内蒙古,123.00,46.29,approx,繁殖地/救助佩戴点,图牧吉2024
+breeding,B5,哈萨克斯坦南部(奇姆肯特),Shymkent Kazakhstan,哈萨克斯坦,南哈萨克斯坦,69.60,42.32,approx,西部亚种繁殖地,行动计划
+breeding,B6,新疆,Xinjiang,中国,新疆,87.62,43.82,approx,西部亚种繁殖地(3月中旬首批),行动计划
+wintering,W1,陕西西安黄河湿地,Xian Yellow River Wetland,中国,陕西,108.94,34.34,approx,核心越冬地(占中国越冬35%),Kessler2013
+wintering,W2,陕西渭南黄河湿地,Weinan Yellow River Wetland,中国,陕西,109.51,34.50,approx,越冬地,调查
+wintering,W3,山西河津黄河湿地,Hejin Yellow River Wetland,中国,山西,110.71,35.59,approx,越冬地(占26%),调查
+wintering,W4,河北沧州,Cangzhou,中国,河北,116.84,38.30,approx,越冬地(占17%),调查
+wintering,W5,河南郑州,Zhengzhou,中国,河南,113.63,34.75,approx,越冬地(占17%),调查
+wintering,W6,乌兹别克斯坦/哈萨克斯坦南部,Southern Uzbekistan,乌兹别克斯坦,南部,69.30,41.30,approx,西部亚种越冬地,行动计划
+stopover,S1,内蒙古巴彦淖尔,Bayannur,中国,内蒙古,107.42,40.74,approx,关键中途停歇地(农业绿洲),Kessler2013

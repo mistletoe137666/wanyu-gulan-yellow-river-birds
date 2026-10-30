@@ -1,0 +1,127 @@
+{
+  "version": "habitat-closeups-v2",
+  "coordinateSystem": "WGS84",
+  "rendering": "local-dem-wetland-atlas",
+  "items": [
+    {
+      "wetlandId": "w09",
+      "name": "黄河湿地国家级自然保护区（三门峡段）",
+      "imageUrl": "/data/habitat-closeups/w09.png",
+      "bounds": {
+        "west": 110.15775,
+        "south": 34.21375,
+        "east": 112.37225,
+        "north": 35.39625
+      },
+      "focusCenter": [
+        111.265,
+        34.805
+      ],
+      "suggestedZoom": {
+        "initial": 8.45,
+        "minimum": 7.1,
+        "maximum": 18
+      },
+      "cameraMode": "viewport-cover",
+      "coverageScale": 2.15,
+      "realBoundary": false,
+      "boundaryStatus": "not-drawn"
+    },
+    {
+      "wetlandId": "w13",
+      "name": "黄河三角洲国家级自然保护区",
+      "imageUrl": "/data/habitat-closeups/w13.png",
+      "bounds": {
+        "west": 117.79,
+        "south": 36.76525,
+        "east": 120.37,
+        "north": 38.76475
+      },
+      "focusCenter": [
+        119.08,
+        37.765
+      ],
+      "suggestedZoom": {
+        "initial": 8.05,
+        "minimum": 7,
+        "maximum": 18
+      },
+      "cameraMode": "viewport-cover",
+      "coverageScale": 2.15,
+      "realBoundary": false,
+      "boundaryStatus": "not-drawn"
+    },
+    {
+      "wetlandId": "w15",
+      "name": "隆宝滩湿地",
+      "imageUrl": "/data/habitat-closeups/w15.png",
+      "bounds": {
+        "west": 95.597,
+        "south": 32.26,
+        "east": 97.403,
+        "north": 33.98
+      },
+      "focusCenter": [
+        96.5,
+        33.12
+      ],
+      "suggestedZoom": {
+        "initial": 8.45,
+        "minimum": 7.1,
+        "maximum": 18
+      },
+      "cameraMode": "viewport-cover",
+      "coverageScale": 2.15,
+      "realBoundary": false,
+      "boundaryStatus": "not-drawn"
+    },
+    {
+      "wetlandId": "w16",
+      "name": "青海湖",
+      "imageUrl": "/data/habitat-closeups/w16.png",
+      "bounds": {
+        "west": 98.59325,
+        "south": 35.82075,
+        "east": 101.79675,
+        "north": 37.94925
+      },
+      "focusCenter": [
+        100.195,
+        36.885
+      ],
+      "suggestedZoom": {
+        "initial": 7.95,
+        "minimum": 7,
+        "maximum": 18
+      },
+      "cameraMode": "viewport-cover",
+      "coverageScale": 2.15,
+      "realBoundary": true,
+      "boundaryStatus": "matched"
+    },
+    {
+      "wetlandId": "w19",
+      "name": "红碱淖",
+      "imageUrl": "/data/habitat-closeups/w19.png",
+      "bounds": {
+        "west": 109.4285,
+        "south": 38.756,
+        "east": 110.3315,
+        "north": 39.444
+      },
+      "focusCenter": [
+        109.88,
+        39.1
+      ],
+      "suggestedZoom": {
+        "initial": 9.05,
+        "minimum": 7.7,
+        "maximum": 18
+      },
+      "cameraMode": "viewport-cover",
+      "coverageScale": 2.15,
+      "realBoundary": true,
+      "boundaryStatus": "matched"
+    }
+  ]
+}

@@ -1,0 +1,1385 @@
+{
+  "type": "FeatureCollection",
+  "name": "yellow-river-cities",
+  "metadata": {
+    "title": "黄河流域市级城市注记",
+    "selection": "与项目黄河流域边界相交的市级行政区（GADM ADM2）",
+    "source": "GADM 4.1 China ADM2（在线下载）与项目城市.csv",
+    "source_url": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_CHN_2.json",
+    "coordinate_reference_system": "WGS84",
+    "excluded_obsolete_units": [
+      "莱芜（已并入济南市）"
+    ],
+    "feature_count": 76
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-5-1-1",
+        "name": "白银",
+        "province": "甘肃省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.5364,
+          36.449995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-5-2-1",
+        "name": "定西",
+        "province": "甘肃省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.55665,
+          35.089361
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-5-3-1",
+        "name": "甘南藏族自治州",
+        "province": "甘肃省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.39555,
+          34.3382
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-5-7-1",
+        "name": "兰州",
+        "province": "甘肃省",
+        "priority": 90,
+        "coordinate_basis": "项目城市表行政中心坐标",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.83,
+          36.06
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-5-8-1",
+        "name": "临夏回族自治州",
+        "province": "甘肃省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.2684,
+          35.57865
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-5-9-1",
+        "name": "陇南",
+        "province": "甘肃省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.669502,
+          34.240212
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-5-10-1",
+        "name": "平凉",
+        "province": "甘肃省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.599,
+          35.315
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-5-11-1",
+        "name": "庆阳",
+        "province": "甘肃省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.53425,
+          36.1993
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-5-12-1",
+        "name": "天水",
+        "province": "甘肃省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.64705,
+          34.713851
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-5-13-1",
+        "name": "武威",
+        "province": "甘肃省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.9118,
+          37.116725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-5-14-1",
+        "name": "张掖",
+        "province": "甘肃省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.540506,
+          37.657949
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-12-1-1",
+        "name": "安阳",
+        "province": "河南省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.6852,
+          35.447211
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-12-2-1",
+        "name": "鹤壁",
+        "province": "河南省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.593464,
+          35.640127
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-12-4-1",
+        "name": "济源",
+        "province": "河南省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.39365,
+          35.0912
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-12-3-1",
+        "name": "焦作",
+        "province": "河南省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.031036,
+          35.061711
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-12-5-1",
+        "name": "开封",
+        "province": "河南省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.5279,
+          34.9092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-12-7-1",
+        "name": "洛阳",
+        "province": "河南省",
+        "priority": 70,
+        "coordinate_basis": "项目城市表行政中心坐标",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.45,
+          34.62
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-12-8-1",
+        "name": "南阳",
+        "province": "河南省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.584167,
+          33.726559
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-12-9-1",
+        "name": "平顶山",
+        "province": "河南省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.623979,
+          34.323428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-12-10-1",
+        "name": "濮阳",
+        "province": "河南省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.48775,
+          35.72575
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-12-11-1",
+        "name": "三门峡",
+        "province": "河南省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.1912,
+          34.427256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-12-13-1",
+        "name": "新乡",
+        "province": "河南省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.289666,
+          35.181817
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-12-16-1",
+        "name": "郑州",
+        "province": "河南省",
+        "priority": 90,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.4585,
+          34.668561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-19-1-1",
+        "name": "阿拉善盟",
+        "province": "内蒙古自治区",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.964203,
+          38.90493
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-19-3-1",
+        "name": "巴彦淖尔",
+        "province": "内蒙古自治区",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.035228,
+          41.01769
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-19-2-1",
+        "name": "包头",
+        "province": "内蒙古自治区",
+        "priority": 70,
+        "coordinate_basis": "项目城市表行政中心坐标",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.83,
+          40.66
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-19-7-1",
+        "name": "鄂尔多斯",
+        "province": "内蒙古自治区",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.97145,
+          39.2439
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-19-5-1",
+        "name": "呼和浩特",
+        "province": "内蒙古自治区",
+        "priority": 70,
+        "coordinate_basis": "项目城市表行政中心坐标",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.65,
+          40.82
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-19-10-1",
+        "name": "乌海",
+        "province": "内蒙古自治区",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8506,
+          39.5852
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-19-9-1",
+        "name": "乌兰察布",
+        "province": "内蒙古自治区",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.241139,
+          40.81473
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-20-1-1",
+        "name": "固原",
+        "province": "寧夏回族自治區",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.1347,
+          35.9308
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-20-2-1",
+        "name": "石嘴山",
+        "province": "寧夏回族自治區",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.4682,
+          38.8591
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-20-3-1",
+        "name": "吴忠",
+        "province": "寧夏回族自治區",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.47025,
+          37.4151
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-20-4-1",
+        "name": "银川",
+        "province": "寧夏回族自治區",
+        "priority": 95,
+        "coordinate_basis": "项目城市表行政中心坐标",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.27,
+          38.47
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-20-5-1",
+        "name": "中卫",
+        "province": "寧夏回族自治區",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.2237,
+          36.96045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-21-1-1",
+        "name": "果洛藏族自治州",
+        "province": "青海省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.35485,
+          34.340954
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-21-3-1",
+        "name": "海北藏族自治州",
+        "province": "青海省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.81918,
+          37.538557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-21-4-1",
+        "name": "海东",
+        "province": "青海省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.36285,
+          36.30225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-21-5-1",
+        "name": "海南藏族自治州",
+        "province": "青海省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.405652,
+          35.684792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-21-6-1",
+        "name": "海西蒙古族藏族自治州",
+        "province": "青海省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.068866,
+          36.023467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-21-7-1",
+        "name": "黄南藏族自治州",
+        "province": "青海省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.56585,
+          35.12145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-21-8-1",
+        "name": "西宁",
+        "province": "青海省",
+        "priority": 90,
+        "coordinate_basis": "项目城市表行政中心坐标",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.78,
+          36.62
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-21-2-1",
+        "name": "玉树藏族自治州",
+        "province": "青海省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.791369,
+          34.703492
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-23-1-1",
+        "name": "滨州",
+        "province": "山东省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.889268,
+          37.296598
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-23-2-1",
+        "name": "德州",
+        "province": "山东省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.707418,
+          36.631751
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-23-3-1",
+        "name": "东营",
+        "province": "山东省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.587772,
+          37.740999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-23-4-1",
+        "name": "菏泽",
+        "province": "山东省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.305527,
+          35.44473
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-23-5-1",
+        "name": "济南",
+        "province": "山东省",
+        "priority": 90,
+        "coordinate_basis": "项目城市表行政中心坐标",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117,
+          36.65
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-23-6-1",
+        "name": "济宁",
+        "province": "山东省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.618365,
+          35.772581
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-23-8-1",
+        "name": "聊城",
+        "province": "山东省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.943721,
+          36.120568
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-23-9-1",
+        "name": "临沂",
+        "province": "山东省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.833198,
+          35.829297
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-23-12-1",
+        "name": "泰安",
+        "province": "山东省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.010811,
+          36.094946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-23-17-1",
+        "name": "淄博",
+        "province": "山东省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.915693,
+          36.329651
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-25-2-1",
+        "name": "大同",
+        "province": "山西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.608672,
+          40.088771
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-25-3-1",
+        "name": "晋城",
+        "province": "山西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.616431,
+          35.63325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-25-4-1",
+        "name": "晋中",
+        "province": "山西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.472372,
+          37.36585
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-25-5-1",
+        "name": "临汾",
+        "province": "山西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.470516,
+          36.2374
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-25-6-1",
+        "name": "吕梁",
+        "province": "山西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.33685,
+          37.7347
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-25-7-1",
+        "name": "朔州",
+        "province": "山西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.236817,
+          39.757528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-25-8-1",
+        "name": "太原",
+        "province": "山西省",
+        "priority": 90,
+        "coordinate_basis": "项目城市表行政中心坐标",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.55,
+          37.87
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-25-9-1",
+        "name": "忻州",
+        "province": "山西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.757569,
+          38.89655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-25-10-1",
+        "name": "阳泉",
+        "province": "山西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.1913,
+          38.0576
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-25-11-1",
+        "name": "运城",
+        "province": "山西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.15745,
+          35.20445
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-25-1-1",
+        "name": "长治",
+        "province": "山西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.482559,
+          36.516366
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-22-1-1",
+        "name": "安康",
+        "province": "陕西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.454895,
+          33.800169
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-22-2-1",
+        "name": "宝鸡",
+        "province": "陕西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.1782,
+          34.495191
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-22-3-1",
+        "name": "汉中",
+        "province": "陕西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.931114,
+          33.731937
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-22-4-1",
+        "name": "商洛",
+        "province": "陕西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.786385,
+          34.144985
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-22-5-1",
+        "name": "铜川",
+        "province": "陕西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.16845,
+          35.2732
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-22-6-1",
+        "name": "渭南",
+        "province": "陕西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.78155,
+          35.0306
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-22-7-1",
+        "name": "西安",
+        "province": "陕西省",
+        "priority": 90,
+        "coordinate_basis": "项目城市表行政中心坐标",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.94,
+          34.35
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-22-8-1",
+        "name": "咸阳",
+        "province": "陕西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.40855,
+          34.87575
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-22-9-1",
+        "name": "延安",
+        "province": "陕西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.10235,
+          36.42675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-22-10-1",
+        "name": "榆林",
+        "province": "陕西省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.24915,
+          38.19915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-26-16-1",
+        "name": "阿坝藏族羌族自治州",
+        "province": "四川省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.369737,
+          33.238685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yr-chn-26-5-1",
+        "name": "甘孜藏族自治州",
+        "province": "四川省",
+        "priority": 70,
+        "coordinate_basis": "GADM 4.1 市级行政区与流域交集代表点",
+        "source": "GADM 4.1 China ADM2 + 项目 basin.geojson 相交筛选"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.272331,
+          33.843175
+        ]
+      }
+    }
+  ]
+}

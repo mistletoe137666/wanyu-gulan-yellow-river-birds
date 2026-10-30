@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "title": "Official wetland boundaries pending manual import",
+    "status": "pending_manual_import_and_verification",
+    "scope": "This placeholder intentionally contains no geometries until an authoritative boundary source and licence are verified.",
+    "expected_crs": "EPSG:4326",
+    "next_sources": [
+      "Ramsar Sites Information Service",
+      "China national important wetland catalogue",
+      "provincial wetland inventories"
+    ],
+    "generated_at": "2026-08-22T14:23:00.886Z"
+  },
+  "features": []
+}
