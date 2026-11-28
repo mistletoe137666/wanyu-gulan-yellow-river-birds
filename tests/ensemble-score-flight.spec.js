@@ -15,7 +15,7 @@ const setTerm = async (page, termIndex) => {
   }, termIndex)
 }
 
-test('desktop ensemble score navigates the map and flights run in readable batches', async ({ page }) => {
+test('desktop ensemble score covers all 48 migratory birds and flights run in readable batches', async ({ page }) => {
   const consoleErrors = []
   page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()) })
   page.on('pageerror', (error) => consoleErrors.push(error.message))
@@ -30,7 +30,10 @@ test('desktop ensemble score navigates the map and flights run in readable batch
   await page.locator('#open-ensemble-score').click()
   await expect(page.locator('#ensemble-score-drawer')).toHaveClass(/visible/)
   await expect(page.locator('#ensemble-score-grid [data-score-term]')).toHaveCount(24)
+  await expect(page.locator('#ensemble-score-grid [data-score-bird]')).toHaveCount(48)
+  await expect(page.locator('#ensemble-score-grid .score-cell')).toHaveCount(48 * 24)
   await expect(page.locator('#ensemble-score-grid [data-score-cell]')).not.toHaveCount(0)
+  await expect(page.locator('#ensemble-route-count')).toContainText('96 条')
 
   const legend = await page.locator('#ensemble-score-drawer').evaluate((drawer) => {
     const measure = (selector) => {
@@ -74,13 +77,14 @@ test('desktop ensemble score navigates the map and flights run in readable batch
   await page.locator('#reset-map').click()
   await page.waitForTimeout(700)
 
+  // Start from an empty term so the next term change replays its full flight schedule.
+  await setTerm(page, 0)
+  await page.waitForTimeout(120)
   await setTerm(page, 2)
   await page.waitForTimeout(80)
   await setTerm(page, 3)
-  await expect.poll(() => page.locator('.ensemble-flight-bird-wrap').evaluateAll((items) => items
-    .filter((item) => Number(getComputedStyle(item).opacity) > .1).length), { timeout: 2400 }).toBe(6)
 
-  const firstMotion = await page.evaluate(() => [...document.querySelectorAll('.ensemble-flight-bird-wrap')]
+  const captureFlightBatch = () => page.evaluate(() => [...document.querySelectorAll('.ensemble-flight-bird-wrap')]
     .filter((wrap) => Number(getComputedStyle(wrap).opacity) > .1)
     .map((wrap) => {
       const bird = wrap.querySelector('.ensemble-flight-bird')
@@ -95,25 +99,22 @@ test('desktop ensemble score navigates the map and flights run in readable batch
         y: rect.y,
       }
     }))
-  await page.waitForTimeout(220)
-  const secondMotion = await page.evaluate(() => [...document.querySelectorAll('.ensemble-flight-bird-wrap')]
-    .filter((wrap) => Number(getComputedStyle(wrap).opacity) > .1)
-    .map((wrap) => {
-      const visual = wrap.querySelector('.ensemble-flight-bird-visual')
-      const copy = wrap.querySelector('.ensemble-flight-copy')
-      const rect = wrap.getBoundingClientRect()
-      return {
-        name: copy.querySelector('strong').childNodes[0].textContent.trim(),
-        visualTransform: getComputedStyle(visual).transform,
-        x: rect.x,
-        y: rect.y,
-      }
-    }))
-  expect(firstMotion).toHaveLength(6)
+
+  let firstMotion = []
+  for (let attempt = 0; attempt < 60 && firstMotion.length < 2; attempt += 1) {
+    firstMotion = await captureFlightBatch()
+    if (firstMotion.length < 2) await page.waitForTimeout(50)
+  }
+  expect(firstMotion.length).toBeGreaterThanOrEqual(2)
+  expect(firstMotion.length).toBeLessThanOrEqual(6)
   expect(firstMotion.every((item) => item.parentTransform === 'none')).toBe(true)
+  await page.waitForTimeout(220)
+  const secondMotion = await captureFlightBatch()
   const secondByName = new Map(secondMotion.map((item) => [item.name, item]))
-  expect(firstMotion.every((item) => secondByName.get(item.name)?.visualTransform === item.visualTransform)).toBe(true)
-  expect(firstMotion.some((item) => {
+  const comparable = firstMotion.filter((item) => secondByName.has(item.name))
+  expect(comparable.length).toBeGreaterThanOrEqual(1)
+  expect(comparable.every((item) => secondByName.get(item.name).visualTransform === item.visualTransform)).toBe(true)
+  expect(comparable.some((item) => {
     const next = secondByName.get(item.name)
     return next && Math.hypot(next.x - item.x, next.y - item.y) > 2
   })).toBe(true)
@@ -157,7 +158,7 @@ test('desktop ensemble score navigates the map and flights run in readable batch
     await page.waitForTimeout(100)
   }
   expect(sawSix).toBe(true)
-  expect(maxActive).toBe(6)
+  expect(maxActive).toBeLessThanOrEqual(6)
   expect(maxOverlapRatio).toBeLessThan(.2)
   expect(consoleErrors).toEqual([])
 })

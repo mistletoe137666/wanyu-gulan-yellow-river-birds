@@ -1,8 +1,11 @@
 {
   "metadata": {
     "title": "黄河流域候鸟群像 · 24 节气资料与点位转换底稿",
-    "version": "2.0.0",
-    "generatedAt": "2026-08-30",
+    "version": "3.0.0",
+    "generatedAt": "2026-11-07",
+    "speciesCount": 52,
+    "migratoryCount": 48,
+    "residentCount": 4,
     "method": "公开物种账户、湿地网络资料和项目已有资料的广泛核对；点位是叙事性代表位置，不代表单只个体 GPS 轨迹。",
     "statusModel": {
       "phase": [
@@ -17,6 +20,7 @@
         "resident"
       ]
     },
+    "routePolicy": "每个迁徙鸟种提供春、秋各一条物种层面代表性季节路线；路线由越冬地、流域停歇/繁殖节点和繁殖地组成，不是单只个体 GPS 航迹。",
     "termOrder": [
       "立春",
       "雨水",
@@ -95,6 +99,27 @@
       "note": "用于参考观鸟记录、季节分布和迁徙时间的公开观察线索；不把单条观察记录当作种群估计。"
     },
     {
+      "id": "birds-of-the-world",
+      "title": "Birds of the World · Cornell Lab",
+      "url": "https://birdsoftheworld.org/bow/home",
+      "kind": "species-account",
+      "note": "用于核对物种识别、分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+    },
+    {
+      "id": "china-bird-report",
+      "title": "中国观鸟记录中心",
+      "url": "https://www.birdreport.cn/",
+      "kind": "observation-portal",
+      "note": "用于公开观鸟记录查询入口。本轮未批量抓取逐条记录，不能据此声称完成全国记录汇总。"
+    },
+    {
+      "id": "forestry-protected-list-2021",
+      "title": "国家重点保护野生动物名录（2021）",
+      "url": "https://www.gov.cn/zhengce/zhengceku/2021-02/09/content_5586227.htm",
+      "kind": "china-policy",
+      "note": "国家林业和草原局、农业农村部公告 2021 年第 3 号；项目保护级别逐页核对，未列入不等于无保护价值。"
+    },
+    {
       "id": "wetlands-international-wpe",
       "title": "Wetlands International · Waterbird Population Estimates",
       "url": "https://wpe.wetlands.org/",
@@ -114,6 +139,7 @@
       "birdId": "YR-C001",
       "name": "黑颈鹤",
       "latin": "Grus nigricollis",
+      "profile": "summer",
       "breedingArea": "青藏高原（青海、西藏、四川若尔盖、甘肃）",
       "stopoverArea": "青海湖、若尔盖及黄河上游高原湿地（春秋过境）",
       "winteringArea": "云南纳帕海、拉市海、昭通大山包、贵州草海、西藏雅鲁藏布江中游",
@@ -127,10 +153,6 @@
       },
       "stayType": "breeding",
       "mappedWetlandIds": [
-        "w01",
-        "w15",
-        "w16",
-        "w17",
         "w18"
       ],
       "phaseByTerm": [
@@ -164,25 +186,63 @@
       "sourceText": "西藏自治区人民政府、百度百科",
       "sourceFile": "中间八只鸟数据整理。.xlsx",
       "sourceIds": [
-        "bow-YR-C001",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C001",
+        "gbif-YR-C001",
+        "birdreport-YR-C001",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C001",
+          "title": "BirdLife DataZone · 黑颈鹤",
+          "url": "https://datazone.birdlife.org/species/factsheet/black-necked-crane-grus-nigricollis",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C001",
+          "title": "GBIF · 黑颈鹤",
+          "url": "https://www.gbif.org/species/2474960",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C001",
           "title": "Birds of the World · 黑颈鹤",
           "url": "https://birdsoftheworld.org/bow/species/blncra1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "西藏自治区人民政府、百度百科"
+          "id": "birdreport-YR-C001",
+          "title": "中国观鸟记录中心 · 黑颈鹤",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C001-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C001-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
         }
       ]
     },
@@ -190,6 +250,7 @@
       "birdId": "YR-C002",
       "name": "丹顶鹤",
       "latin": "Grus japonensis",
+      "profile": "winter-late",
       "breedingArea": "黑龙江扎龙、内蒙古东部沼泽湿地",
       "stopoverArea": "黄河三角洲、东平湖及渤海湾沿岸湿地",
       "winteringArea": "江苏盐城、黄河三角洲湿地",
@@ -203,11 +264,7 @@
       },
       "stayType": "wintering",
       "mappedWetlandIds": [
-        "w08",
-        "w09",
-        "w10",
-        "w11",
-        "w13"
+        "w12"
       ],
       "phaseByTerm": [
         "stay",
@@ -240,25 +297,63 @@
       "sourceText": "黄河三角洲保护区调查报告",
       "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
       "sourceIds": [
-        "bow-YR-C002",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C002",
+        "gbif-YR-C002",
+        "birdreport-YR-C002",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C002",
+          "title": "BirdLife DataZone · 丹顶鹤",
+          "url": "https://datazone.birdlife.org/species/factsheet/red-crowned-crane-grus-japonensis",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C002",
+          "title": "GBIF · 丹顶鹤",
+          "url": "https://www.gbif.org/species/2474944",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C002",
           "title": "Birds of the World · 丹顶鹤",
           "url": "https://birdsoftheworld.org/bow/species/reccra1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "黄河三角洲保护区调查报告"
+          "id": "birdreport-YR-C002",
+          "title": "中国观鸟记录中心 · 丹顶鹤",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C002-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C002-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
         }
       ]
     },
@@ -266,6 +361,7 @@
       "birdId": "YR-C003",
       "name": "白鹤",
       "latin": "Grus leucogeranus",
+      "profile": "passage",
       "breedingArea": "俄罗斯西伯利亚北部苔原",
       "stopoverArea": "内蒙古莫莫格、向海及黄河下游湿地",
       "winteringArea": "鄱阳湖、长江中下游湿地",
@@ -279,10 +375,7 @@
       },
       "stayType": "stopover",
       "mappedWetlandIds": [
-        "w09",
-        "w10",
-        "w11",
-        "w12"
+        "w10"
       ],
       "phaseByTerm": [
         "absent",
@@ -315,25 +408,63 @@
       "sourceText": "黄河流域鸟类分布公开监测资料",
       "sourceFile": "小鸟.csv",
       "sourceIds": [
-        "bow-YR-C003",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C003",
+        "gbif-YR-C003",
+        "birdreport-YR-C003",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C003",
+          "title": "BirdLife DataZone · 白鹤",
+          "url": "https://datazone.birdlife.org/species/factsheet/siberian-crane-leucogeranus-leucogeranus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C003",
+          "title": "GBIF · 白鹤",
+          "url": "https://www.gbif.org/species/2474961",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C003",
           "title": "Birds of the World · 白鹤",
           "url": "https://birdsoftheworld.org/bow/species/sibcra1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "黄河流域鸟类分布公开监测资料"
+          "id": "birdreport-YR-C003",
+          "title": "中国观鸟记录中心 · 白鹤",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C003-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C003-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
         }
       ]
     },
@@ -341,6 +472,7 @@
       "birdId": "YR-C004",
       "name": "白枕鹤",
       "latin": "Grus vipio",
+      "profile": "winter",
       "breedingArea": "蒙古高原、俄罗斯远东",
       "stopoverArea": "黄河三角洲、三门峡至东平湖一线湿地",
       "winteringArea": "黄河下游湿地、长江中下游湖区",
@@ -354,9 +486,7 @@
       },
       "stayType": "wintering",
       "mappedWetlandIds": [
-        "w06",
-        "w11",
-        "w23"
+        "w09"
       ],
       "phaseByTerm": [
         "stay",
@@ -389,25 +519,63 @@
       "sourceText": "黄河流域鸟类分布公开监测资料",
       "sourceFile": "小鸟.csv",
       "sourceIds": [
-        "bow-YR-C004",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C004",
+        "gbif-YR-C004",
+        "birdreport-YR-C004",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C004",
+          "title": "BirdLife DataZone · 白枕鹤",
+          "url": "https://datazone.birdlife.org/species/factsheet/white-naped-crane-grus-vipio",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C004",
+          "title": "GBIF · 白枕鹤",
+          "url": "https://www.gbif.org/species/2474942",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C004",
           "title": "Birds of the World · 白枕鹤",
           "url": "https://birdsoftheworld.org/bow/species/whncra1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "黄河流域鸟类分布公开监测资料"
+          "id": "birdreport-YR-C004",
+          "title": "中国观鸟记录中心 · 白枕鹤",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C004-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C004-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
         }
       ]
     },
@@ -415,6 +583,7 @@
       "birdId": "YR-C005",
       "name": "灰鹤",
       "latin": "Grus grus",
+      "profile": "winter-late",
       "breedingArea": "新疆北部、内蒙古、东北及西伯利亚中部",
       "stopoverArea": "河套、黄河中下游浅滩及黄河三角洲",
       "winteringArea": "黄河三角洲、长江中下游、云贵高原",
@@ -428,18 +597,8 @@
       },
       "stayType": "wintering",
       "mappedWetlandIds": [
-        "w03",
-        "w07",
-        "w08",
         "w09",
-        "w10",
-        "w11",
-        "w15",
-        "w17",
-        "w18",
-        "w21",
-        "w23",
-        "w24"
+        "w05"
       ],
       "phaseByTerm": [
         "stay",
@@ -472,25 +631,63 @@
       "sourceText": "国家林业和草原局、百度百科",
       "sourceFile": "中间八只鸟数据整理。.xlsx",
       "sourceIds": [
-        "bow-YR-C005",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C005",
+        "gbif-YR-C005",
+        "birdreport-YR-C005",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C005",
+          "title": "BirdLife DataZone · 灰鹤",
+          "url": "https://datazone.birdlife.org/species/factsheet/common-crane-grus-grus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C005",
+          "title": "GBIF · 灰鹤",
+          "url": "https://www.gbif.org/species/2474950",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C005",
           "title": "Birds of the World · 灰鹤",
           "url": "https://birdsoftheworld.org/bow/species/comcra/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "国家林业和草原局、百度百科"
+          "id": "birdreport-YR-C005",
+          "title": "中国观鸟记录中心 · 灰鹤",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C005-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C005-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
         }
       ]
     },
@@ -498,6 +695,7 @@
       "birdId": "YR-C007",
       "name": "蓑羽鹤",
       "latin": "Grus virgo",
+      "profile": "passage",
       "breedingArea": "新疆、宁夏、内蒙古等地",
       "stopoverArea": "黄河三角洲及河套沿线湿地",
       "winteringArea": "印度海滨",
@@ -511,8 +709,7 @@
       },
       "stayType": "stopover",
       "mappedWetlandIds": [
-        "w05",
-        "w08"
+        "w05"
       ],
       "phaseByTerm": [
         "absent",
@@ -545,25 +742,63 @@
       "sourceText": "央视网",
       "sourceFile": "中间八只鸟数据整理。.xlsx",
       "sourceIds": [
-        "bow-YR-C007",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C007",
+        "gbif-YR-C007",
+        "birdreport-YR-C007",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C007",
+          "title": "BirdLife DataZone · 蓑羽鹤",
+          "url": "https://datazone.birdlife.org/species/factsheet/demoiselle-crane-anthropoides-virgo",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C007",
+          "title": "GBIF · 蓑羽鹤",
+          "url": "https://www.gbif.org/species/5789355",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C007",
           "title": "Birds of the World · 蓑羽鹤",
           "url": "https://birdsoftheworld.org/bow/species/demcra1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "央视网"
+          "id": "birdreport-YR-C007",
+          "title": "中国观鸟记录中心 · 蓑羽鹤",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C007-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C007-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
         }
       ]
     },
@@ -571,6 +806,7 @@
       "birdId": "YR-C008",
       "name": "大鸨",
       "latin": "Otis tarda",
+      "profile": "winter-late",
       "breedingArea": "内蒙古东部、黑龙江西部草原",
       "stopoverArea": "河套、黄河中游农牧交错带与黄河三角洲",
       "winteringArea": "河南长垣黄河滩、陕西山西交界黄河湿地",
@@ -584,12 +820,8 @@
       },
       "stayType": "wintering",
       "mappedWetlandIds": [
-        "w03",
         "w09",
-        "w10",
-        "w11",
-        "w23",
-        "w33"
+        "w05"
       ],
       "phaseByTerm": [
         "stay",
@@ -622,25 +854,63 @@
       "sourceText": "国家林草局大鸨专项调查",
       "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
       "sourceIds": [
-        "bow-YR-C008",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C008",
+        "gbif-YR-C008",
+        "birdreport-YR-C008",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C008",
+          "title": "BirdLife DataZone · 大鸨",
+          "url": "https://datazone.birdlife.org/species/factsheet/great-bustard-otis-tarda",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C008",
+          "title": "GBIF · 大鸨",
+          "url": "https://www.gbif.org/species/2474921",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C008",
           "title": "Birds of the World · 大鸨",
           "url": "https://birdsoftheworld.org/bow/species/grebus1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "国家林草局大鸨专项调查"
+          "id": "birdreport-YR-C008",
+          "title": "中国观鸟记录中心 · 大鸨",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C008-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C008-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
         }
       ]
     },
@@ -648,6 +918,7 @@
       "birdId": "YR-C009",
       "name": "东方白鹳",
       "latin": "Ciconia boyciana",
+      "profile": "passage",
       "breedingArea": "俄罗斯远东、中国东北（黑龙江、吉林）",
       "stopoverArea": "黄河三角洲国家级自然保护区及黄河中下游浅滩",
       "winteringArea": "江西鄱阳湖、湖南洞庭湖、安徽升金湖、江苏沿海、黄河三角洲",
@@ -661,18 +932,7 @@
       },
       "stayType": "stopover",
       "mappedWetlandIds": [
-        "w06",
-        "w08",
-        "w09",
-        "w10",
-        "w11",
-        "w13",
-        "w14",
-        "w25",
-        "w26",
-        "w30",
-        "w33",
-        "w34"
+        "w10"
       ],
       "phaseByTerm": [
         "absent",
@@ -705,24 +965,63 @@
       "sourceText": "央视网",
       "sourceFile": "中间八只鸟数据整理。.xlsx",
       "sourceIds": [
-        "bow-YR-C009",
-        "china-coastal-waterbird-census",
-        "wetlands-international"
+        "birdlife-YR-C009",
+        "gbif-YR-C009",
+        "birdreport-YR-C009",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C009",
+          "title": "BirdLife DataZone · 东方白鹳",
+          "url": "https://datazone.birdlife.org/species/factsheet/oriental-stork-ciconia-boyciana",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C009",
+          "title": "GBIF · 东方白鹳",
+          "url": "https://www.gbif.org/species/2481916",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C009",
           "title": "Birds of the World · 东方白鹳",
           "url": "https://birdsoftheworld.org/bow/species/oristo1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "央视网"
+          "id": "birdreport-YR-C009",
+          "title": "中国观鸟记录中心 · 东方白鹳",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C009-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C009-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
         }
       ]
     },
@@ -730,6 +1029,7 @@
       "birdId": "YR-C010",
       "name": "黑鹳",
       "latin": "Ciconia nigra",
+      "profile": "resident",
       "breedingArea": "新疆、青海、甘肃、内蒙古、东北、华北等地",
       "stopoverArea": "黄河上游河谷、晋陕峡谷与中游库区",
       "winteringArea": "长江中下游、华南、西南及黄河中下游湿地",
@@ -799,32 +1099,48 @@
       "sourceText": "百度百科、湿地科学期刊",
       "sourceFile": "中间八只鸟数据整理。.xlsx",
       "sourceIds": [
-        "bow-YR-C010",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C010",
+        "gbif-YR-C010",
+        "birdreport-YR-C010",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C010",
+          "title": "BirdLife DataZone · 黑鹳",
+          "url": "https://datazone.birdlife.org/species/factsheet/black-stork-ciconia-nigra",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C010",
+          "title": "GBIF · 黑鹳",
+          "url": "https://www.gbif.org/species/2481909",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C010",
           "title": "Birds of the World · 黑鹳",
           "url": "https://birdsoftheworld.org/bow/species/blasto1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "百度百科、湿地科学期刊"
+          "id": "birdreport-YR-C010",
+          "title": "中国观鸟记录中心 · 黑鹳",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
         }
-      ]
+      ],
+      "seasonRoutes": []
     },
     {
       "birdId": "YR-C011",
       "name": "青头潜鸭",
       "latin": "Aythya baeri",
+      "profile": "winter",
       "breedingArea": "东北沼泽湿地、黑龙江流域",
       "stopoverArea": "黄河三角洲、河南黄河湿地及华北湖泊",
       "winteringArea": "长江中下游湖泊、部分黄河下游湿地",
@@ -838,15 +1154,7 @@
       },
       "stayType": "wintering",
       "mappedWetlandIds": [
-        "w05",
-        "w06",
-        "w09",
-        "w10",
-        "w11",
-        "w12",
-        "w14",
-        "w25",
-        "w26"
+        "w10"
       ],
       "phaseByTerm": [
         "stay",
@@ -879,25 +1187,63 @@
       "sourceText": "黄河流域鸟类分布公开监测资料",
       "sourceFile": "小鸟.csv",
       "sourceIds": [
-        "bow-YR-C011",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C011",
+        "gbif-YR-C011",
+        "birdreport-YR-C011",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C011",
+          "title": "BirdLife DataZone · 青头潜鸭",
+          "url": "https://datazone.birdlife.org/species/factsheet/baers-pochard-aythya-baeri",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C011",
+          "title": "GBIF · 青头潜鸭",
+          "url": "https://www.gbif.org/species/2498260",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C011",
           "title": "Birds of the World · 青头潜鸭",
           "url": "https://birdsoftheworld.org/bow/species/baepoc1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "黄河流域鸟类分布公开监测资料"
+          "id": "birdreport-YR-C011",
+          "title": "中国观鸟记录中心 · 青头潜鸭",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C011-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C011-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
         }
       ]
     },
@@ -905,6 +1251,7 @@
       "birdId": "YR-C012",
       "name": "大天鹅",
       "latin": "Cygnus cygnus",
+      "profile": "winter",
       "breedingArea": "西伯利亚北部、蒙古高原",
       "stopoverArea": "黄河上游湖泊、河套湿地与黄河三角洲",
       "winteringArea": "黄河湿地、长江中下游湖泊",
@@ -918,34 +1265,8 @@
       },
       "stayType": "wintering",
       "mappedWetlandIds": [
-        "w01",
-        "w02",
-        "w03",
-        "w04",
-        "w05",
-        "w06",
-        "w07",
-        "w08",
         "w09",
-        "w10",
-        "w11",
-        "w12",
-        "w13",
-        "w14",
-        "w16",
-        "w19",
-        "w20",
-        "w21",
-        "w22",
-        "w23",
-        "w24",
-        "w25",
-        "w26",
-        "w28",
-        "w29",
-        "w30",
-        "w31",
-        "w34"
+        "w05"
       ],
       "phaseByTerm": [
         "stay",
@@ -978,25 +1299,63 @@
       "sourceText": "黄河流域鸟类分布公开监测资料",
       "sourceFile": "小鸟.csv",
       "sourceIds": [
-        "bow-YR-C012",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C012",
+        "gbif-YR-C012",
+        "birdreport-YR-C012",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C012",
+          "title": "BirdLife DataZone · 大天鹅",
+          "url": "https://datazone.birdlife.org/species/factsheet/whooper-swan-cygnus-cygnus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C012",
+          "title": "GBIF · 大天鹅",
+          "url": "https://www.gbif.org/species/2498347",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C012",
           "title": "Birds of the World · 大天鹅",
           "url": "https://birdsoftheworld.org/bow/species/whoswa/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "黄河流域鸟类分布公开监测资料"
+          "id": "birdreport-YR-C012",
+          "title": "中国观鸟记录中心 · 大天鹅",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C012-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C012-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
         }
       ]
     },
@@ -1004,6 +1363,7 @@
       "birdId": "YR-C014",
       "name": "小天鹅",
       "latin": "Cygnus columbianus",
+      "profile": "winter",
       "breedingArea": "西伯利亚苔原带",
       "stopoverArea": "黄河三角洲、黄河中下游库区及华北湖泊",
       "winteringArea": "黄河中下游湿地、长江中下游湖泊",
@@ -1017,16 +1377,7 @@
       },
       "stayType": "wintering",
       "mappedWetlandIds": [
-        "w04",
-        "w09",
-        "w10",
-        "w11",
-        "w12",
-        "w13",
-        "w14",
-        "w24",
-        "w27",
-        "w33"
+        "w12"
       ],
       "phaseByTerm": [
         "stay",
@@ -1059,25 +1410,63 @@
       "sourceText": "黄河流域鸟类分布公开监测资料",
       "sourceFile": "小鸟.csv",
       "sourceIds": [
-        "bow-YR-C014",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C014",
+        "gbif-YR-C014",
+        "birdreport-YR-C014",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C014",
+          "title": "BirdLife DataZone · 小天鹅",
+          "url": "https://datazone.birdlife.org/species/factsheet/tundra-swan-cygnus-columbianus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C014",
+          "title": "GBIF · 小天鹅",
+          "url": "https://www.gbif.org/species/2498338",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C014",
           "title": "Birds of the World · 小天鹅",
           "url": "https://birdsoftheworld.org/bow/species/tunswa/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "黄河流域鸟类分布公开监测资料"
+          "id": "birdreport-YR-C014",
+          "title": "中国观鸟记录中心 · 小天鹅",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C014-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C014-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
         }
       ]
     },
@@ -1085,6 +1474,7 @@
       "birdId": "YR-C015",
       "name": "斑头雁",
       "latin": "Anser indicus",
+      "profile": "summer",
       "breedingArea": "蒙古国、中国青海、西藏、新疆",
       "stopoverArea": "青海湖、若尔盖及黄河源区湿地",
       "winteringArea": "西藏日喀则、印度/孟加拉国、长江中下游",
@@ -1098,10 +1488,6 @@
       },
       "stayType": "breeding",
       "mappedWetlandIds": [
-        "w01",
-        "w15",
-        "w16",
-        "w17",
         "w18"
       ],
       "phaseByTerm": [
@@ -1135,25 +1521,63 @@
       "sourceText": "生物多样性科学期刊",
       "sourceFile": "中间八只鸟数据整理。.xlsx",
       "sourceIds": [
-        "bow-YR-C015",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C015",
+        "gbif-YR-C015",
+        "birdreport-YR-C015",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C015",
+          "title": "BirdLife DataZone · 斑头雁",
+          "url": "https://datazone.birdlife.org/species/factsheet/bar-headed-goose-anser-indicus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C015",
+          "title": "GBIF · 斑头雁",
+          "url": "https://www.gbif.org/species/2498035",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C015",
           "title": "Birds of the World · 斑头雁",
           "url": "https://birdsoftheworld.org/bow/species/bahgoo/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "生物多样性科学期刊"
+          "id": "birdreport-YR-C015",
+          "title": "中国观鸟记录中心 · 斑头雁",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C015-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C015-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
         }
       ]
     },
@@ -1161,6 +1585,7 @@
       "birdId": "YR-C022",
       "name": "普通秋沙鸭",
       "latin": "Mergus merganser",
+      "profile": "winter",
       "breedingArea": "西伯利亚、北美北部、中国西北和东北地区",
       "stopoverArea": "黄河中游库区、三门峡与河南黄河河湖",
       "winteringArea": "华北、华东至华南沿海，遍及黄河中下游及长江流域",
@@ -1174,12 +1599,8 @@
       },
       "stayType": "wintering",
       "mappedWetlandIds": [
-        "w02",
-        "w04",
-        "w06",
         "w09",
-        "w10",
-        "w11"
+        "w05"
       ],
       "phaseByTerm": [
         "stay",
@@ -1212,25 +1633,63 @@
       "sourceText": "百度百科",
       "sourceFile": "中间八只鸟数据整理。.xlsx",
       "sourceIds": [
-        "bow-YR-C022",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C022",
+        "gbif-YR-C022",
+        "birdreport-YR-C022",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C022",
+          "title": "BirdLife DataZone · 普通秋沙鸭",
+          "url": "https://datazone.birdlife.org/species/factsheet/goosander-mergus-merganser",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C022",
+          "title": "GBIF · 普通秋沙鸭",
+          "url": "https://www.gbif.org/species/9537647",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C022",
           "title": "Birds of the World · 普通秋沙鸭",
           "url": "https://birdsoftheworld.org/bow/species/commer/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "百度百科"
+          "id": "birdreport-YR-C022",
+          "title": "中国观鸟记录中心 · 普通秋沙鸭",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C022-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C022-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
         }
       ]
     },
@@ -1238,6 +1697,7 @@
       "birdId": "YR-C025",
       "name": "遗鸥",
       "latin": "Ichthyaetus relictus",
+      "profile": "summer-late",
       "breedingArea": "内蒙古鄂尔多斯高原荒漠湖泊（红碱淖、桃-阿海子）",
       "stopoverArea": "红碱淖、黄河三角洲及华北盐碱湿地",
       "winteringArea": "渤海湾沿海滩涂",
@@ -1251,12 +1711,8 @@
       },
       "stayType": "breeding",
       "mappedWetlandIds": [
-        "w03",
         "w05",
-        "w06",
-        "w19",
-        "w22",
-        "w23"
+        "w19"
       ],
       "phaseByTerm": [
         "absent",
@@ -1289,25 +1745,63 @@
       "sourceText": "国家林业和草原局遗鸥保护区资料",
       "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
       "sourceIds": [
-        "bow-YR-C025",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C025",
+        "gbif-YR-C025",
+        "birdreport-YR-C025",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C025",
+          "title": "BirdLife DataZone · 遗鸥",
+          "url": "https://datazone.birdlife.org/species/factsheet/relict-gull-larus-relictus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C025",
+          "title": "GBIF · 遗鸥",
+          "url": "https://www.gbif.org/species/8179135",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C025",
           "title": "Birds of the World · 遗鸥",
           "url": "https://birdsoftheworld.org/bow/species/relgul2/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "国家林业和草原局遗鸥保护区资料"
+          "id": "birdreport-YR-C025",
+          "title": "中国观鸟记录中心 · 遗鸥",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C025-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C025-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
         }
       ]
     },
@@ -1315,6 +1809,7 @@
       "birdId": "YR-C029",
       "name": "黑嘴鸥",
       "latin": "Larus saundersi",
+      "profile": "summer",
       "breedingArea": "辽宁沿海、河北滦河口、黄河三角洲滩涂",
       "stopoverArea": "黄河三角洲及渤海湾沿岸盐沼",
       "winteringArea": "东南沿海、华南沿海滩涂",
@@ -1328,8 +1823,7 @@
       },
       "stayType": "breeding",
       "mappedWetlandIds": [
-        "w02",
-        "w13"
+        "w12"
       ],
       "phaseByTerm": [
         "absent",
@@ -1362,25 +1856,63 @@
       "sourceText": "黄河三角洲保护区公开数据",
       "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
       "sourceIds": [
-        "bow-YR-C029",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C029",
+        "gbif-YR-C029",
+        "birdreport-YR-C029",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C029",
+          "title": "BirdLife DataZone · 黑嘴鸥",
+          "url": "https://datazone.birdlife.org/species/factsheet/saunderss-gull-saundersilarus-saundersi",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C029",
+          "title": "GBIF · 黑嘴鸥",
+          "url": "https://www.gbif.org/species/2481145",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C029",
           "title": "Birds of the World · 黑嘴鸥",
           "url": "https://birdsoftheworld.org/bow/species/saugul2/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "黄河三角洲保护区公开数据"
+          "id": "birdreport-YR-C029",
+          "title": "中国观鸟记录中心 · 黑嘴鸥",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C029-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C029-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
         }
       ]
     },
@@ -1388,6 +1920,7 @@
       "birdId": "YR-C040",
       "name": "大白鹭",
       "latin": "Ardea alba",
+      "profile": "resident",
       "breedingArea": "中国东北、新疆西北部，部分黄河上游湿地",
       "stopoverArea": "黄河三角洲、黄河中下游河漫滩",
       "winteringArea": "长江中下游、华南沿海、黄河中下游湿地",
@@ -1438,32 +1971,48 @@
       "sourceText": "中国科学院动物研究所物种库",
       "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
       "sourceIds": [
-        "bow-YR-C040",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C040",
+        "gbif-YR-C040",
+        "birdreport-YR-C040",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C040",
+          "title": "BirdLife DataZone · 大白鹭",
+          "url": "https://datazone.birdlife.org/species/factsheet/great-white-egret-ardea-alba",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C040",
+          "title": "GBIF · 大白鹭",
+          "url": "https://www.gbif.org/species/9752617",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C040",
           "title": "Birds of the World · 大白鹭",
           "url": "https://birdsoftheworld.org/bow/species/greegr/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "中国科学院动物研究所物种库"
+          "id": "birdreport-YR-C040",
+          "title": "中国观鸟记录中心 · 大白鹭",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
         }
-      ]
+      ],
+      "seasonRoutes": []
     },
     {
       "birdId": "YR-C042",
       "name": "白琵鹭",
       "latin": "Platalea leucorodia",
+      "profile": "long-passage",
       "breedingArea": "蒙古国",
       "stopoverArea": "黄河三角洲、河南黄河湿地与渤海湾沿岸",
       "winteringArea": "长江中下游流域（洞庭湖、鄱阳湖、梁子湖等）",
@@ -1477,16 +2026,7 @@
       },
       "stayType": "stopover",
       "mappedWetlandIds": [
-        "w03",
-        "w05",
-        "w06",
-        "w07",
-        "w08",
-        "w09",
-        "w10",
-        "w11",
-        "w13",
-        "w14"
+        "w09"
       ],
       "phaseByTerm": [
         "absent",
@@ -1519,25 +2059,63 @@
       "sourceText": "生物多样性科学期刊",
       "sourceFile": "中间八只鸟数据整理。.xlsx",
       "sourceIds": [
-        "bow-YR-C042",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C042",
+        "gbif-YR-C042",
+        "birdreport-YR-C042",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C042",
+          "title": "BirdLife DataZone · 白琵鹭",
+          "url": "https://datazone.birdlife.org/species/factsheet/eurasian-spoonbill-platalea-leucorodia",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C042",
+          "title": "GBIF · 白琵鹭",
+          "url": "https://www.gbif.org/species/2480801",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C042",
           "title": "Birds of the World · 白琵鹭",
           "url": "https://birdsoftheworld.org/bow/species/eurspo1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "生物多样性科学期刊"
+          "id": "birdreport-YR-C042",
+          "title": "中国观鸟记录中心 · 白琵鹭",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C042-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C042-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
         }
       ]
     },
@@ -1545,6 +2123,7 @@
       "birdId": "YR-C044",
       "name": "金雕",
       "latin": "Aquila chrysaetos",
+      "profile": "resident",
       "breedingArea": "青藏高原、祁连山、内蒙古高原山地",
       "stopoverArea": "黄河上游高原、晋陕峡谷与河套边缘",
       "winteringArea": "黄河上游高山河谷、黄土高原山地",
@@ -1594,32 +2173,48 @@
       "sourceText": "甘肃、青海保护区鸟类名录",
       "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
       "sourceIds": [
-        "bow-YR-C044",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C044",
+        "gbif-YR-C044",
+        "birdreport-YR-C044",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C044",
+          "title": "BirdLife DataZone · 金雕",
+          "url": "https://datazone.birdlife.org/species/factsheet/golden-eagle-aquila-chrysaetos",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C044",
+          "title": "GBIF · 金雕",
+          "url": "https://www.gbif.org/species/2480506",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C044",
           "title": "Birds of the World · 金雕",
           "url": "https://birdsoftheworld.org/bow/species/goleag/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "甘肃、青海保护区鸟类名录"
+          "id": "birdreport-YR-C044",
+          "title": "中国观鸟记录中心 · 金雕",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
         }
-      ]
+      ],
+      "seasonRoutes": []
     },
     {
       "birdId": "YR-C045",
       "name": "白尾海雕",
       "latin": "Haliaeetus albicilla",
+      "profile": "winter-late",
       "breedingArea": "西伯利亚、东北大兴安岭林区",
       "stopoverArea": "黄河三角洲、黄河下游及渤海湾湿地",
       "winteringArea": "黄河中下游、华北沿海",
@@ -1633,15 +2228,8 @@
       },
       "stayType": "wintering",
       "mappedWetlandIds": [
-        "w01",
-        "w02",
-        "w04",
-        "w05",
-        "w06",
-        "w08",
         "w09",
-        "w10",
-        "w11"
+        "w05"
       ],
       "phaseByTerm": [
         "stay",
@@ -1674,25 +2262,63 @@
       "sourceText": "黄河流域鸟类分布公开监测资料",
       "sourceFile": "小鸟.csv",
       "sourceIds": [
-        "bow-YR-C045",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C045",
+        "gbif-YR-C045",
+        "birdreport-YR-C045",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C045",
+          "title": "BirdLife DataZone · 白尾海雕",
+          "url": "https://datazone.birdlife.org/species/factsheet/white-tailed-sea-eagle-haliaeetus-albicilla",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C045",
+          "title": "GBIF · 白尾海雕",
+          "url": "https://www.gbif.org/species/2480449",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C045",
           "title": "Birds of the World · 白尾海雕",
           "url": "https://birdsoftheworld.org/bow/species/whteag/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "黄河流域鸟类分布公开监测资料"
+          "id": "birdreport-YR-C045",
+          "title": "中国观鸟记录中心 · 白尾海雕",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C045-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C045-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
         }
       ]
     },
@@ -1700,6 +2326,7 @@
       "birdId": "YR-C046",
       "name": "玉带海雕",
       "latin": "Haliaeetus leucoryphus",
+      "profile": "summer-late",
       "breedingArea": "青藏高原、新疆高原湖泊",
       "stopoverArea": "黄河中下游河谷与黄河三角洲（记录较少）",
       "winteringArea": "南亚次大陆（印度、尼泊尔）",
@@ -1713,9 +2340,7 @@
       },
       "stayType": "breeding",
       "mappedWetlandIds": [
-        "w03",
-        "w05",
-        "w06"
+        "w18"
       ],
       "phaseByTerm": [
         "absent",
@@ -1748,25 +2373,63 @@
       "sourceText": "全国鸟类迁徙通道保护行动方案",
       "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
       "sourceIds": [
-        "bow-YR-C046",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C046",
+        "gbif-YR-C046",
+        "birdreport-YR-C046",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C046",
+          "title": "BirdLife DataZone · 玉带海雕",
+          "url": "https://datazone.birdlife.org/species/factsheet/pallass-fish-eagle-haliaeetus-leucoryphus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C046",
+          "title": "GBIF · 玉带海雕",
+          "url": "https://www.gbif.org/species/2480453",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C046",
           "title": "Birds of the World · 玉带海雕",
           "url": "https://birdsoftheworld.org/bow/species/pafeag1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "全国鸟类迁徙通道保护行动方案"
+          "id": "birdreport-YR-C046",
+          "title": "中国观鸟记录中心 · 玉带海雕",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C046-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C046-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
         }
       ]
     },
@@ -1774,6 +2437,7 @@
       "birdId": "YR-C056",
       "name": "朱鹮",
       "latin": "Nipponia nippon",
+      "profile": "resident",
       "breedingArea": "陕西秦岭南麓、黄河榆林横山野化放飞区",
       "stopoverArea": "陕西秦岭及黄河中游河谷（少量过境记录）",
       "winteringArea": "黄河三角洲、陕西关中河谷湿地",
@@ -1820,32 +2484,48 @@
       "sourceText": "国家林业和草原局公开资料",
       "sourceFile": "黄河流域鸟类迁徙信息表.xlsx",
       "sourceIds": [
-        "bow-YR-C056",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C056",
+        "gbif-YR-C056",
+        "birdreport-YR-C056",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C056",
+          "title": "BirdLife DataZone · 朱鹮",
+          "url": "https://datazone.birdlife.org/species/factsheet/asian-crested-ibis-nipponia-nippon",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C056",
+          "title": "GBIF · 朱鹮",
+          "url": "https://www.gbif.org/species/2480810",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C056",
           "title": "Birds of the World · 朱鹮",
           "url": "https://birdsoftheworld.org/bow/species/creibi1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "国家林业和草原局公开资料"
+          "id": "birdreport-YR-C056",
+          "title": "中国观鸟记录中心 · 朱鹮",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
         }
-      ]
+      ],
+      "seasonRoutes": []
     },
     {
       "birdId": "YR-C057",
       "name": "卷羽鹈鹕",
       "latin": "Pelecanus crispus",
+      "profile": "winter",
       "breedingArea": "蒙古高原、西伯利亚南部",
       "stopoverArea": "黄河三角洲、河套与黄河中游库区",
       "winteringArea": "黄河三角洲、长江中下游湖泊",
@@ -1859,10 +2539,8 @@
       },
       "stayType": "wintering",
       "mappedWetlandIds": [
-        "w04",
-        "w05",
-        "w11",
-        "w14"
+        "w09",
+        "w05"
       ],
       "phaseByTerm": [
         "stay",
@@ -1895,25 +2573,63 @@
       "sourceText": "黄河流域鸟类分布公开监测资料",
       "sourceFile": "小鸟.csv",
       "sourceIds": [
-        "bow-YR-C057",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C057",
+        "gbif-YR-C057",
+        "birdreport-YR-C057",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C057",
+          "title": "BirdLife DataZone · 卷羽鹈鹕",
+          "url": "https://datazone.birdlife.org/species/factsheet/dalmatian-pelican-pelecanus-crispus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C057",
+          "title": "GBIF · 卷羽鹈鹕",
+          "url": "https://www.gbif.org/species/2480353",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C057",
           "title": "Birds of the World · 卷羽鹈鹕",
           "url": "https://birdsoftheworld.org/bow/species/dalpel1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "黄河流域鸟类分布公开监测资料"
+          "id": "birdreport-YR-C057",
+          "title": "中国观鸟记录中心 · 卷羽鹈鹕",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C057-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C057-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 2
         }
       ]
     },
@@ -1921,6 +2637,7 @@
       "birdId": "YR-C062",
       "name": "中华秋沙鸭",
       "latin": "Mergus squamatus",
+      "profile": "winter",
       "breedingArea": "东北长白山、小兴安岭溪流",
       "stopoverArea": "黄河中游清澈河段、三门峡及河南黄河湿地",
       "winteringArea": "长江流域河流、南方山地溪流",
@@ -1934,10 +2651,8 @@
       },
       "stayType": "wintering",
       "mappedWetlandIds": [
-        "w03",
         "w09",
-        "w10",
-        "w11"
+        "w10"
       ],
       "phaseByTerm": [
         "stay",
@@ -1970,25 +2685,63 @@
       "sourceText": "黄河流域鸟类分布公开监测资料",
       "sourceFile": "小鸟.csv",
       "sourceIds": [
-        "bow-YR-C062",
-        "china-flyway-action",
-        "ramsar-china",
-        "wetlands-international"
+        "birdlife-YR-C062",
+        "gbif-YR-C062",
+        "birdreport-YR-C062",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C062",
+          "title": "BirdLife DataZone · 中华秋沙鸭",
+          "url": "https://datazone.birdlife.org/species/factsheet/scaly-sided-merganser-mergus-squamatus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C062",
+          "title": "GBIF · 中华秋沙鸭",
+          "url": "https://www.gbif.org/species/5232483",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C062",
           "title": "Birds of the World · 中华秋沙鸭",
           "url": "https://birdsoftheworld.org/bow/species/scsmer1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "黄河流域鸟类分布公开监测资料"
+          "id": "birdreport-YR-C062",
+          "title": "中国观鸟记录中心 · 中华秋沙鸭",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C062-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C062-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 2
         }
       ]
     },
@@ -1996,6 +2749,7 @@
       "birdId": "YR-C006",
       "name": "白头鹤",
       "latin": "Grus monacha",
+      "profile": "passage",
       "breedingArea": "俄罗斯远东、蒙古北部及中国东北湿地",
       "stopoverArea": "内蒙古东部草原湿地、黄河三角洲及华北湖泊",
       "winteringArea": "中国东部及日本、韩国部分湿地",
@@ -2008,7 +2762,9 @@
         "departureTo": "南方"
       },
       "stayType": "stopover",
-      "mappedWetlandIds": [],
+      "mappedWetlandIds": [
+        "w12"
+      ],
       "phaseByTerm": [
         "absent",
         "absent",
@@ -2040,24 +2796,63 @@
       "sourceText": "BirdLife DataZone、Cornell eBird、东亚—澳大利西亚迁飞区资料",
       "sourceFile": "补充停歇鸟种资料整理（2026-08）",
       "sourceIds": [
-        "bow-YR-C006",
-        "china-coastal-waterbird-census",
-        "wetlands-international"
+        "birdlife-YR-C006",
+        "gbif-YR-C006",
+        "birdreport-YR-C006",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C006",
+          "title": "BirdLife DataZone · 白头鹤",
+          "url": "https://datazone.birdlife.org/species/factsheet/hooded-crane-grus-monacha",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C006",
+          "title": "GBIF · 白头鹤",
+          "url": "https://www.gbif.org/species/2474943",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C006",
           "title": "Birds of the World · 白头鹤",
           "url": "https://birdsoftheworld.org/bow/species/hoocra1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "BirdLife DataZone、Cornell eBird、东亚—澳大利西亚迁飞区资料"
+          "id": "birdreport-YR-C006",
+          "title": "中国观鸟记录中心 · 白头鹤",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C006-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C006-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
         }
       ]
     },
@@ -2065,6 +2860,7 @@
       "birdId": "YR-C016",
       "name": "鸿雁",
       "latin": "Anser cygnoides",
+      "profile": "passage",
       "breedingArea": "蒙古高原、俄罗斯南部及中国东北湿地",
       "stopoverArea": "黄河三角洲、河南黄河湿地及华北浅水湖泊",
       "winteringArea": "中国东部、中下游湖泊及沿海湿地",
@@ -2078,15 +2874,7 @@
       },
       "stayType": "stopover",
       "mappedWetlandIds": [
-        "w09",
-        "w10",
-        "w11",
-        "w20",
-        "w21",
-        "w24",
-        "w27",
-        "w28",
-        "w31"
+        "w09"
       ],
       "phaseByTerm": [
         "absent",
@@ -2119,24 +2907,63 @@
       "sourceText": "BirdLife DataZone、Cornell eBird、Wetlands International",
       "sourceFile": "补充停歇鸟种资料整理（2026-08）",
       "sourceIds": [
-        "bow-YR-C016",
-        "china-coastal-waterbird-census",
-        "wetlands-international"
+        "birdlife-YR-C016",
+        "gbif-YR-C016",
+        "birdreport-YR-C016",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C016",
+          "title": "BirdLife DataZone · 鸿雁",
+          "url": "https://datazone.birdlife.org/species/factsheet/swan-goose-anser-cygnoid",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C016",
+          "title": "GBIF · 鸿雁",
+          "url": "https://www.gbif.org/species/2498034",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C016",
           "title": "Birds of the World · 鸿雁",
           "url": "https://birdsoftheworld.org/bow/species/swagoo1/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "BirdLife DataZone、Cornell eBird、Wetlands International"
+          "id": "birdreport-YR-C016",
+          "title": "中国观鸟记录中心 · 鸿雁",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C016-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C016-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
         }
       ]
     },
@@ -2144,6 +2971,7 @@
       "birdId": "YR-C031",
       "name": "白腰杓鹬",
       "latin": "Numenius arquata",
+      "profile": "passage",
       "breedingArea": "欧亚大陆北部草原、湿地与苔原边缘",
       "stopoverArea": "黄河三角洲、渤海湾潮间带及黄河下游泥滩",
       "winteringArea": "南亚、东南亚及中国东部沿海湿地",
@@ -2157,7 +2985,7 @@
       },
       "stayType": "stopover",
       "mappedWetlandIds": [
-        "w02"
+        "w12"
       ],
       "phaseByTerm": [
         "absent",
@@ -2190,24 +3018,63 @@
       "sourceText": "BirdLife DataZone、Cornell eBird、东亚—澳大利西亚迁飞区资料",
       "sourceFile": "补充停歇鸟种资料整理（2026-08）",
       "sourceIds": [
-        "bow-YR-C031",
-        "china-coastal-waterbird-census",
-        "wetlands-international"
+        "birdlife-YR-C031",
+        "gbif-YR-C031",
+        "birdreport-YR-C031",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C031",
+          "title": "BirdLife DataZone · 白腰杓鹬",
+          "url": "https://datazone.birdlife.org/species/factsheet/eurasian-curlew-numenius-arquata",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C031",
+          "title": "GBIF · 白腰杓鹬",
+          "url": "https://www.gbif.org/species/2481792",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C031",
           "title": "Birds of the World · 白腰杓鹬",
           "url": "https://birdsoftheworld.org/bow/species/eurcur/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "BirdLife DataZone、Cornell eBird、东亚—澳大利西亚迁飞区资料"
+          "id": "birdreport-YR-C031",
+          "title": "中国观鸟记录中心 · 白腰杓鹬",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C031-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C031-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
         }
       ]
     },
@@ -2215,6 +3082,7 @@
       "birdId": "YR-C032",
       "name": "大杓鹬",
       "latin": "Numenius madagascariensis",
+      "profile": "passage",
       "breedingArea": "俄罗斯远东、蒙古北部及东北亚湿地",
       "stopoverArea": "黄河三角洲及渤海湾沿岸潮间带",
       "winteringArea": "东南亚、澳大利亚北部及中国南方沿海",
@@ -2227,7 +3095,9 @@
         "departureTo": "南方"
       },
       "stayType": "stopover",
-      "mappedWetlandIds": [],
+      "mappedWetlandIds": [
+        "w12"
+      ],
       "phaseByTerm": [
         "absent",
         "absent",
@@ -2259,24 +3129,2740 @@
       "sourceText": "BirdLife DataZone、Cornell eBird、East Asian–Australasian Flyway Partnership",
       "sourceFile": "补充停歇鸟种资料整理（2026-08）",
       "sourceIds": [
-        "bow-YR-C032",
-        "china-coastal-waterbird-census",
-        "wetlands-international"
+        "birdlife-YR-C032",
+        "gbif-YR-C032",
+        "birdreport-YR-C032",
+        "china-flyway-action"
       ],
       "sources": [
+        {
+          "id": "birdlife-YR-C032",
+          "title": "BirdLife DataZone · 大杓鹬",
+          "url": "https://datazone.birdlife.org/species/factsheet/far-eastern-curlew-numenius-madagascariensis",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C032",
+          "title": "GBIF · 大杓鹬",
+          "url": "https://www.gbif.org/species/2481791",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
         {
           "id": "bow-YR-C032",
           "title": "Birds of the World · 大杓鹬",
           "url": "https://birdsoftheworld.org/bow/species/faecur/cur/introduction",
           "kind": "species-account",
-          "note": "物种分布、栖息地和季节性活动的公开物种账户。"
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
         },
         {
-          "id": "china-flyway-action",
-          "title": "全国鸟类迁徙通道保护行动方案",
-          "url": "https://www.forestry.gov.cn/",
-          "kind": "china-policy",
-          "note": "BirdLife DataZone、Cornell eBird、East Asian–Australasian Flyway Partnership"
+          "id": "birdreport-YR-C032",
+          "title": "中国观鸟记录中心 · 大杓鹬",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C032-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C032-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C013",
+      "name": "疣鼻天鹅",
+      "latin": "Cygnus olor",
+      "profile": "winter",
+      "breedingArea": "新疆北部、蒙古西部及哈萨克斯坦东部湖泊",
+      "stopoverArea": "乌梁素海、黄河三角洲（春秋过境）",
+      "winteringArea": "黄河三角洲、三门峡及长江中下游湖泊",
+      "routeSummary": "西线：新疆/蒙古繁殖地→乌梁素海→黄河中下游→黄河三角洲越冬",
+      "routeNarrative": "黄河流域作为停歇与越冬地：秋季由繁殖地东南迁，春季沿相反方向返回。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季10—11月南迁，部分个体在黄河下游越冬",
+      "migrationDirections": {
+        "arrivalFrom": "西北方",
+        "departureTo": "西北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w05"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "medium",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C013",
+        "gbif-YR-C013",
+        "birdreport-YR-C013",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C013",
+          "title": "BirdLife DataZone · 疣鼻天鹅",
+          "url": "https://datazone.birdlife.org/species/factsheet/mute-swan-cygnus-olor",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C013",
+          "title": "GBIF · 疣鼻天鹅",
+          "url": "https://www.gbif.org/species/2498343",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C013",
+          "title": "Birds of the World · 疣鼻天鹅",
+          "url": "https://birdsoftheworld.org/bow/species/mutswa/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C013",
+          "title": "中国观鸟记录中心 · 疣鼻天鹅",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C013-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C013-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C017",
+      "name": "豆雁",
+      "latin": "Anser fabalis",
+      "profile": "winter",
+      "breedingArea": "西伯利亚泰加林与苔原带",
+      "stopoverArea": "乌梁素海、三门峡（春秋过境）",
+      "winteringArea": "黄河中下游、长江中下游及东南沿海",
+      "routeSummary": "西伯利亚→蒙古高原→乌梁素海→黄河中下游越冬",
+      "routeNarrative": "黄河流域作为停歇与越冬地：秋季南迁进入河套及中原湿地，春季北返。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季9—11月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09",
+        "w05"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C017",
+        "gbif-YR-C017",
+        "birdreport-YR-C017",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C017",
+          "title": "BirdLife DataZone · 豆雁",
+          "url": "https://datazone.birdlife.org/species/factsheet/bean-goose-anser-fabalis",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C017",
+          "title": "GBIF · 豆雁",
+          "url": "https://www.gbif.org/species/2498027",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C017",
+          "title": "Birds of the World · 豆雁",
+          "url": "https://birdsoftheworld.org/bow/species/taibeg1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C017",
+          "title": "中国观鸟记录中心 · 豆雁",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C017-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C017-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C018",
+      "name": "灰雁",
+      "latin": "Anser anser",
+      "profile": "winter",
+      "breedingArea": "蒙古高原、西伯利亚南部",
+      "stopoverArea": "青海湖、若尔盖（春秋过境）",
+      "winteringArea": "三门峡、黄河下游及长江流域",
+      "routeSummary": "蒙古/西伯利亚→青海湖→若尔盖→黄河中下游",
+      "routeNarrative": "黄河流域上游高原湿地为重要停歇地，中下游为越冬地。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季9—10月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09",
+        "w05"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C018",
+        "gbif-YR-C018",
+        "birdreport-YR-C018",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C018",
+          "title": "BirdLife DataZone · 灰雁",
+          "url": "https://datazone.birdlife.org/species/factsheet/greylag-goose-anser-anser",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C018",
+          "title": "GBIF · 灰雁",
+          "url": "https://www.gbif.org/species/2498036",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C018",
+          "title": "Birds of the World · 灰雁",
+          "url": "https://birdsoftheworld.org/bow/species/gragoo/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C018",
+          "title": "中国观鸟记录中心 · 灰雁",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C018-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C018-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C019",
+      "name": "赤麻鸭",
+      "latin": "Tadorna ferruginea",
+      "profile": "winter",
+      "breedingArea": "青藏高原、蒙古高原",
+      "stopoverArea": "若尔盖、青海湖（春秋过境）",
+      "winteringArea": "黄河中下游及华北湖泊",
+      "routeSummary": "青藏高原→若尔盖→黄河中下游越冬",
+      "routeNarrative": "黄河流域作为繁殖、停歇与越冬地：高原种群向低海拔湿地移动。",
+      "basinRole": "繁殖地、停歇地、越冬地",
+      "annualWindow": "春季4—5月高原繁殖；秋季10—11月向低海拔南迁",
+      "migrationDirections": {
+        "arrivalFrom": "西方",
+        "departureTo": "西方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09",
+        "w18"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C019",
+        "gbif-YR-C019",
+        "birdreport-YR-C019",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C019",
+          "title": "BirdLife DataZone · 赤麻鸭",
+          "url": "https://datazone.birdlife.org/species/factsheet/ruddy-shelduck-tadorna-ferruginea",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C019",
+          "title": "GBIF · 赤麻鸭",
+          "url": "https://www.gbif.org/species/2498015",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C019",
+          "title": "Birds of the World · 赤麻鸭",
+          "url": "https://birdsoftheworld.org/bow/species/rudshe/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C019",
+          "title": "中国观鸟记录中心 · 赤麻鸭",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C019-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C019-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C020",
+      "name": "绿头鸭",
+      "latin": "Anas platyrhynchos",
+      "profile": "winter",
+      "breedingArea": "东北、蒙古及西伯利亚",
+      "stopoverArea": "乌梁素海、三门峡（春秋过境）",
+      "winteringArea": "黄河中下游、长江流域",
+      "routeSummary": "东北/蒙古→乌梁素海→三门峡→长江流域",
+      "routeNarrative": "黄河流域是南北迁飞的重要停歇与越冬节点。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季9—11月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09",
+        "w05"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C020",
+        "gbif-YR-C020",
+        "birdreport-YR-C020",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C020",
+          "title": "BirdLife DataZone · 绿头鸭",
+          "url": "https://datazone.birdlife.org/species/factsheet/mallard-anas-platyrhynchos",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C020",
+          "title": "GBIF · 绿头鸭",
+          "url": "https://www.gbif.org/species/9761484",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C020",
+          "title": "Birds of the World · 绿头鸭",
+          "url": "https://birdsoftheworld.org/bow/species/mallar3/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C020",
+          "title": "中国观鸟记录中心 · 绿头鸭",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C020-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C020-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C021",
+      "name": "斑嘴鸭",
+      "latin": "Anas poecilorhyncha",
+      "profile": "winter",
+      "breedingArea": "东北、华北",
+      "stopoverArea": "黄河三角洲、东平湖",
+      "winteringArea": "黄河下游、长江中下游",
+      "routeSummary": "东北→东平湖→黄河三角洲→长江中下游",
+      "routeNarrative": "黄河流域作为停歇与越冬地，部分个体在华北留居。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季10—11月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "东北方",
+        "departureTo": "东北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w12"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C021",
+        "gbif-YR-C021",
+        "birdreport-YR-C021",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C021",
+          "title": "BirdLife DataZone · 斑嘴鸭",
+          "url": "https://datazone.birdlife.org/species/factsheet/eastern-spot-billed-duck-anas-zonorhyncha",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C021",
+          "title": "GBIF · 斑嘴鸭",
+          "url": "https://www.gbif.org/species/9450106",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C021",
+          "title": "Birds of the World · 斑嘴鸭",
+          "url": "https://birdsoftheworld.org/bow/species/isbduc1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C021",
+          "title": "中国观鸟记录中心 · 斑嘴鸭",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C021-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C021-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C023",
+      "name": "红头潜鸭",
+      "latin": "Aythya ferina",
+      "profile": "winter",
+      "breedingArea": "新疆北部、蒙古西部",
+      "stopoverArea": "乌梁素海（春秋过境）",
+      "winteringArea": "三门峡、黄河下游",
+      "routeSummary": "新疆/蒙古→乌梁素海→三门峡越冬",
+      "routeNarrative": "黄河流域作为停歇与越冬地：西部种群沿内陆湿地链向东南移动。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季9—11月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "西北方",
+        "departureTo": "西北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09",
+        "w05"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "medium",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C023",
+        "gbif-YR-C023",
+        "birdreport-YR-C023",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C023",
+          "title": "BirdLife DataZone · 红头潜鸭",
+          "url": "https://datazone.birdlife.org/species/factsheet/common-pochard-aythya-ferina",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C023",
+          "title": "GBIF · 红头潜鸭",
+          "url": "https://www.gbif.org/species/2498255",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C023",
+          "title": "Birds of the World · 红头潜鸭",
+          "url": "https://birdsoftheworld.org/bow/species/compoc/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C023",
+          "title": "中国观鸟记录中心 · 红头潜鸭",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C023-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C023-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C067",
+      "name": "赤膀鸭",
+      "latin": "Mareca strepera",
+      "profile": "winter",
+      "breedingArea": "欧亚大陆北部温带湖泊与沼泽",
+      "stopoverArea": "乌梁素海、三门峡（春秋过境）",
+      "winteringArea": "黄河中下游、长江中下游及东南沿海湖泊水库",
+      "routeSummary": "西伯利亚/蒙古草原→乌梁素海→黄河中下游越冬",
+      "routeNarrative": "黄河流域作为停歇与越冬地：秋季由北方繁殖地南迁，春季沿相反方向北返。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季9—11月南迁，部分个体在黄河流域越冬",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09",
+        "w05"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据 BirdLife 分布与季节状态、GBIF 区域记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C067",
+        "gbif-YR-C067",
+        "birdreport-YR-C067",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C067",
+          "title": "BirdLife DataZone · 赤膀鸭",
+          "url": "https://datazone.birdlife.org/species/factsheet/gadwall-mareca-strepera",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C067",
+          "title": "GBIF · 赤膀鸭",
+          "url": "https://www.gbif.org/species/9362027",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C067",
+          "title": "Birds of the World · 赤膀鸭",
+          "url": "https://birdsoftheworld.org/bow/species/gadwal/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C067",
+          "title": "中国观鸟记录中心 · 赤膀鸭",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C067-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C067-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C026",
+      "name": "棕头鸥",
+      "latin": "Larus brunnicephalus",
+      "profile": "summer",
+      "breedingArea": "青藏高原湖泊",
+      "stopoverArea": "若尔盖（春秋过境）",
+      "winteringArea": "云南、南亚",
+      "routeSummary": "青藏高原→若尔盖→云南/南亚",
+      "routeNarrative": "黄河流域上游高原湿地为繁殖与迁徙节点。",
+      "basinRole": "繁殖地、停歇地",
+      "annualWindow": "春季4—5月迁入高原；秋季9—10月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "南方",
+        "departureTo": "南方"
+      },
+      "stayType": "breeding",
+      "mappedWetlandIds": [
+        "w18"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "medium",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C026",
+        "gbif-YR-C026",
+        "birdreport-YR-C026",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C026",
+          "title": "BirdLife DataZone · 棕头鸥",
+          "url": "https://datazone.birdlife.org/species/factsheet/brown-headed-gull-larus-brunnicephalus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C026",
+          "title": "GBIF · 棕头鸥",
+          "url": "https://www.gbif.org/species/2481135",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C026",
+          "title": "Birds of the World · 棕头鸥",
+          "url": "https://birdsoftheworld.org/bow/species/bnhgul1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C026",
+          "title": "中国观鸟记录中心 · 棕头鸥",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C026-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C026-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C027",
+      "name": "渔鸥",
+      "latin": "Ichthyaetus ichthyaetus",
+      "profile": "summer",
+      "breedingArea": "中亚、青藏高原",
+      "stopoverArea": "青海湖（春秋过境）",
+      "winteringArea": "印度次大陆、波斯湾",
+      "routeSummary": "中亚/青藏→青海湖→南亚",
+      "routeNarrative": "黄河流域上游及青海湖为迁徙停歇节点。",
+      "basinRole": "停歇地",
+      "annualWindow": "春季3—4月北迁；秋季9—10月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "西方",
+        "departureTo": "西方"
+      },
+      "stayType": "breeding",
+      "mappedWetlandIds": [
+        "w18"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "medium",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C027",
+        "gbif-YR-C027",
+        "birdreport-YR-C027",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C027",
+          "title": "BirdLife DataZone · 渔鸥",
+          "url": "https://datazone.birdlife.org/species/factsheet/pallass-gull-larus-ichthyaetus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C027",
+          "title": "GBIF · 渔鸥",
+          "url": "https://www.gbif.org/species/8028588",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C027",
+          "title": "Birds of the World · 渔鸥",
+          "url": "https://birdsoftheworld.org/bow/species/gbhgul2/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C027",
+          "title": "中国观鸟记录中心 · 渔鸥",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C027-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C027-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C028",
+      "name": "红嘴鸥",
+      "latin": "Chroicocephalus ridibundus",
+      "profile": "winter",
+      "breedingArea": "西伯利亚",
+      "stopoverArea": "三门峡（春秋过境）",
+      "winteringArea": "黄河中下游、云南",
+      "routeSummary": "西伯利亚→三门峡→云南",
+      "routeNarrative": "黄河流域作为停歇与越冬地，部分个体在黄河中下游越冬。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季10—11月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C028",
+        "gbif-YR-C028",
+        "birdreport-YR-C028",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C028",
+          "title": "BirdLife DataZone · 红嘴鸥",
+          "url": "https://datazone.birdlife.org/species/factsheet/black-headed-gull-larus-ridibundus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C028",
+          "title": "GBIF · 红嘴鸥",
+          "url": "https://www.gbif.org/species/6065824",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C028",
+          "title": "Birds of the World · 红嘴鸥",
+          "url": "https://birdsoftheworld.org/bow/species/bkhgul/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C028",
+          "title": "中国观鸟记录中心 · 红嘴鸥",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C028-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C028-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C030",
+      "name": "小鸥",
+      "latin": "Hydrocoloeus minutus",
+      "profile": "passage",
+      "breedingArea": "西伯利亚北部",
+      "stopoverArea": "乌梁素海（迁徙过境）",
+      "winteringArea": "黑海、地中海",
+      "routeSummary": "西伯利亚→乌梁素海→黑海/地中海",
+      "routeNarrative": "黄河流域作为内陆迁徙停歇节点。",
+      "basinRole": "停歇地",
+      "annualWindow": "春季4—5月北迁；秋季8—9月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "西方"
+      },
+      "stayType": "stopover",
+      "mappedWetlandIds": [
+        "w05"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "medium",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C030",
+        "gbif-YR-C030",
+        "birdreport-YR-C030",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C030",
+          "title": "BirdLife DataZone · 小鸥",
+          "url": "https://datazone.birdlife.org/species/factsheet/little-gull-hydrocoloeus-minutus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C030",
+          "title": "GBIF · 小鸥",
+          "url": "https://www.gbif.org/species/6065841",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C030",
+          "title": "Birds of the World · 小鸥",
+          "url": "https://birdsoftheworld.org/bow/species/litgul/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C030",
+          "title": "中国观鸟记录中心 · 小鸥",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C030-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C030-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C033",
+      "name": "翻石鹬",
+      "latin": "Arenaria interpres",
+      "profile": "passage",
+      "breedingArea": "北极苔原",
+      "stopoverArea": "黄河三角洲、东平湖（迁徙过境）",
+      "winteringArea": "非洲、南亚、澳洲",
+      "routeSummary": "北极→黄河三角洲→南亚/澳洲",
+      "routeNarrative": "黄河三角洲及下游湿地为东亚—澳大利西亚迁飞区停歇节点。",
+      "basinRole": "停歇地",
+      "annualWindow": "春季4—5月北迁；秋季8—10月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "南方"
+      },
+      "stayType": "stopover",
+      "mappedWetlandIds": [
+        "w12"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C033",
+        "gbif-YR-C033",
+        "birdreport-YR-C033",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C033",
+          "title": "BirdLife DataZone · 翻石鹬",
+          "url": "https://datazone.birdlife.org/species/factsheet/ruddy-turnstone-arenaria-interpres",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C033",
+          "title": "GBIF · 翻石鹬",
+          "url": "https://www.gbif.org/species/2481776",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C033",
+          "title": "Birds of the World · 翻石鹬",
+          "url": "https://birdsoftheworld.org/bow/species/rudtur/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C033",
+          "title": "中国观鸟记录中心 · 翻石鹬",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C033-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C033-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 1
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C034",
+      "name": "凤头麦鸡",
+      "latin": "Vanellus vanellus",
+      "profile": "winter",
+      "breedingArea": "蒙古、东北",
+      "stopoverArea": "新乡、三门峡",
+      "winteringArea": "黄河中下游",
+      "routeSummary": "蒙古/东北→新乡→三门峡越冬",
+      "routeNarrative": "黄河流域作为停歇与越冬地：农田和河滩湿地是主要觅食生境。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季10—11月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09",
+        "w10"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C034",
+        "gbif-YR-C034",
+        "birdreport-YR-C034",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C034",
+          "title": "BirdLife DataZone · 凤头麦鸡",
+          "url": "https://datazone.birdlife.org/species/factsheet/northern-lapwing-vanellus-vanellus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C034",
+          "title": "GBIF · 凤头麦鸡",
+          "url": "https://www.gbif.org/species/2480242",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C034",
+          "title": "Birds of the World · 凤头麦鸡",
+          "url": "https://birdsoftheworld.org/bow/species/norlap/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C034",
+          "title": "中国观鸟记录中心 · 凤头麦鸡",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C034-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C034-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C035",
+      "name": "水雉",
+      "latin": "Hydrophasianus chirurgus",
+      "profile": "summer",
+      "breedingArea": "黄河下游、长江流域",
+      "stopoverArea": "东平湖、洪泽湖",
+      "winteringArea": "东南亚",
+      "routeSummary": "东南亚→华南→黄河下游繁殖",
+      "routeNarrative": "黄河流域下游为分布北缘的繁殖节点。",
+      "basinRole": "繁殖地",
+      "annualWindow": "春季4—5月北迁；秋季9—10月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "南方",
+        "departureTo": "南方"
+      },
+      "stayType": "breeding",
+      "mappedWetlandIds": [
+        "w12",
+        "w10"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "medium",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C035",
+        "gbif-YR-C035",
+        "birdreport-YR-C035",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C035",
+          "title": "BirdLife DataZone · 水雉",
+          "url": "https://datazone.birdlife.org/species/factsheet/pheasant-tailed-jacana-hydrophasianus-chirurgus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C035",
+          "title": "GBIF · 水雉",
+          "url": "https://www.gbif.org/species/2481840",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C035",
+          "title": "Birds of the World · 水雉",
+          "url": "https://birdsoftheworld.org/bow/species/phtjac1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C035",
+          "title": "中国观鸟记录中心 · 水雉",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C035-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C035-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 2
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C037",
+      "name": "凤头䴙䴘",
+      "latin": "Podiceps cristatus",
+      "profile": "summer",
+      "breedingArea": "新疆、蒙古",
+      "stopoverArea": "青海湖",
+      "winteringArea": "黄河中下游",
+      "routeSummary": "新疆/蒙古→青海湖→三门峡",
+      "routeNarrative": "黄河流域作为繁殖、停歇与越冬地。",
+      "basinRole": "繁殖地、停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季10—11月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "西北方",
+        "departureTo": "西北方"
+      },
+      "stayType": "breeding",
+      "mappedWetlandIds": [
+        "w09",
+        "w05"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "medium",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C037",
+        "gbif-YR-C037",
+        "birdreport-YR-C037",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C037",
+          "title": "BirdLife DataZone · 凤头䴙䴘",
+          "url": "https://datazone.birdlife.org/species/factsheet/great-crested-grebe-podiceps-cristatus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C037",
+          "title": "GBIF · 凤头䴙䴘",
+          "url": "https://www.gbif.org/species/2482054",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C037",
+          "title": "Birds of the World · 凤头䴙䴘",
+          "url": "https://birdsoftheworld.org/bow/species/grcgre1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C037",
+          "title": "中国观鸟记录中心 · 凤头䴙䴘",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C037-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C037-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C038",
+      "name": "角䴙䴘",
+      "latin": "Podiceps auritus",
+      "profile": "winter",
+      "breedingArea": "西伯利亚",
+      "stopoverArea": "乌梁素海",
+      "winteringArea": "黄河中下游、沿海",
+      "routeSummary": "西伯利亚→乌梁素海→黄河中下游",
+      "routeNarrative": "黄河流域作为停歇与越冬地。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季10—11月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09",
+        "w05"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "medium",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C038",
+        "gbif-YR-C038",
+        "birdreport-YR-C038",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C038",
+          "title": "BirdLife DataZone · 角䴙䴘",
+          "url": "https://datazone.birdlife.org/species/factsheet/horned-grebe-podiceps-auritus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C038",
+          "title": "GBIF · 角䴙䴘",
+          "url": "https://www.gbif.org/species/2482059",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C038",
+          "title": "Birds of the World · 角䴙䴘",
+          "url": "https://birdsoftheworld.org/bow/species/horgre/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C038",
+          "title": "中国观鸟记录中心 · 角䴙䴘",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C038-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C038-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C039",
+      "name": "黑颈䴙䴘",
+      "latin": "Podiceps nigricollis",
+      "profile": "summer",
+      "breedingArea": "青藏高原、蒙古",
+      "stopoverArea": "若尔盖",
+      "winteringArea": "长江中下游",
+      "routeSummary": "青藏/蒙古→若尔盖→长江中下游",
+      "routeNarrative": "黄河流域上游高原湿地为繁殖与停歇节点。",
+      "basinRole": "繁殖地、停歇地",
+      "annualWindow": "春季4—5月迁入高原；秋季9—10月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "南方",
+        "departureTo": "南方"
+      },
+      "stayType": "breeding",
+      "mappedWetlandIds": [
+        "w18"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "medium",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C039",
+        "gbif-YR-C039",
+        "birdreport-YR-C039",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C039",
+          "title": "BirdLife DataZone · 黑颈䴙䴘",
+          "url": "https://datazone.birdlife.org/species/factsheet/black-necked-grebe-podiceps-nigricollis",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C039",
+          "title": "GBIF · 黑颈䴙䴘",
+          "url": "https://www.gbif.org/species/2482065",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C039",
+          "title": "Birds of the World · 黑颈䴙䴘",
+          "url": "https://birdsoftheworld.org/bow/species/eargre/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C039",
+          "title": "中国观鸟记录中心 · 黑颈䴙䴘",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C039-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C039-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C041",
+      "name": "苍鹭",
+      "latin": "Ardea cinerea",
+      "profile": "winter",
+      "breedingArea": "东北、华北",
+      "stopoverArea": "新乡、三门峡",
+      "winteringArea": "黄河中下游",
+      "routeSummary": "东北/华北→新乡→三门峡越冬",
+      "routeNarrative": "黄河流域作为停歇与越冬地，部分个体留居。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季10—11月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09",
+        "w10"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C041",
+        "gbif-YR-C041",
+        "birdreport-YR-C041",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C041",
+          "title": "BirdLife DataZone · 苍鹭",
+          "url": "https://datazone.birdlife.org/species/factsheet/grey-heron-ardea-cinerea",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C041",
+          "title": "GBIF · 苍鹭",
+          "url": "https://www.gbif.org/species/9797180",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C041",
+          "title": "Birds of the World · 苍鹭",
+          "url": "https://birdsoftheworld.org/bow/species/graher1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C041",
+          "title": "中国观鸟记录中心 · 苍鹭",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C041-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C041-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C053",
+      "name": "鹗",
+      "latin": "Pandion haliaetus",
+      "profile": "winter",
+      "breedingArea": "西伯利亚、东北",
+      "stopoverArea": "民权、三门峡",
+      "winteringArea": "黄河中下游、南方",
+      "routeSummary": "西伯利亚/东北→民权→三门峡越冬",
+      "routeNarrative": "黄河流域作为停歇与越冬地，依赖鱼类丰富的水域。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季9—11月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09",
+        "w10"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "medium",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C053",
+        "gbif-YR-C053",
+        "birdreport-YR-C053",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C053",
+          "title": "BirdLife DataZone · 鹗",
+          "url": "https://datazone.birdlife.org/species/factsheet/osprey-pandion-haliaetus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C053",
+          "title": "GBIF · 鹗",
+          "url": "https://www.gbif.org/species/2480726",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C053",
+          "title": "Birds of the World · 鹗",
+          "url": "https://birdsoftheworld.org/bow/species/osprey/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C053",
+          "title": "中国观鸟记录中心 · 鹗",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C053-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C053-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 4,
+          "inBasinCount": 2
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C058",
+      "name": "白鹈鹕",
+      "latin": "Pelecanus onocrotalus",
+      "profile": "passage",
+      "breedingArea": "中亚、新疆",
+      "stopoverArea": "乌梁素海（迁徙过境）",
+      "winteringArea": "南亚、非洲",
+      "routeSummary": "中亚/新疆→乌梁素海→南亚/非洲",
+      "routeNarrative": "黄河流域作为迁徙停歇节点，记录较少。",
+      "basinRole": "停歇地",
+      "annualWindow": "春季4—5月北迁；秋季9—10月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "西方",
+        "departureTo": "南方"
+      },
+      "stayType": "stopover",
+      "mappedWetlandIds": [
+        "w05"
+      ],
+      "phaseByTerm": [
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "stay",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent"
+      ],
+      "confidence": "low",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C058",
+        "gbif-YR-C058",
+        "birdreport-YR-C058",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C058",
+          "title": "BirdLife DataZone · 白鹈鹕",
+          "url": "https://datazone.birdlife.org/species/factsheet/great-white-pelican-pelecanus-onocrotalus",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C058",
+          "title": "GBIF · 白鹈鹕",
+          "url": "https://www.gbif.org/species/2480350",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C058",
+          "title": "Birds of the World · 白鹈鹕",
+          "url": "https://birdsoftheworld.org/bow/species/grwpel1/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C058",
+          "title": "中国观鸟记录中心 · 白鹈鹕",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C058-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C058-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C064",
+      "name": "白额雁",
+      "latin": "Anser albifrons",
+      "profile": "winter",
+      "breedingArea": "西伯利亚北极苔原及泰加林带",
+      "stopoverArea": "乌梁素海、黄河三角洲（春秋过境）",
+      "winteringArea": "黄河三角洲、新乡黄河湿地、开封柳园口、民权黄河故道及长江中下游",
+      "routeSummary": "西伯利亚苔原→乌梁素海→黄河三角洲及黄河中下游越冬",
+      "routeNarrative": "黄河流域作为停歇与越冬地：秋季由西伯利亚苔原南迁，春季沿相反方向北返。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季9—11月南迁，部分个体在黄河下游越冬",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w05"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据 BirdLife 分布与季节状态、GBIF 区域记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C064",
+        "gbif-YR-C064",
+        "birdreport-YR-C064",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C064",
+          "title": "BirdLife DataZone · 白额雁",
+          "url": "https://datazone.birdlife.org/species/factsheet/greater-white-fronted-goose-anser-albifrons",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C064",
+          "title": "GBIF · 白额雁",
+          "url": "https://www.gbif.org/species/2498017",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C064",
+          "title": "Birds of the World · 白额雁",
+          "url": "https://birdsoftheworld.org/bow/species/gwfgoo/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C064",
+          "title": "中国观鸟记录中心 · 白额雁",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C064-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C064-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C060",
+      "name": "普通鸬鹚",
+      "latin": "Phalacrocorax carbo",
+      "profile": "winter",
+      "breedingArea": "青海湖、华北",
+      "stopoverArea": "青海湖、三门峡",
+      "winteringArea": "黄河中下游",
+      "routeSummary": "青海湖→三门峡→黄河下游",
+      "routeNarrative": "黄河流域作为停歇与越冬地，部分个体留居。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季10—11月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "西方",
+        "departureTo": "西方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C060",
+        "gbif-YR-C060",
+        "birdreport-YR-C060",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C060",
+          "title": "BirdLife DataZone · 普通鸬鹚",
+          "url": "https://datazone.birdlife.org/species/factsheet/great-cormorant-phalacrocorax-carbo",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C060",
+          "title": "GBIF · 普通鸬鹚",
+          "url": "https://www.gbif.org/species/2481890",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C060",
+          "title": "Birds of the World · 普通鸬鹚",
+          "url": "https://birdsoftheworld.org/bow/species/grecor/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C060",
+          "title": "中国观鸟记录中心 · 普通鸬鹚",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C060-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        },
+        {
+          "id": "YR-C060-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 1
+        }
+      ]
+    },
+    {
+      "birdId": "YR-C061",
+      "name": "白骨顶",
+      "latin": "Fulica atra",
+      "profile": "winter",
+      "breedingArea": "蒙古、东北",
+      "stopoverArea": "新乡、三门峡",
+      "winteringArea": "黄河中下游",
+      "routeSummary": "蒙古/东北→新乡→三门峡越冬",
+      "routeNarrative": "黄河流域作为停歇与越冬地，常大群活动。",
+      "basinRole": "停歇地、越冬地",
+      "annualWindow": "春季3—4月北迁；秋季10—11月南迁",
+      "migrationDirections": {
+        "arrivalFrom": "北方",
+        "departureTo": "北方"
+      },
+      "stayType": "wintering",
+      "mappedWetlandIds": [
+        "w09",
+        "w10"
+      ],
+      "phaseByTerm": [
+        "stay",
+        "stay",
+        "stay",
+        "departure",
+        "departure",
+        "departure",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "absent",
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay",
+        "stay"
+      ],
+      "confidence": "high",
+      "evidenceNote": "依据公开分布、季节窗口与湿地记录概括；路线为代表性季节连接，不代表单只个体 GPS 轨迹。",
+      "sourceText": "BirdLife International DataZone、GBIF、中国观鸟记录中心公开页面综合整理",
+      "sourceFile": "2026-11 候鸟资料补充",
+      "sourceIds": [
+        "birdlife-YR-C061",
+        "gbif-YR-C061",
+        "birdreport-YR-C061",
+        "china-flyway-action"
+      ],
+      "sources": [
+        {
+          "id": "birdlife-YR-C061",
+          "title": "BirdLife DataZone · 白骨顶",
+          "url": "https://datazone.birdlife.org/species/factsheet/eurasian-coot-fulica-atra",
+          "kind": "species-account",
+          "note": "全球分布、繁殖/非繁殖国家、迁飞状态与 IUCN 等级；作为路线走向的主要文献证据。"
+        },
+        {
+          "id": "gbif-YR-C061",
+          "title": "GBIF · 白骨顶",
+          "url": "https://www.gbif.org/species/2474377",
+          "kind": "occurrence",
+          "note": "公开标本与观测记录；用于辅助核对路线节点所在区域是否有该物种记录，不单独证明繁殖或越冬角色。"
+        },
+        {
+          "id": "bow-YR-C061",
+          "title": "Birds of the World · 白骨顶",
+          "url": "https://birdsoftheworld.org/bow/species/eurcoo/cur/introduction",
+          "kind": "species-account",
+          "note": "物种分布、栖息地和季节性活动的公开物种账户；与 eBird 同属 Cornell Lab，不重复计为独立路线证据组。"
+        },
+        {
+          "id": "birdreport-YR-C061",
+          "title": "中国观鸟记录中心 · 白骨顶",
+          "url": "https://www.birdreport.cn/",
+          "kind": "observation-portal",
+          "note": "中国观鸟记录中心公开查询入口。本轮未批量抓取逐条记录，因此仅作查询入口。"
+        }
+      ],
+      "seasonRoutes": [
+        {
+          "id": "YR-C061-spring",
+          "season": "spring",
+          "lineStyle": "solid",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
+        },
+        {
+          "id": "YR-C061-autumn",
+          "season": "autumn",
+          "lineStyle": "dashed",
+          "sourceGroups": [
+            "birdlife",
+            "gbif"
+          ],
+          "pointCount": 3,
+          "inBasinCount": 2
         }
       ]
     }

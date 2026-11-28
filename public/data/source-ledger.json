@@ -1,6 +1,6 @@
 {
   "title": "Yellow River wetland map source and method ledger",
-  "updated_at": "2026-08-30",
+  "updated_at": "2026-11-10",
   "map_crs": "EPSG:4326",
   "study_bounds": [90, 32, 120, 44],
   "layers": [
@@ -170,6 +170,44 @@
         "The supplied plain and delta boundary metadata do not state a publication scale or complete licensing information",
         "Geographic-unit boundaries are neither administrative nor legal protected-area boundaries",
         "Supplied boundaries are treated as cartographic geomorphology interpretations and should retain source attribution"
+      ]
+    },
+    {
+      "id": "habitat-quality-invest",
+      "source": "Local InVEST Habitat Quality model outputs; CLCD 30 m land-use inputs for 2016 / 2020 / 2024",
+      "input": [
+        "生境质量板块/生境质量数据/2016东平湖/quality_c.tif",
+        "生境质量板块/生境质量数据/2020东平湖/quality_c.tif",
+        "生境质量板块/生境质量数据/2024东平湖/quality_c.tif",
+        "生境质量板块/生境质量数据/2016青海湖/quality_c.tif",
+        "生境质量板块/生境质量数据/2020青海湖/quality_c.tif",
+        "生境质量板块/生境质量数据/2024青海湖/quality_c.tif",
+        "生境质量板块/生境质量数据/2016三门峡/quality_c.tif",
+        "生境质量板块/生境质量数据/2020三门峡/quality_c.tif",
+        "生境质量板块/生境质量数据/2024三门峡/quality_c.tif",
+        "生境质量板块/生境质量数据/2016丹江湿地/2016丹江/quality_c.tif",
+        "生境质量板块/生境质量数据/2020丹江湿地/2020丹江湿地/quality_c.tif",
+        "生境质量板块/生境质量数据/2024丹江湿地/丹江湿地/quality_c.tif",
+        "生境质量板块/生境质量数据/2016衡水湖/2016衡水/quality_c.tif",
+        "生境质量板块/生境质量数据/2020衡水湖/2020衡水/quality_c.tif",
+        "生境质量板块/生境质量数据/2024衡水湖/衡水湖/quality_c.tif"
+      ],
+      "output": [
+        "public/assets/habitat-quality/*.png",
+        "src/data/habitat-quality.json"
+      ],
+      "script": "scripts/prepare-habitat-quality.py",
+      "crs": "Source GeoTIFF CRS reprojected to EPSG:4326 at render time",
+      "status": "processed-model-output",
+      "scope": "Five focal wetlands: 东平湖 w12, 衡水湖 w26, 青海湖 w16, 三门峡 w09 and 丹江湿地 w35; three assessment years",
+      "method": "InVEST Habitat Quality 3.20.2 relative index; valid 30 m cells summarized by mean, five relative classes, high/low shares and evaluated area; raster downsampled to a maximum dimension of 1800 px and rendered as transparent PNG; sites with mismatched source extents are clipped to a shared assessment window before comparison",
+      "display": "Shown only after opening one of the five wetland nodes; the raster, five-class legend and year switch sit inside the existing habitat detail flow rather than a separate first-level module",
+      "known_limits": [
+        "The 0–1 index is relative within each site; it does not support absolute cross-site ranking",
+        "Model output is not a real-time habitat-monitoring record",
+        "Evaluated area is the count of valid 30 m model cells, not a legal wetland boundary",
+        "The Danjiang boundary folder was used only to choose a representative in-reserve point; no boundary is rendered",
+        "Hengshui 2024 was modeled for all of Hebei; it is clipped to the shared 2016/2020 assessment window so the three years cover the same ground and remain comparable"
       ]
     }
   ],

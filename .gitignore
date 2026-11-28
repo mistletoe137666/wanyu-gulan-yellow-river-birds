@@ -40,6 +40,11 @@ data/raw/
 
 # ============ 运行时二进制素材（不入库）============
 public/assets/
+# 生境质量是前端运行所必需的轻量派生图，单独纳入版本控制
+!public/assets/
+public/assets/*
+!public/assets/habitat-quality/
+!public/assets/habitat-quality/*.png
 public/videos/
 *.mp4
 *.mov
@@ -62,3 +67,27 @@ current-cover-before*.png
 # ============ 第三方受限数据（沿用原规则）============
 public/data/amap-hydro-pois.json
 public/data/amap-hydro-pois-wgs84.geojson
+
+# ============ 应用图标（发布必需，显式放行）============
+!public/assets/app-icon-*.png
+!public/assets/cover/
+!public/assets/cover/brand-icon.png
+
+# ============ Android 壳工程（仅保留源码与图标）============
+android-build/*
+!android-build/app/
+android-build/app/*
+!android-build/app/src/
+!android-build/app/res/
+!android-build/app/AndroidManifest.xml
+android-build/keystore/
+android-build/tools/
+android-build/dl/
+android-build/build/
+android-build/test/
+
+# ============ 安装包与本地临时产物 ============
+平板安装包/
+tmp_*
+/*.png
+/*.jpg

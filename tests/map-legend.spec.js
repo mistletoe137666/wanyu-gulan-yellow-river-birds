@@ -1,4 +1,9 @@
 import { test, expect } from '@playwright/test'
+import { stubRemoteFonts } from './support/offline-fonts.js'
+
+test.beforeEach(async ({ page }) => {
+  await stubRemoteFonts(page)
+})
 
 test.use({
   launchOptions: {
@@ -76,20 +81,20 @@ test('desktop legend follows point-line-area order and view state', async ({ pag
 
   await page.locator('.view-button[data-view="bird"]').click()
   await expect(page.locator('#map-legend-title')).toHaveText('图例 · 候鸟')
-  await expect.poll(() => legendLabels(page)).toEqual(['城市', '栖息地', ...baseLegendLabels.slice(1)])
-  await expect(page.locator('#map-legend-list .legend-item-label', { hasText: '栖息地' })).toHaveCount(1)
+  await expect.poll(() => legendLabels(page)).toEqual(['城市', '生境', ...baseLegendLabels.slice(1)])
+  await expect(page.locator('#map-legend-list .legend-item-label', { hasText: '生境' })).toHaveCount(1)
   await expect(page.locator('#map-legend-list')).not.toContainText('候鸟关联路径')
 
   await page.locator('.bird-card').filter({ hasText: /(?:[2-9]|\d{2,}) 个节点/ }).first().click()
   await expect(page.locator('#map-legend-list')).toContainText('候鸟关联路径')
-  await expect(page.locator('#map-legend-list .legend-item-label', { hasText: '栖息地' })).toHaveCount(1)
+  await expect(page.locator('#map-legend-list .legend-item-label', { hasText: '生境' })).toHaveCount(1)
   await page.screenshot({ path: '.playwright-mcp/map-legend-bird-selected-1440.png' })
 
   await page.locator('#expand-views').click()
   await page.locator('.view-button[data-view="wetland"]').click()
-  await expect(page.locator('#map-legend-title')).toHaveText('图例 · 栖息地')
-  await expect.poll(() => legendLabels(page)).toEqual(['城市', '栖息地', ...baseLegendLabels.slice(1)])
-  await expect(page.locator('#map-legend-list .legend-item-label', { hasText: '栖息地' })).toHaveCount(1)
+  await expect(page.locator('#map-legend-title')).toHaveText('图例 · 生境')
+  await expect.poll(() => legendLabels(page)).toEqual(['城市', '生境', ...baseLegendLabels.slice(1)])
+  await expect(page.locator('#map-legend-list .legend-item-label', { hasText: '生境' })).toHaveCount(1)
   await expect(page.locator('#map-legend-list')).not.toContainText('候鸟关联路径')
 
   await page.locator('#expand-views').click()
@@ -100,7 +105,7 @@ test('desktop legend follows point-line-area order and view state', async ({ pag
   await expect(page.locator('#map-legend')).toBeVisible()
   await expect(page.locator('#map-legend-title')).toHaveText('图例 · 底图')
   await expect.poll(() => legendLabels(page)).toEqual(baseLegendLabels)
-  await expect(page.locator('#map-legend-list')).not.toContainText('栖息地')
+  await expect(page.locator('#map-legend-list')).not.toContainText('生境')
 
   await page.setViewportSize({ width: 1600, height: 900 })
   await page.screenshot({ path: '.playwright-mcp/map-legend-solar-1600.png' })
@@ -117,3 +122,57 @@ test('desktop legend follows point-line-area order and view state', async ({ pag
   expect(geometry.insideViewport).toBe(true)
   expect(consoleErrors).toEqual([])
 })
+test('collapsed legend stays compact and compass keeps its full needle', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' })
+  const welcomeOverlay = page.locator('#welcome-overlay')
+  if (await welcomeOverlay.isVisible()) {
+    await page.locator('#welcome-enter').click()
+    await expect(welcomeOverlay).toBeHidden()
+  }
+
+  const toggle = page.locator('#toggle-legend')
+  if (await toggle.getAttribute('aria-expanded') === 'true') await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(toggle).toHaveAttribute('aria-label', '展开图例')
+
+  const collapsed = await page.locator('#map-legend').evaluate((legend) => {
+    const rect = legend.getBoundingClientRect()
+    const toggleRect = legend.querySelector('#toggle-legend').getBoundingClientRect()
+    return {
+      width: rect.width,
+      height: rect.height,
+      overflowX: legend.scrollWidth - legend.clientWidth,
+      overflowY: legend.scrollHeight - legend.clientHeight,
+      toggleInside: toggleRect.top >= rect.top && toggleRect.bottom <= rect.bottom,
+      toggleText: legend.querySelector('#toggle-legend').innerText.trim(),
+      contentDisplay: getComputedStyle(legend.querySelector('#legend-content')).display,
+    }
+  })
+  expect(collapsed.width).toBeLessThanOrEqual(80)
+  expect(collapsed.height).toBeLessThanOrEqual(32)
+  expect(collapsed.overflowX).toBeLessThanOrEqual(1)
+  expect(collapsed.overflowY).toBeLessThanOrEqual(1)
+  expect(collapsed.toggleInside).toBe(true)
+  expect(collapsed.toggleText).toBe('+')
+  expect(collapsed.contentDisplay).toBe('none')
+
+  const compass = await page.locator('.map-compass').evaluate((element) => {
+    const rect = element.getBoundingClientRect()
+    return {
+      width: rect.width,
+      height: rect.height,
+      radius: getComputedStyle(element).borderRadius,
+      axis: getComputedStyle(element.querySelector('.map-compass-axis')).display,
+      south: getComputedStyle(element.querySelector('.map-compass-south')).display,
+      needleVisible: element.querySelector('.map-compass-needle').getBoundingClientRect().height > 40,
+    }
+  })
+  expect(compass.width).toBeGreaterThanOrEqual(44)
+  expect(compass.height).toBeGreaterThanOrEqual(78)
+  expect(compass.radius).toBe('0px')
+  expect(compass.axis).toBe('block')
+  expect(compass.south).toBe('block')
+  expect(compass.needleVisible).toBe(true)
+})
+

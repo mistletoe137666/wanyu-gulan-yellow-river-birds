@@ -18,6 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKBOOK = ROOT / "地图基本底图数据" / "候鸟湿地表格数据" / "（8.22更新）候鸟数据" / "湿地候鸟种类及保护级别汇编.xlsx"
 INTRO_WORKBOOK = ROOT / "地图基本底图数据" / "候鸟湿地表格数据" / "（8.22更新）候鸟数据" / "湿地候鸟介绍汇编(1).xlsx"
 BIRDS_JSON = ROOT / "src" / "data" / "birds.json"
+SUPPLEMENT_JSON = ROOT / "src" / "data" / "bird-catalog-supplement.json"
+SOURCE_PAGES_JSON = ROOT / "src" / "data" / "bird-source-pages.json"
+LINK_BASELINE_JSON = ROOT / "src" / "data" / "bird-catalog-link-baseline.json"
+ROLE_JSON = ROOT / "src" / "data" / "habitat-bird-roles.json"
 
 # These are the only six records with specimen assets in public/assets/birds.
 # The map keeps them as the visual/interactive subset while ``catalog`` holds
@@ -165,8 +169,153 @@ def read_catalog() -> list[dict]:
     return catalog
 
 
+def read_supplement() -> list[dict]:
+    """Read the curated 68-species supplement.
+
+    The supplement is kept outside the legacy workbook so rerunning the
+    workbook refresh cannot silently drop the 2026-11 supplementary records.
+    """
+    if not SUPPLEMENT_JSON.exists():
+        return []
+    payload = json.loads(SUPPLEMENT_JSON.read_text(encoding="utf-8-sig"))
+    return payload.get("records", [])
+
+
+def read_source_pages() -> dict[str, dict]:
+    """Read the verified BirdLife / BOW / GBIF page index.
+
+    Kept outside the workbook so rerunning the legacy refresh keeps the
+    2026-11 source links on both primary and supplementary records.
+    """
+    if not SOURCE_PAGES_JSON.exists():
+        return {}
+    payload = json.loads(SOURCE_PAGES_JSON.read_text(encoding="utf-8-sig"))
+    return payload.get("records", {})
+
+
+def read_link_baseline() -> tuple[dict[str, dict], dict[str, dict]]:
+    """Read the frozen 2026-08 wetland-link and audio baseline.
+
+    The workbook's free-text distribution column cannot reproduce every
+    historical link (for example several aliases intentionally cover two
+    wetlands).  Keeping a checked-in baseline prevents a workbook refresh from
+    silently truncating those links or dropping the existing audio metadata.
+    """
+    if not LINK_BASELINE_JSON.exists():
+        return {}, {}
+    payload = json.loads(LINK_BASELINE_JSON.read_text(encoding="utf-8-sig"))
+    return payload.get("catalog", {}), payload.get("featured", {})
+
+
+def read_previous_catalog() -> dict[str, dict]:
+    """Read the current catalog so incremental links survive a refresh."""
+    if not BIRDS_JSON.exists():
+        return {}
+    payload = json.loads(BIRDS_JSON.read_text(encoding="utf-8-sig"))
+    return {
+        record.get("id"): record
+        for record in payload.get("catalog", [])
+        if record.get("id")
+    }
+
+
+def read_role_wetland_links() -> dict[str, list[str]]:
+    """Collect wetlands that have curated seasonal-role evidence per bird.
+
+    A role record is stronger evidence than a representative occurrence link,
+    but it is still a station-level interpretation.  It is merged into the
+    bird's representative wetland list only to keep the habitat detail page
+    able to reach the species; it does not turn every other link into a role.
+    """
+    if not ROLE_JSON.exists():
+        return {}
+    payload = json.loads(ROLE_JSON.read_text(encoding="utf-8-sig"))
+    links: dict[str, list[str]] = {}
+    for record in payload.get("records", []):
+        bird_id = record.get("birdId")
+        wetland_id = record.get("wetlandId")
+        if bird_id and wetland_id:
+            links.setdefault(bird_id, [])
+            if wetland_id not in links[bird_id]:
+                links[bird_id].append(wetland_id)
+    return links
+
+
+def preserve_image_cache_suffix(record: dict, previous: dict) -> None:
+    """Keep a deployed cache-busting suffix when the image file is unchanged."""
+    previous_path = previous.get("imagePath")
+    current_path = record.get("imagePath")
+    if not isinstance(previous_path, str) or not isinstance(current_path, str) or "?" not in previous_path:
+        return
+    previous_base, query = previous_path.split("?", 1)
+    if current_path == previous_base:
+        record["imagePath"] = previous_path
+    variants = record.get("imageVariants")
+    previous_variants = previous.get("imageVariants")
+    if isinstance(variants, dict) and isinstance(previous_variants, dict):
+        for key, value in variants.items():
+            previous_value = previous_variants.get(key)
+            if not isinstance(previous_value, str) or "?" not in previous_value:
+                continue
+            previous_base, query = previous_value.split("?", 1)
+            if value == previous_base:
+                variants[key] = previous_value
+
+
+def merge_wetland_ids(*groups: object) -> list[str]:
+    """Merge wetland ID groups in priority order without duplicates."""
+    merged: list[str] = []
+    for group in groups:
+        if not isinstance(group, (list, tuple, set)):
+            continue
+        for wetland_id in group:
+            if wetland_id and wetland_id not in merged:
+                merged.append(wetland_id)
+    return merged
+
+
 def refresh() -> tuple[int, int]:
     catalog = read_catalog()
+    supplement = read_supplement()
+    known_ids = {record["id"] for record in catalog}
+    known_latins = {record["latin"] for record in catalog}
+    for record in supplement:
+        if record["id"] in known_ids:
+            raise ValueError(f"Duplicate catalog id in supplement: {record['id']}")
+        if record["latin"] in known_latins:
+            raise ValueError(f"Duplicate Latin name in supplement: {record['latin']}")
+        known_ids.add(record["id"])
+        known_latins.add(record["latin"])
+        catalog.append(record)
+    source_pages = read_source_pages()
+    baseline_catalog, baseline_featured = read_link_baseline()
+    previous_catalog = read_previous_catalog()
+    role_links = read_role_wetland_links()
+    for record in catalog:
+        baseline_entry = baseline_catalog.get(record["id"], {})
+        previous_entry = previous_catalog.get(record["id"], {})
+        preserve_image_cache_suffix(record, previous_entry)
+        record["mappedWetlandIds"] = merge_wetland_ids(
+            record.get("mappedWetlandIds", []),
+            baseline_entry.get("mappedWetlandIds", []),
+            previous_entry.get("mappedWetlandIds", []),
+            role_links.get(record["id"], []),
+        )
+        record["occurrenceCount"] = len(record["mappedWetlandIds"])
+        record["wetlandAssociationNote"] = "湿地关联为图鉴空间筛选或既有资料整理，不等同于该站点的繁殖/停歇/越冬角色证据。"
+        if not record.get("audio") and baseline_entry.get("audio"):
+            record["audio"] = baseline_entry["audio"]
+        source = source_pages.get(record["id"])
+        if not source:
+            continue
+        record["sourcePages"] = source["sourcePages"]
+        record["sourceIds"] = [
+            f"birdlife-{record['id']}",
+            f"gbif-{record['id']}",
+            f"birdreport-{record['id']}",
+        ]
+        record["taxonomyNote"] = source.get("taxonomyNote")
+        record["sourcePagesVerifiedAt"] = source.get("verifiedAt", "2026-11-07")
     catalog_by_latin = {record["latin"]: record for record in catalog}
     # PowerShell and some spreadsheet exports may leave a UTF-8 BOM in this
     # file; utf-8-sig accepts both BOM and plain UTF-8 without changing output.
@@ -192,13 +341,18 @@ def refresh() -> tuple[int, int]:
         bird["catalogStatus"] = "matched-2026-08-22-update"
         bird["evidence"] = "8.22 更新表（湿地候鸟种类及保护级别汇编）"
         bird["note"] = record["note"]
-        if bird["latin"] in FEATURED_WETLANDS:
-            bird["wetlands"] = FEATURED_WETLANDS[bird["latin"]]
-        bird["indexLabel"] = f"8.22 更新名录 · 黄河关联 {len(bird.get('wetlands', [])):02d} 处"
+        bird["wetlands"] = merge_wetland_ids(
+            bird.get("wetlands", []),
+            FEATURED_WETLANDS.get(bird["latin"], []),
+            baseline_featured.get(bird["id"], {}).get("mappedWetlandIds", []),
+            role_links.get(record["id"], []),
+        )
+        bird["indexLabel"] = f"图鉴关联 · 黄河关联 {len(bird.get('wetlands', [])):02d} 处"
         bird["tier"] = "primary"
         bird["primaryRank"] = PRIMARY_LATINS.index(bird["latin"]) + 1 if bird["latin"] in PRIMARY_LATINS else None
         bird["mappedWetlandIds"] = bird["wetlands"]
         bird["occurrenceCount"] = len(bird["wetlands"])
+        bird["wetlandAssociationNote"] = record["wetlandAssociationNote"]
         bird["sourceStatus"] = "verified-2026-08-22-workbook"
         bird["assetStatus"] = "transparent-specimen"
         bird["phenologyStatus"] = "demonstration" if "arrival" in bird and "departure" in bird else "unknown"
@@ -213,14 +367,23 @@ def refresh() -> tuple[int, int]:
     # the 24-species primary layer until a source record is supplied.
     for bird in featured:
         if bird.get("id") == "avocet":
+            record = catalog_by_latin.get(clean(bird.get("latin")))
+            if record:
+                bird["wetlands"] = merge_wetland_ids(
+                    bird.get("wetlands", []),
+                    record.get("mappedWetlandIds", []),
+                )
+                bird["indexLabel"] = f"图鉴关联 · 黄河关联 {len(bird['wetlands']):02d} 处"
             bird["tier"] = "candidate"
             bird["primaryRank"] = None
             bird["mappedWetlandIds"] = bird.get("wetlands", [])
             bird["occurrenceCount"] = len(bird.get("wetlands", []))
-            bird["sourceStatus"] = "pending-verification"
+            bird["sourceStatus"] = "verified-2026-11-07-birdlife-gbif"
             bird["assetStatus"] = "transparent-specimen"
             bird["phenologyStatus"] = "demonstration"
-            bird["candidateReason"] = "已有标本素材且适合作为河口涉禽视觉候选，但 8.22 更新表未收录"
+            bird["catalogStatus"] = "supplement-2026-11-birdlife-gbif"
+            bird["evidence"] = "2026-11 补充图鉴记录（BirdLife / GBIF 页面核对）"
+            bird["candidateReason"] = "已有标本素材，保留为可视化候选；2026-11 已补充图鉴文字档案，但不进入 24 种 primary 图层"
             manifest = json.loads(IMAGE_MANIFEST.read_text(encoding="utf-8")) if IMAGE_MANIFEST.exists() else {}
             candidate_image = manifest.get("candidate", {})
             if candidate_image.get("imagePath"):
@@ -230,18 +393,25 @@ def refresh() -> tuple[int, int]:
                 bird["defaultSex"] = "default"
                 bird["imageReviewStatus"] = candidate_image.get("imageReviewStatus", "needs-review")
                 bird["imageSource"] = "existing avocet specimen · uniform-v1 processing"
+                bird["imageReferencePhoto"] = None
+                bird["imageAttribution"] = None
+                bird["imagePromptVersion"] = None
 
     metadata = data.setdefault("metadata", {})
     metadata.update(
         {
-            "source": "地图基本底图数据/候鸟湿地表格数据/（8.22更新）候鸟数据/湿地候鸟种类及保护级别汇编.xlsx；湿地候鸟介绍汇编(1).xlsx",
-            "sourceDate": "2026-08-22",
+            "source": "湿地候鸟种类及保护级别汇编.xlsx；湿地候鸟介绍汇编(1).xlsx；src/data/bird-catalog-supplement.json；src/data/bird-source-pages.json（BirdLife / eBird-BOW / GBIF 逐种核对）",
+            "sourceDate": "2026-11-07",
             "catalogCount": len(catalog),
             "featuredCount": len(featured),
             "primaryCount": len(PRIMARY_LATINS),
             "candidateCount": sum(bird.get("tier") == "candidate" for bird in featured),
+            "supplementCount": len(supplement),
             "introductionCount": sum(bool(record["introduction"]) for record in catalog),
-            "catalogNote": "catalog 为 8.22 更新两份表格合并后的 62 条标准化记录，含物种介绍；图片来自 uniform-v1 透明画像库（62 张默认图、5 张雌性变体），birds 为地图交互专题物种并复用同一库。分布湿地字段保留原表文字，不将其直接解释为法定湿地边界。",
+            "catalogNote": "catalog 由 8.22 更新表 62 条基础记录与 2026-11 补充的 68 条物种档案稳定合并为 130 条；130 条均配 uniform-v1 透明画像。分布湿地字段保留原始文字或 GBIF 辅助筛选结果，不将其直接解释为法定湿地边界。",
+            "imageUpdatedAt": "2026-11-10",
+            "imageWorkflow": "Birds of the World / Macaulay Library 来源照片；uniform-v1 透明标本处理；保留摄影师、资产页与授权提示。",
+            "imagedCatalogCount": sum(record.get("imageStatus") == "transparent-specimen" for record in catalog),
         }
     )
     data["catalog"] = catalog

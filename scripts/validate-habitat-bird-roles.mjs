@@ -49,13 +49,14 @@ for (const wetlandId of featuredWetlandIds) {
   if (!(roleData.records ?? []).some((record) => record.wetlandId === wetlandId)) errors.push(`Featured wetland has no role records: ${wetlandId}`)
 }
 
-for (const pair of linkedPairs) {
-  if (!seenPairs.has(pair)) errors.push(`Featured habitat bird is missing a primary role: ${pair}`)
-}
-
-if (seenPairs.size !== linkedPairs.size) {
-  errors.push(`Role coverage differs from featured catalog associations: roles=${seenPairs.size}, associations=${linkedPairs.size}`)
-}
+// A catalog wetland association is a representative spatial link used by the
+// explorer and the habitat detail list.  It is not, by itself, evidence that
+// the species breeds, stops over, winters, or resides at that station.  Only
+// the curated role records make that claim, so we validate every role record
+// against the catalog links but deliberately allow catalog links without role
+// evidence.  Fabricating a role for every new GBIF-assisted link would turn a
+// spatial screen into an unsupported seasonal assertion.
+const uncuratedAssociations = [...linkedPairs].filter((pair) => !seenPairs.has(pair))
 
 if (errors.length) {
   console.error(`Habitat bird role validation failed (${errors.length}):`)
@@ -64,4 +65,5 @@ if (errors.length) {
 }
 
 const roleCounts = [...allowedRoles].map((role) => `${role}=${(roleData.records ?? []).filter((record) => record.roles.includes(role)).length}`).join(', ')
-console.log(`Validated complete one-role coverage for ${seenPairs.size} habitat-bird records across ${featuredWetlandIds.size} habitats (${roleCounts}).`)
+console.log(`Validated ${seenPairs.size} curated seasonal-role evidence records across ${featuredWetlandIds.size} habitats (${roleCounts}).`)
+console.log(`${uncuratedAssociations.length} catalog habitat associations remain representative spatial links without curated seasonal-role evidence.`)

@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "title": "黄河研究区34个代表性湿地与迁飞关联节点",
+    "title": "黄河研究区35个代表性湿地与迁飞关联节点",
     "source": "地图基本底图数据/候鸟湿地表格数据/黄河流域14个重点湿地地理坐标汇编.xlsx；湿地候鸟及保护级别.xlsx；黄河湿地省份.xlsx；地图基本底图数据/研究区湿地/8.25更新湿地/湿地2.csv",
     "sourceDate": "2026-08-25",
     "crs": "EPSG:4326",
     "pointType": "代表性点位，不等同于湿地或保护区法定边界",
     "note": "原14个节点保持不变；8.25批次仅新增此前未收录的代表点。流域外节点用于迁飞通道背景，不计作黄河流域内湿地。",
     "counts": {
-      "total": 34,
+      "total": 35,
       "original": 14,
-      "added": 20,
+      "added": 21,
       "addedInside": 4,
-      "addedOutsideContext": 16
+      "addedOutsideContext": 17
     }
   },
   "wetlands": [
@@ -1176,6 +1176,68 @@
       "sourceBatch": "2026-08-25",
       "sourceStatus": "team-compiled-unverified",
       "coordinateNote": "队友汇编中心点；代表性点位，不等同于湿地或保护区法定边界。"
+    },
+    {
+      "id": "w35",
+      "name": "河南丹江湿地国家级自然保护区",
+      "waterClass": "reservoir",
+      "waterClassBasis": "丹江口水库消落区与库塘河流复合湿地，归入现有“水库/坑塘”图例类别。",
+      "province": "河南",
+      "city": "河南南阳市淅川县",
+      "flowSegment": "迁飞通道外围",
+      "longitude": 111.515089,
+      "latitude": 32.917111,
+      "type": "库塘河流复合湿地",
+      "protection": "国家级自然保护区",
+      "totalBirds": "410 种 · 一级 10 种",
+      "nationalFirstClass": [
+        "黑鹳",
+        "中华秋沙鸭",
+        "朱鹮",
+        "彩鹮",
+        "东方白鹳",
+        "青头潜鸭",
+        "大鸨"
+      ],
+      "nationalSecondClass": [
+        "灰鹤",
+        "白琵鹭",
+        "小天鹅",
+        "大天鹅",
+        "鸳鸯"
+      ],
+      "featuredSpecies": [
+        "中华秋沙鸭",
+        "黑鹳",
+        "朱鹮",
+        "青头潜鸭",
+        "东方白鹳",
+        "大鸨"
+      ],
+      "linkedBirdNames": [
+        "中华秋沙鸭",
+        "黑鹳",
+        "朱鹮",
+        "青头潜鸭",
+        "东方白鹳",
+        "大鸨",
+        "彩鹮",
+        "灰鹤",
+        "白琵鹭",
+        "大天鹅",
+        "小天鹅",
+        "鸳鸯",
+        "红嘴鸥",
+        "普通鸬鹚"
+      ],
+      "migrationRole": "南水北调中线水源地；中华秋沙鸭、黑鹳等越冬，春秋候鸟停歇",
+      "flyway": "东亚‑澳大利西亚迁飞通道",
+      "relationToBasin": "outside-context",
+      "status": "生境质量数据补充",
+      "sourceBatch": "2026-11-10",
+      "sourceStatus": "verified-2026-11-10-government",
+      "coordinateNote": "取保护区内代表点；点位不等同于保护区法定边界。",
+      "sourceNote": "鸟类410种、国家一级10种见淅川县人民政府2026-06-24保护区成效报道；国家二级名录见河南省人民政府2025-05-13报道。"
     }
   ]
 }

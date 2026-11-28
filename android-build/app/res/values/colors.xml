@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_background">#F7F2E4</color>
+    <color name="chrome_background">#F7F2E4</color>
+    <color name="brand_green">#2F604C</color>
+    <color name="ink_primary">#233029</color>
+    <color name="ink_secondary">#4F5B54</color>
+</resources>

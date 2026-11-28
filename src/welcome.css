@@ -6,19 +6,35 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Qianling Calligraphy';
+  src: url('/assets/cover/title-calligraphy.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
 .welcome-overlay { display: none; }
 
 @media (min-width: 901px) {
   .welcome-overlay {
-    --cover-ink: #173f37;
-    --cover-deep: #244d43;
-    --cover-muted: #5c7166;
-    --cover-gold: #c2964f;
-    --cover-red: #b35236;
-    --cover-paper: #f7f7ef;
-    --cover-line: rgba(36, 77, 67, .17);
-    --cover-gutter: 6%;
-    --cover-serif: 'Qianling Cover Serif', 'Noto Serif SC', 'Songti SC', SimSun, serif;
+    --cover-paper: #ffffff;
+    --cover-paper-raised: #ffffff;
+    --cover-paper-deep: #f4f8f6;
+    --cover-ink: #163d33;
+    --cover-ink-soft: #516d64;
+    --cover-ink-faint: #82968f;
+    --cover-teal: #4b8069;
+    --cover-teal-deep: #2f604c;
+    --cover-sage: #90aa9d;
+    --cover-river: #83b4c1;
+    --cover-accent: #3f765a;
+    --cover-accent-deep: #2d5b43;
+    --cover-line: rgba(31, 74, 59, .12);
+    --cover-line-strong: rgba(31, 74, 59, .22);
+    --cover-serif: 'Qianling Cover Serif', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', SimSun, serif;
+    --cover-sans: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    --cover-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', 'SFMono-Regular', monospace;
     --cover-ease: cubic-bezier(.22, 1, .36, 1);
     position: fixed;
     inset: 0;
@@ -27,561 +43,601 @@
     overflow: hidden;
     isolation: isolate;
     color: var(--cover-ink);
-    background: var(--cover-paper);
-    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
-    transition: opacity 180ms ease;
+    background:
+      radial-gradient(ellipse 48% 54% at 79% 42%, rgba(104, 151, 134, .045), transparent 72%),
+      linear-gradient(180deg, #ffffff 0%, #ffffff 72%, #fbfdfc 100%);
+    font-family: var(--cover-sans);
+    transition: opacity 220ms ease;
   }
 
   .welcome-overlay[hidden] { display: none; }
   .welcome-overlay:focus { outline: none; }
-  .welcome-overlay ::selection { color: var(--cover-paper); background: var(--cover-deep); }
+  .welcome-overlay ::selection { color: var(--cover-paper-raised); background: var(--cover-teal-deep); }
   .welcome-overlay button { -webkit-tap-highlight-color: transparent; }
-  .welcome-overlay button:focus-visible { outline: 2px solid var(--cover-ink); outline-offset: 7px; }
-  .welcome-overlay button:disabled { cursor: default; }
+  .welcome-overlay button:focus-visible { outline: 2px solid var(--cover-accent); outline-offset: 3px; }
+  .welcome-overlay button:disabled { cursor: default; opacity: .64; }
   .welcome-overlay [hidden] { display: none !important; }
-  .welcome-overlay.is-skipping { opacity: 0; pointer-events: none; }
-  .welcome-overlay.is-diving { background: transparent; }
 
-  .welcome-overlay::before {
+  .welcome-scene {
     position: absolute;
     inset: 0;
-    z-index: 2;
-    content: '';
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse at 57% 49%, rgba(255, 255, 249, .28), transparent 42%),
-      linear-gradient(90deg, rgba(250, 250, 244, .22), transparent 42%, rgba(238, 242, 231, .12));
-  }
-
-  .welcome-overlay::after {
-    position: absolute;
-    inset: 0;
-    z-index: 12;
-    content: '';
-    border: 1px solid rgba(35, 72, 62, .08);
-    pointer-events: none;
-  }
-
-  .welcome-poster,
-  .welcome-video,
-  .welcome-legacy-scene,
-  .welcome-reading-wash {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-
-  .welcome-poster,
-  .welcome-video { object-fit: cover; object-position: 50% 50%; }
-
-  .welcome-poster {
     z-index: 0;
-    opacity: 0;
-    filter: saturate(.86) contrast(.96) brightness(1.02);
-  }
-
-  .welcome-video {
-    z-index: 7;
-    opacity: 0;
-    transition: opacity 620ms ease;
-  }
-
-  .is-opening-visible .welcome-opening-video { opacity: 1; }
-  .is-diving .welcome-dive-video { opacity: var(--film-opacity, 1); }
-  .is-diving .welcome-poster { visibility: hidden; }
-
-  .welcome-map-ornaments {
-    position: absolute;
-    inset: 0;
-    z-index: 8;
-    pointer-events: none;
-    transition: opacity 280ms ease;
-  }
-
-  .welcome-overlay[data-phase="loading"] .welcome-map-ornaments,
-  .welcome-overlay[data-phase="opening"] .welcome-map-ornaments,
-  .welcome-overlay.is-diving .welcome-map-ornaments { opacity: 0; visibility: hidden; }
-
-  .welcome-overlay[data-phase="loading"] .welcome-poster,
-  .welcome-overlay[data-phase="loading"] .welcome-legacy-scene,
-  .welcome-overlay[data-phase="opening"] .welcome-legacy-scene,
-  .welcome-overlay[data-phase="opening"] .welcome-reading-wash,
-  .welcome-overlay.is-opening-ending .welcome-legacy-scene {
-    visibility: hidden;
-    opacity: 0;
-  }
-
-  .welcome-overlay[data-phase="loading"] .welcome-header,
-  .welcome-overlay[data-phase="loading"] .welcome-copy,
-  .welcome-overlay[data-phase="loading"] .welcome-footer,
-  .welcome-overlay[data-phase="opening"] .welcome-header,
-  .welcome-overlay[data-phase="opening"] .welcome-copy,
-  .welcome-overlay[data-phase="opening"] .welcome-footer,
-  .welcome-overlay.is-opening-ending .welcome-header,
-  .welcome-overlay.is-opening-ending .welcome-copy,
-  .welcome-overlay.is-opening-ending .welcome-footer {
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .welcome-overlay[data-phase="opening"] .welcome-footer {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .welcome-overlay[data-phase="loading"] .welcome-loading-note {
-    inset: 50% auto auto 50%;
-    display: block;
-    min-width: 220px;
-    padding: 0;
-    color: rgba(247, 247, 239, .9);
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    font-size: 15px;
-    letter-spacing: .18em;
-    text-align: center;
-    transform: translate(-50%, -50%);
-  }
-
-  .welcome-overlay[data-phase="loading"] .welcome-loading-note::before {
-    display: block;
-    width: 28px;
-    height: 28px;
-    margin: 0 auto 18px;
-    content: '';
-    border: 1px solid rgba(247, 247, 239, .3);
-    border-top-color: rgba(247, 247, 239, .95);
-    border-radius: 50%;
-    animation: welcome-loading-spin 900ms linear infinite;
-  }
-
-  .welcome-overlay.is-opening-ending .welcome-opening-video {
-    opacity: 0;
-  }
-
-  .welcome-legacy-scene {
-    z-index: 1;
     overflow: hidden;
-    background: var(--cover-paper);
-    transition: opacity 680ms ease, visibility 680ms ease;
+    pointer-events: none;
   }
 
-  .has-cinematic-opening.is-opening-visible .welcome-legacy-scene,
-  .is-diving .welcome-legacy-scene { visibility: hidden; opacity: 0; }
-
-  .welcome-paper-texture {
-    position: absolute;
-    inset: 0;
-    opacity: .23;
-    background-image: url('/assets/cover/paper-fiber.webp');
-    background-repeat: repeat;
-    background-size: 390px 390px;
-    mix-blend-mode: multiply;
-  }
-
-  .welcome-frame-rule {
-    position: absolute;
-    z-index: 8;
-    left: var(--cover-gutter);
-    right: var(--cover-gutter);
-    height: 1px;
-    background: var(--cover-line);
-  }
-
-  .welcome-frame-rule-top { top: 12%; }
-  .welcome-frame-rule-bottom { bottom: 9.9%; }
-
+  /* Cartographic field ------------------------------------------------------------ */
   .welcome-map-stage {
     position: absolute;
-    z-index: 1;
-    top: 14.5%;
-    right: 3.3%;
-    bottom: 12%;
-    left: 23.2%;
-  }
-
-  .welcome-map-haze {
-    position: absolute;
-    inset: 8% 8% 5%;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(244, 242, 222, .2), rgba(244, 242, 222, .72) 69%, transparent 78%);
-    filter: blur(18px);
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
   }
 
   .welcome-map {
     position: absolute;
     inset: 0;
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: center;
-    opacity: .95;
-    filter: saturate(.83) contrast(.96) brightness(1.01);
-    -webkit-mask-image: radial-gradient(ellipse at 52% 52%, #000 44%, rgba(0, 0, 0, .92) 64%, transparent 98%);
-    mask-image: radial-gradient(ellipse at 52% 52%, #000 44%, rgba(0, 0, 0, .92) 64%, transparent 98%);
+    object-fit: cover;
+    object-position: 56% 50%;
+    mix-blend-mode: multiply;
+    opacity: .96;
+    filter: saturate(.6) contrast(1.02) brightness(1.045);
+    transform: scale(1.012);
+    transform-origin: 56% 50%;
   }
 
-  .welcome-map-ornament {
+  .welcome-map-veil {
     position: absolute;
-    width: 32px;
-    height: 32px;
-    opacity: .68;
-    transform: translate(-50%, -50%);
+    inset: 0;
+    z-index: 3;
+    background:
+      linear-gradient(90deg,
+        #fff 0%,
+        rgba(255, 255, 255, .998) 14%,
+        rgba(255, 255, 255, .978) 23%,
+        rgba(255, 255, 255, .89) 32%,
+        rgba(255, 255, 255, .62) 42%,
+        rgba(255, 255, 255, .28) 51%,
+        rgba(255, 255, 255, .055) 61%,
+        transparent 72%),
+      linear-gradient(180deg,
+        rgba(255, 255, 255, .92) 0%,
+        rgba(255, 255, 255, .32) 10%,
+        transparent 22%,
+        transparent 76%,
+        rgba(255, 255, 255, .5) 91%,
+        rgba(255, 255, 255, .94) 100%);
   }
 
-  .welcome-map-ornament::before {
-    content: none;
-  }
-
-  .welcome-map-ornament i,
-  .welcome-map-ornament b {
+  .welcome-map-haze {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    display: block;
-    width: 28px;
-    height: 28px;
-    font-size: 0;
-    transform: translate(-50%, -50%);
+    inset: 0;
+    z-index: 4;
+    background:
+      radial-gradient(ellipse 38% 46% at 63% 49%, rgba(92, 137, 123, .04), transparent 72%),
+      radial-gradient(ellipse 30% 38% at 88% 30%, rgba(154, 188, 184, .055), transparent 76%);
+    mix-blend-mode: multiply;
   }
 
-  .welcome-map-ornament i::before {
+  .welcome-sun {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 6px;
-    height: 6px;
-    content: '';
-    border: 1px solid rgba(178, 132, 63, .86);
-    background: rgba(247, 246, 232, .96);
-    transform: translate(-50%, -50%) rotate(45deg);
+    z-index: 1;
+    top: -13%;
+    right: 1%;
+    width: min(70vh, 52vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, .8) 0 18%, rgba(222, 240, 237, .2) 47%, transparent 72%);
+    opacity: .62;
+    mix-blend-mode: screen;
   }
 
-  .welcome-map-ornament i::after {
+  .welcome-atmosphere {
     position: absolute;
-    left: 50%;
-    top: 2px;
-    bottom: 2px;
-    content: '';
-    border-left: 1px solid rgba(65, 102, 88, .4);
+    inset: 0;
+    z-index: 2;
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, .34) 0 28%, transparent 56%),
+      radial-gradient(ellipse 36% 48% at 18% 48%, rgba(255, 255, 255, .9), transparent 72%),
+      radial-gradient(ellipse 42% 42% at 9% 34%, rgba(255, 255, 255, .6), transparent 74%);
   }
 
-  .welcome-map-ornament b::before,
-  .welcome-map-ornament b::after {
+  .welcome-vignette {
     position: absolute;
-    left: 2px;
-    right: 2px;
-    top: 50%;
-    content: '';
-    border-top: 1px solid rgba(65, 102, 88, .42);
+    inset: 0;
+    z-index: 9;
+    background: radial-gradient(ellipse at 52% 46%, transparent 60%, rgba(45, 80, 66, .022) 100%);
+    mix-blend-mode: multiply;
   }
 
-  .welcome-map-ornament b::after {
-    left: 8px;
-    right: 8px;
-    top: calc(50% + 6px);
-    border-color: rgba(178, 132, 63, .55);
-  }
-
-  .welcome-map-ornament-source { top: 68%; left: 42%; }
-  .welcome-map-ornament-middle { top: 63%; left: 67%; }
-  .welcome-map-ornament-mouth { top: 53%; left: 92.5%; }
-
+  /* Animated stork: keep the GIF free of filters and continuous transforms ------- */
   .welcome-stork {
     position: absolute;
-    z-index: 4;
-    display: block;
-    pointer-events: none;
-    object-fit: contain;
+    z-index: 6;
+    height: auto;
   }
 
   .welcome-stork-primary {
-    top: 14.2%;
-    right: calc(12.2% + 12px);
-    width: min(31.3vw, 480px);
-    height: auto;
-    filter: drop-shadow(0 18px 12px rgba(49, 67, 52, .2));
+    top: 12.7%;
+    right: 5.2%;
+    width: min(23vw, 366px);
+    aspect-ratio: 720 / 660;
+    opacity: 1;
   }
 
-  .welcome-stork-companion {
-    top: 24%;
-    right: 2.9%;
-    width: clamp(70px, 6.7vw, 115px);
-    opacity: .74;
-    transform: rotate(5deg);
-    filter: drop-shadow(0 7px 6px rgba(49, 67, 52, .12));
-  }
-
-  .welcome-season-line {
+  .welcome-stork-halo {
     position: absolute;
-    z-index: 5;
-    bottom: 3.6%;
+    z-index: 0;
+    inset: -17% -13% -15%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 53% 48%, rgba(255, 255, 255, .9) 0 20%, rgba(255, 255, 255, .66) 39%, rgba(234, 245, 242, .24) 60%, transparent 76%);
   }
 
-  .welcome-season-line {
-    left: var(--cover-gutter);
-    display: flex;
-    align-items: baseline;
-    gap: clamp(13px, 1.15vw, 22px);
-    color: var(--cover-deep);
-    font: 500 clamp(20px, 1.25vw, 24px) / 1.2 var(--cover-serif);
-    letter-spacing: .15em;
+  .welcome-stork-shadow {
+    position: absolute;
+    z-index: 1;
+    left: 22%;
+    right: 16%;
+    bottom: 11%;
+    height: 10%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(43, 83, 67, .12), rgba(43, 83, 67, .03) 50%, transparent 74%);
+    transform: rotate(-4deg);
   }
 
-  .welcome-season-line span { white-space: nowrap; }
-  .welcome-season-line em { margin-left: 6px; color: var(--cover-muted); font-size: .86em; font-style: normal; }
-  .welcome-season-line b { color: rgba(194, 150, 79, .75); font-weight: 400; }
-
-  .welcome-reading-wash {
+  .welcome-stork-flight {
+    position: relative;
     z-index: 2;
-    background:
-      radial-gradient(ellipse at 14% 48%, rgba(250, 250, 244, .78), transparent 38%),
-      radial-gradient(ellipse at 92% 56%, rgba(247, 247, 239, .47), transparent 26%);
-    transition: opacity 350ms ease;
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: none;
+    transform: none;
+    backface-visibility: visible;
+    image-rendering: auto;
   }
 
-  .is-opening .welcome-reading-wash,
-  .is-opening-visible .welcome-reading-wash { opacity: 0; }
 
-  .welcome-header,
-  .welcome-copy,
-  .welcome-footer,
-  .welcome-loading-note { position: absolute; z-index: 10; }
-
+  /* Top application bar ----------------------------------------------------------- */
   .welcome-header {
-    inset: 0 var(--cover-gutter) auto;
-    height: 12%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 30;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    color: var(--cover-deep);
-    transition: opacity 300ms ease;
+    gap: clamp(18px, 2vw, 36px);
+    height: 72px;
+    padding: 0 4.8%;
+    border-bottom: 1px solid rgba(31, 74, 59, .095);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .975), rgba(255, 255, 255, .89));
+    backdrop-filter: blur(18px) saturate(.9);
   }
 
-  .welcome-identity { display: flex; align-items: center; gap: 14px; }
-  .welcome-identity svg { width: 30px; height: 30px; color: var(--cover-deep); }
-  .welcome-identity span { font-size: clamp(17px, 1.15vw, 22px); letter-spacing: .1em; }
-
-  .welcome-theme { display: grid; justify-items: end; gap: 9px; }
-  .welcome-theme > span { color: var(--cover-muted); font-size: clamp(16px, .95vw, 18px); letter-spacing: .12em; }
-  .welcome-theme strong {
-    font: 500 clamp(20px, 1.4vw, 26px) / 1.4 var(--cover-serif);
-    letter-spacing: .14em;
+  .welcome-identity {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex: 0 1 auto;
   }
 
+  .welcome-mark {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(31, 74, 59, .09);
+    border-radius: 11px;
+    object-fit: cover;
+    box-shadow: 0 5px 13px rgba(37, 82, 61, .13);
+  }
+
+  .welcome-identity-copy {
+    display: grid;
+    gap: 2px;
+    margin-left: 10px;
+    min-width: 0;
+  }
+
+  .welcome-identity-copy strong {
+    color: var(--cover-ink);
+    font: 650 19px / 1 var(--cover-serif);
+    letter-spacing: .1em;
+    white-space: nowrap;
+  }
+
+  .welcome-identity-copy span {
+    color: var(--cover-ink-faint);
+    font: 500 7.5px / 1 var(--cover-mono);
+    letter-spacing: .23em;
+    white-space: nowrap;
+  }
+
+  .welcome-brand-rule {
+    flex: 0 0 auto;
+    width: 1px;
+    height: 24px;
+    margin: 0 13px;
+    background: rgba(31, 74, 59, .14);
+  }
+
+  .welcome-brand-subtitle {
+    overflow: hidden;
+    margin: 0;
+    color: #5a726a;
+    font: 400 10.5px / 1.5 var(--cover-sans);
+    letter-spacing: .05em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .welcome-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 1.65vw, 27px);
+    flex: 0 0 auto;
+  }
+
+  .welcome-nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #506963;
+    font: 500 12px / 1 var(--cover-sans);
+    letter-spacing: .025em;
+    white-space: nowrap;
+  }
+
+  .welcome-nav-item svg {
+    width: 16px;
+    height: 16px;
+    color: var(--cover-teal);
+    opacity: .8;
+  }
+
+  .welcome-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-left: auto;
+    flex: 0 0 auto;
+  }
+
+  .welcome-location,
+  .welcome-language,
+  .welcome-menu,
+  .welcome-header-enter,
+  .welcome-tour,
+  .welcome-enter {
+    font-family: var(--cover-sans);
+    cursor: pointer;
+    transition: background 220ms ease, border-color 220ms ease, color 220ms ease, box-shadow 220ms ease, transform 220ms var(--cover-ease);
+  }
+
+  .welcome-location {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 13px;
+    border: 1px solid rgba(35, 68, 61, .13);
+    border-radius: 999px;
+    color: #4d6661;
+    background: rgba(255, 255, 255, .8);
+    font-size: 11.5px;
+    letter-spacing: .025em;
+    box-shadow: 0 2px 8px rgba(31, 54, 58, .02);
+  }
+
+  .welcome-location > svg:first-child {
+    width: 15px;
+    height: 15px;
+    color: var(--cover-teal);
+  }
+
+  .welcome-chevron { width: 10px; height: 10px; opacity: .5; }
+
+  .welcome-location:hover {
+    border-color: rgba(63, 118, 90, .34);
+    background: #fff;
+    box-shadow: 0 5px 14px rgba(31, 54, 58, .055);
+  }
+
+  .welcome-header-enter {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 38px;
+    padding: 0 17px;
+    border: 1px solid var(--cover-accent);
+    border-radius: 999px;
+    color: #fff;
+    background: var(--cover-accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .07em;
+    box-shadow: 0 7px 16px rgba(47, 96, 70, .14);
+  }
+
+  .welcome-header-enter svg { width: 18px; height: 9px; }
+
+  .welcome-header-enter:hover:not(:disabled) {
+    border-color: var(--cover-accent-deep);
+    background: var(--cover-accent-deep);
+    box-shadow: 0 9px 20px rgba(45, 91, 67, .18);
+    transform: translateY(-1px);
+  }
+
+  .welcome-language {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid rgba(35, 68, 61, .13);
+    border-radius: 999px;
+    color: #4d6661;
+    background: rgba(255, 255, 255, .8);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .03em;
+  }
+
+  .welcome-language svg { width: 15px; height: 15px; color: var(--cover-teal); }
+  .welcome-language:hover { border-color: rgba(63, 118, 90, .34); background: #fff; }
+
+  .welcome-menu {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid rgba(35, 68, 61, .13);
+    border-radius: 50%;
+    color: var(--cover-ink-soft);
+    background: rgba(255, 255, 255, .8);
+  }
+
+  .welcome-menu svg { width: 18px; height: 18px; }
+  .welcome-menu:hover { border-color: rgba(63, 118, 90, .34); background: #fff; color: var(--cover-teal-deep); }
+
+  /* Editorial hero copy ----------------------------------------------------------- */
   .welcome-copy {
-    top: 28.5%;
-    left: var(--cover-gutter);
-    width: min(40vw, 680px);
+    position: absolute;
+    z-index: 20;
+    top: clamp(150px, 24.5vh, 270px);
+    left: 5.6%;
+    width: min(44vw, 660px);
     pointer-events: none;
   }
 
   .welcome-copy h2 { margin: 0; font-weight: 400; }
 
-  .welcome-title-main {
+  .welcome-title-brand {
     display: block;
     width: fit-content;
+    margin-left: -.04em;
     color: var(--cover-ink);
-    font: 600 clamp(72px, 7.05vw, 136px) / 1.18 var(--cover-serif);
+    font: 650 clamp(74px, 6.55vw, 112px) / 1.04 var(--cover-serif);
     letter-spacing: .045em;
     white-space: nowrap;
   }
 
-  .welcome-title-sub {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: clamp(16px, 2.2vh, 24px);
-    color: var(--cover-deep);
-    font: 500 clamp(20px, 1.45vw, 28px) / 1.55 var(--cover-serif);
-    letter-spacing: .18em;
+  .welcome-title-platform {
+    display: block;
+    margin-top: clamp(11px, 1.45vh, 17px);
+    color: #3b5f52;
+    font: 600 clamp(18px, 1.45vw, 23px) / 1.5 var(--cover-serif);
+    letter-spacing: .05em;
     white-space: nowrap;
   }
-
-  .welcome-title-sub > span { flex: 0 0 clamp(24px, 1.9vw, 36px); height: 1px; background: var(--cover-gold); font-size: 0; }
 
   #welcome-description {
-    margin: clamp(40px, 5.5vh, 62px) 0 0;
-    color: var(--cover-ink);
-    font: 600 clamp(24px, 1.8vw, 34px) / 1.55 var(--cover-serif);
-    letter-spacing: .07em;
+    max-width: 37em;
+    margin: clamp(22px, 2.75vh, 30px) 0 0;
+    text-wrap: pretty;
+    color: #4f6c62;
+    font: 400 clamp(14.5px, 1.02vw, 16px) / 1.95 var(--cover-sans);
+    letter-spacing: .03em;
+  }
+
+  .welcome-action {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: clamp(28px, 3.5vh, 38px);
+    pointer-events: auto;
+  }
+
+  .welcome-enter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 27px;
+    height: 52px;
+    padding: 0 22px 0 24px;
+    border: 1px solid var(--cover-accent);
+    border-radius: 999px;
+    color: #fff;
+    background: var(--cover-accent);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .15em;
+    box-shadow: 0 12px 26px rgba(47, 96, 70, .15);
+  }
+
+  .welcome-enter svg { width: 36px; height: 14px; transition: transform 280ms var(--cover-ease); }
+
+  .welcome-enter:hover:not(:disabled) {
+    border-color: var(--cover-accent-deep);
+    background: var(--cover-accent-deep);
+    box-shadow: 0 15px 32px rgba(45, 91, 67, .2);
+    transform: translateY(-1px);
+  }
+
+  .welcome-enter:hover:not(:disabled) svg { transform: translateX(4px); }
+  .welcome-enter:active:not(:disabled) { transform: translateY(0); }
+
+  .welcome-tour {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 52px;
+    padding: 0 19px;
+    border: 1px solid rgba(35, 68, 61, .16);
+    border-radius: 999px;
+    color: #4d6761;
+    background: rgba(255, 255, 255, .78);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    backdrop-filter: blur(8px);
+  }
+
+  .welcome-tour svg { width: 16px; height: 16px; color: var(--cover-teal); }
+  .welcome-tour:hover { border-color: rgba(63, 118, 90, .34); background: #fff; box-shadow: 0 6px 14px rgba(31, 54, 58, .045); }
+
+  .welcome-status {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 4px;
+    color: var(--cover-ink-faint);
+    font: 400 10px / 1.4 var(--cover-sans);
+    letter-spacing: .06em;
+  }
+
+  .welcome-status:empty { display: none; }
+
+  /* Minimal award rail ------------------------------------------------------------ */
+  .welcome-footer {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    height: 58px;
+    padding: 0 4.8%;
+    border-top: 1px solid rgba(31, 74, 59, .095);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .985));
+    backdrop-filter: blur(18px) saturate(.9);
+  }
+
+  .welcome-award {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 0;
+    color: #5b746d;
+    font: 500 10.5px / 1.4 var(--cover-sans);
+    letter-spacing: .16em;
+    text-align: center;
     white-space: nowrap;
   }
 
-  #welcome-description strong {
-    font: inherit;
+  .welcome-award::before,
+  .welcome-award::after {
+    content: '';
+    width: 34px;
+    height: 1px;
   }
 
-  .welcome-action { display: grid; justify-items: start; width: fit-content; margin-top: clamp(22px, 2.8vh, 32px); }
+  .welcome-award::before { background: linear-gradient(90deg, transparent, rgba(38, 82, 66, .24)); }
+  .welcome-award::after { background: linear-gradient(90deg, rgba(38, 82, 66, .24), transparent); }
 
-  .welcome-overlay .welcome-enter {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 44px;
-    min-width: clamp(190px, 14.2vw, 230px);
-    min-height: 52px;
-    height: clamp(52px, 5.5vh, 60px);
-    padding: 0 2px;
-    border: 0;
-    border-bottom: 1px solid rgba(36, 77, 67, .45);
-    border-radius: 0;
-    color: var(--cover-ink);
-    background: transparent;
-    font: 500 clamp(18px, 1.1vw, 20px) / 1.4 var(--cover-serif);
-    letter-spacing: .18em;
-    cursor: pointer;
-    pointer-events: auto;
-    transition: background 220ms ease, border-color 220ms ease, color 220ms ease;
+  /* Entrance motion --------------------------------------------------------------- */
+  .welcome-header,
+  .welcome-copy > *,
+  .welcome-footer,
+  .welcome-map {
+    transition: opacity .95s ease, transform 1.15s var(--cover-ease);
   }
 
-  .welcome-enter svg { width: 43px; height: 20px; transition: transform 250ms var(--cover-ease); }
-  .welcome-enter:hover:not(:disabled) { background: rgba(36, 77, 67, .045); border-bottom-color: var(--cover-ink); }
-  .welcome-enter:hover:not(:disabled) svg { transform: translateX(5px); }
-  .welcome-enter:active:not(:disabled) { background: rgba(36, 77, 67, .08); }
-  .welcome-enter:active:not(:disabled) svg { transform: translateX(8px); }
-  .welcome-enter:disabled { color: var(--cover-muted); border-bottom-color: var(--cover-line); }
-
-  .welcome-loading-note {
-    left: var(--cover-gutter);
-    bottom: 12.5%;
-    max-width: 360px;
-    margin: 0;
-    padding: 8px 12px;
-    color: var(--cover-deep);
-    border-left: 2px solid var(--cover-red);
-    background: rgba(242, 240, 223, .9);
-    font-size: 16px;
-    line-height: 1.7;
-    letter-spacing: .08em;
-    box-shadow: 0 5px 14px rgba(60, 82, 67, .06);
+  .welcome-stork-primary {
+    transition: opacity .8s ease;
   }
 
-  .welcome-loading-note:empty { display: none; }
+  .welcome-overlay:not(.is-revealed) .welcome-header { opacity: 0; transform: translateY(-10px); }
+  .welcome-overlay:not(.is-revealed) .welcome-copy > * { opacity: 0; transform: translateY(16px); }
+  .welcome-overlay:not(.is-revealed) .welcome-footer { opacity: 0; transform: translateY(12px); }
+  .welcome-overlay:not(.is-revealed) .welcome-stork-primary { opacity: 0; }
+  .welcome-overlay:not(.is-revealed) .welcome-map { opacity: 0; }
+  .welcome-overlay:not(.is-revealed) .welcome-map { transform: scale(1.018); }
 
-  @keyframes welcome-loading-spin {
-    to { transform: rotate(360deg); }
-  }
+  .welcome-copy > :nth-child(1) { transition-delay: .06s; }
+  .welcome-copy > :nth-child(2) { transition-delay: .14s; }
+  .welcome-copy > :nth-child(3) { transition-delay: .24s; }
+  .welcome-footer { transition-delay: .38s; }
+  .welcome-stork-primary { transition-delay: .18s; }
 
-  .welcome-footer {
-    inset: auto var(--cover-gutter) 11.4%;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    color: rgba(75, 97, 84, .82);
+  .welcome-overlay.is-leaving .welcome-scene {
     opacity: 0;
-    pointer-events: none;
-    transition: opacity 300ms ease;
+    transform: scale(1.022);
+    transition: opacity .68s ease, transform 1s var(--cover-ease);
   }
 
-  .welcome-footer > p { display: none; }
-  .welcome-controls { display: flex; align-items: center; gap: 17px; }
-
-  .welcome-controls button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 28px;
-    padding: 4px 0;
-    border: 0;
-    color: inherit;
-    background: transparent;
-    font: 400 16px / 1.4 'Microsoft YaHei', 'PingFang SC', sans-serif;
-    letter-spacing: .05em;
-    cursor: pointer;
-    pointer-events: auto;
-    transition: opacity 200ms ease, background 200ms ease, color 200ms ease;
-  }
-
-  .welcome-controls button:hover { opacity: .68; }
-  #welcome-audio { color: var(--cover-gold); }
-  .welcome-controls button:disabled { opacity: .4; }
-  .welcome-controls svg { width: 18px; height: 15px; }
-  .welcome-controls .welcome-pause-icon { width: 12px; height: 12px; }
-  .welcome-control-divider { width: 1px; height: 11px; visibility: hidden; background: currentColor; opacity: .35; }
-
-  .welcome-overlay #welcome-skip {
-    padding: 5px 11px;
-    border: 1px solid rgba(72, 96, 82, .28);
-    border-radius: 0;
-    background: rgba(245, 244, 229, .38);
+  .welcome-overlay.is-leaving .welcome-header,
+  .welcome-overlay.is-leaving .welcome-copy,
+  .welcome-overlay.is-leaving .welcome-footer {
     opacity: 0;
+    transform: translateY(-7px);
+    transition: opacity .42s ease, transform .55s var(--cover-ease);
   }
 
-  .is-opening .welcome-footer,
-  .is-opening-visible .welcome-footer,
-  .is-diving .welcome-footer { opacity: 1; pointer-events: auto; }
-  .is-opening .welcome-control-divider,
-  .is-opening-visible .welcome-control-divider,
-  .is-diving .welcome-control-divider { visibility: visible; }
-  .is-opening #welcome-skip,
-  .is-opening-visible #welcome-skip,
-  .is-diving #welcome-skip { opacity: 1; }
-
-  .has-cinematic-opening .welcome-title-main,
-  .has-cinematic-opening .welcome-title-sub,
-  .has-cinematic-opening #welcome-description,
-  .has-cinematic-opening .welcome-action {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 900ms ease, transform 900ms var(--cover-ease);
+  .welcome-overlay.is-static .welcome-header,
+  .welcome-overlay.is-static .welcome-copy > *,
+  .welcome-overlay.is-static .welcome-footer,
+  .welcome-overlay.is-static .welcome-stork-primary,
+  .welcome-overlay.is-static .welcome-map,
+  .welcome-overlay.is-static .welcome-scene {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
-  .has-cinematic-opening .welcome-action { visibility: hidden; transition-duration: 650ms; }
-  .is-title-visible .welcome-title-main,
-  .is-copy-visible .welcome-title-sub,
-  .is-copy-visible #welcome-description,
-  .is-action-visible .welcome-action { opacity: 1; transform: none; }
-  .is-action-visible .welcome-action { visibility: visible; }
-  .is-diving .welcome-copy { opacity: 0; transform: translateY(-8px); transition: opacity 280ms ease, transform 350ms ease; }
-  .has-cinematic-opening.is-diving .welcome-header,
-  .is-diving .welcome-reading-wash,
-  .is-diving::after { opacity: 0; }
-  .is-diving .welcome-control-divider { visibility: visible; }
-  .is-diving #welcome-skip { padding: 5px 11px; color: var(--cover-paper); border-color: rgba(246, 242, 220, .38); background: rgba(24, 59, 50, .72); }
-
-  .is-static .welcome-title-main,
-  .is-static .welcome-title-sub,
-  .is-static #welcome-description,
-  .is-static .welcome-action { transition: none; }
-
-  .shell.is-welcome-landing > .topbar,
-  .shell.is-welcome-landing .sidebar,
-  .shell.is-welcome-landing .map-stage > :not(.journey-camera-surface),
-  .shell.is-welcome-landing .leaflet-control-container { opacity: var(--welcome-ui-opacity, 0) !important; }
+  .welcome-overlay.is-static .welcome-map { opacity: .92; }
 }
 
-@media (min-width: 901px) and (max-height: 800px) {
-  .welcome-copy { top: 27%; }
-  .welcome-title-main { font-size: clamp(72px, 7.05vw, 16vh); }
-  .welcome-action { margin-top: 22px; }
-  #welcome-description { margin-top: 40px; }
-  .welcome-title-sub { margin-top: 16px; }
+@media (min-width: 901px) and (max-width: 1240px) {
+  .welcome-nav { display: none; }
+  .welcome-brand-subtitle { display: none; }
+  .welcome-header { gap: 16px; }
+  .welcome-copy { width: min(47vw, 560px); }
+  .welcome-title-brand { font-size: clamp(70px, 8vw, 88px); }
+  .welcome-title-platform { font-size: clamp(16px, 1.55vw, 20px); letter-spacing: .035em; }
+  #welcome-description { font-size: 14px; }
+  .welcome-stork-primary { width: min(26vw, 336px); }
 }
 
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  .welcome-map-haze { animation: welcome-haze-breathe 13s ease-in-out infinite alternate; }
-  .welcome-stork-companion { animation: welcome-companion-drift 8s ease-in-out infinite alternate; }
-
-  @keyframes welcome-haze-breathe {
-    from { opacity: .72; transform: scale(.98); }
-    to { opacity: 1; transform: scale(1.03); }
-  }
-
-  @keyframes welcome-companion-drift {
-    from { transform: translate3d(0, 0, 0) rotate(5deg); }
-    to { transform: translate3d(-6px, -4px, 0) rotate(3deg); }
-  }
+@media (min-width: 901px) and (max-width: 1090px) {
+  .welcome-award { font-size: 9.5px; }
 }
 
-@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
-  .welcome-overlay { transition-duration: 120ms; }
-  .welcome-overlay *, .welcome-overlay::before, .welcome-overlay::after { transition: none !important; animation: none !important; }
-  .welcome-stork-primary { content: url('/assets/cover/stork-flight.webp'); }
+@media (min-width: 901px) and (max-height: 820px) {
+  .welcome-header { height: 66px; }
+  .welcome-copy { top: 21.5%; }
+  .welcome-title-brand { font-size: clamp(68px, 5.8vw, 84px); }
+  .welcome-title-platform { margin-top: 9px; font-size: clamp(18px, 1.35vw, 21px); }
+  #welcome-description { margin-top: 19px; line-height: 1.82; }
+  .welcome-action { margin-top: 24px; }
+  .welcome-enter,
+  .welcome-tour { height: 48px; }
+  .welcome-footer { height: 56px; }
+  .welcome-stork-primary { top: 10.7%; width: min(24vw, 340px); }
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+  .welcome-copy { top: 20.5%; }
+  .welcome-title-brand { font-size: clamp(58px, 5.4vw, 76px); }
+  .welcome-title-platform { font-size: clamp(17px, 1.3vw, 19px); }
+  #welcome-description { font-size: 13.5px; margin-top: 16px; line-height: 1.76; }
+  .welcome-action { margin-top: 20px; }
+  .welcome-enter,
+  .welcome-tour { height: 46px; }
+  .welcome-footer { height: 54px; }
 }

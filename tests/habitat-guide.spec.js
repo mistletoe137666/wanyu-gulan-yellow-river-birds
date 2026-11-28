@@ -1,4 +1,9 @@
 import { test, expect } from '@playwright/test'
+import { stubRemoteFonts } from './support/offline-fonts.js'
+
+test.beforeEach(async ({ page }) => {
+  await stubRemoteFonts(page)
+})
 
 test.use({
   launchOptions: {
@@ -14,7 +19,10 @@ const enterMap = async (page) => {
   await welcome.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {})
   if (await welcome.isVisible().catch(() => false)) {
     await page.locator('#welcome-enter').click({ force: true })
-    await expect(welcome).toBeHidden()
+    // During the opening sequence the entry button first holds the cover.
+    // Escape releases it immediately, avoiding a test-only race with the film.
+    if (await welcome.isVisible().catch(() => false)) await page.keyboard.press('Escape')
+    await expect(welcome).toBeHidden({ timeout: 10000 })
   }
 }
 
@@ -39,7 +47,8 @@ for (const viewport of [
     await enterMap(page)
     await enterHabitatView(page)
 
-    await expect(page.locator('.wetland-marker .wetland-button-glyph')).toHaveCount(34)
+    const wetlandCount = await page.evaluate(() => window.__mapApp.wetlands.length)
+    await expect(page.locator('.wetland-marker .wetland-button-glyph')).toHaveCount(wetlandCount)
     await expect(page.locator('.wetland-marker .wetland-water-symbol-svg')).toHaveCount(0)
     await expect(page.locator('#map-legend-list .legend-wetland-button')).toHaveCount(1)
     await expect(page.locator('#map-legend-list .legend-wetland-button > i')).toHaveCount(3)
@@ -101,6 +110,9 @@ for (const viewport of [
     await expect(page.locator('#habitat-bird-transition')).not.toContainText(/演示卡|资料卡|待核实|待补充/)
     await expect.poll(() => page.evaluate(() => sessionStorage.getItem('habitat-guide-completed-v1'))).toBe('1')
 
+    await page.locator('#expand-views').click()
+    await expect(page.locator('#detail-panel')).toBeHidden()
+    await expect(page.locator('#wetland-panel')).toBeVisible()
     await page.locator('#expand-views').click()
     await page.locator('.view-button[data-view="bird"]').click()
     await page.locator('#expand-views').click()

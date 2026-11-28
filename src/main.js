@@ -6,9 +6,11 @@ import birdsData from './data/birds.json'
 import habitatBirdRolesData from './data/habitat-bird-roles.json'
 import solarTermsData from './data/solar-terms.json'
 import habitatCheckData from './data/habitat-check.json'
+import habitatQualityData from './data/habitat-quality.json'
 import migrationEnsembleData from './data/migration-ensemble.json'
 import migrationEnsemblePointsData from './data/migration-ensemble-points.json'
 import migrationEnsembleResearchData from './data/migration-ensemble-research.json'
+import migrationRouteEvidenceData from './data/migration-ensemble-route-evidence.json'
 import migrationJourneysData from './data/migration-journeys.json' with { type: 'json' }
 import migrationThreatEvidenceData from './data/migration-threat-evidence.json' with { type: 'json' }
 import eastAsiaMigrationAnnotations from './data/east-asia-migration-annotations.json' with { type: 'json' }
@@ -33,6 +35,7 @@ import { createStorkJourneyScore } from './stork-journey-model.js'
 import { createStorkZoneEffects } from './stork-journey-zone-effects.js'
 import { constrainJourneyCamera } from './journey-camera-extent.js'
 import { preloadStorkArtwork, storkBirdMarkup, syncStorkBird, syncStorkBirdCamera } from './stork-journey-bird.js'
+import { createApplicationBriefController } from './application-briefs.js'
 
 const storkJourneyScore = createStorkJourneyScore(migrationJourneysData.species['YR-C009'].terms, migrationJourneysData.species['YR-C009'].terms.map((_, index) => frameForTerm(index)))
 
@@ -52,7 +55,8 @@ const primaryBirds = catalogBirds.filter((bird) => bird.tier === 'primary').map(
     ? { ...bird, arrival: specimen.arrival, departure: specimen.departure, phenologyStatus: 'demonstration' }
     : bird
 })
-const candidateBirds = specimenBirds.filter((bird) => bird.tier === 'candidate')
+const catalogLatins = new Set(catalogBirds.map((bird) => bird.latin))
+const candidateBirds = specimenBirds.filter((bird) => bird.tier === 'candidate' && !catalogLatins.has(bird.latin))
 const explorerBirds = [...catalogBirds, ...candidateBirds]
 const birdsById = new Map([...catalogBirds, ...specimenBirds].map((bird) => [bird.id, bird]))
 const birdWetlands = (bird) => bird?.mappedWetlandIds ?? bird?.wetlands ?? []
@@ -75,6 +79,13 @@ const migrationBirdById = new Map(migrationBirds.map((bird) => [bird.birdId, bir
 const migrationPointBirds = migrationEnsemblePointsData.birds ?? []
 const migrationPointsById = new Map(migrationPointBirds.map((bird) => [bird.birdId, bird]))
 const migrationResearchById = new Map((migrationEnsembleResearchData.birds ?? []).map((bird) => [bird.birdId, bird]))
+const migrationRouteRecords = migrationRouteEvidenceData.routes ?? []
+const migrationRoutesByBirdId = new Map()
+migrationRouteRecords.forEach((route) => {
+  if (!migrationRoutesByBirdId.has(route.birdId)) migrationRoutesByBirdId.set(route.birdId, [])
+  migrationRoutesByBirdId.get(route.birdId).push(route)
+})
+const migrationRouteSeasonLabels = { spring: '春季', autumn: '秋季' }
 const isResidentMigrationBird = (record) => {
   const research = migrationResearchById.get(record?.birdId)
   return research?.profile === 'resident' || research?.stayType === 'resident'
@@ -162,6 +173,9 @@ const birdGroupColors = {
   '鹭类': '#a56f58',
   '猛禽类': '#735c67',
   '其他珍稀水禽': '#597c83',
+  '秧鸡类': '#7d8b5f',
+  '鸨类': '#a88a57',
+  '翠鸟类': '#3f8f9c',
 }
 const birdColor = (bird) => bird?.color ?? birdGroupColors[bird?.group] ?? '#6e8c84'
 // Developer tools are opt-in and URL-scoped so the public showcase remains clean.
@@ -180,6 +194,7 @@ const leaveDeveloperMode = () => {
 const state = {
   view: 'home',
   viewsCollapsed: false,
+  homeSidebarCollapsed: false,
   selectedWetland: null,
   selectedBird: null,
   birdSearch: '',
@@ -219,6 +234,9 @@ const state = {
   habitatBirdReturnWetlandId: null,
   habitatCloseupActive: false,
   habitatCloseupWetlandId: null,
+  habitatQualityActive: false,
+  habitatQualitySiteId: null,
+  habitatQualityYear: habitatQualityData.defaultYear,
   journeyZoneState: {
     activeZoneId: null,
     revealedZoneIds: [],
@@ -235,29 +253,35 @@ const journeyDesktopContextEnabled = () => window.innerWidth >= 901
 
 const app = document.querySelector('#app')
 app.innerHTML = `
-  ${renderWelcomeCover({ wetlandCount: wetlands.length, birdCount: catalogBirds.length, termCount: terms.length })}
+  ${renderWelcomeCover()}
   <div class="shell">
     <header class="topbar">
       <div class="brand-lockup">
-        <div class="brand-mark">千翎<br><span>汇川</span></div>
-        <div>
-          <p class="eyebrow">QIANLING HUI CHUAN · YELLOW RIVER BIRD ATLAS</p>
-          <h1>千翎汇川 · 黄河流域候鸟生息图景</h1>
-          <p class="brand-subtitle">沿黄栖息地，连接候鸟物种、空间节点与四时节律</p>
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-mark-lines"><b>YELLOW</b><b>RIVER</b><b>BIRDS</b></span>
+        </div>
+        <div class="brand-copy">
+          <h1>黄河流域候鸟生境与动态迁徙可视化平台</h1>
         </div>
       </div>
       <div class="top-meta">
         <span class="status-dot"></span>
-        <span id="top-status-label">全流域探索模式</span>
+        <span id="top-status-label">全流域浏览</span>
       </div>
     </header>
 
     <main class="workspace">
-      <aside class="sidebar">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-home-bar">
+          <span>视角选择</span>
+          <button class="sidebar-collapse-button" id="sidebar-collapse" type="button" aria-controls="sidebar" aria-expanded="true" title="收起侧边栏" aria-label="收起侧边栏">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.6"/><path d="M9.5 4.5v15M16 9l-3 3 3 3"/></svg>
+            <span>收起</span>
+          </button>
+        </div>
         <div class="sidebar-intro">
-          <span class="section-kicker">BIRD ATLAS NOTE</span>
-          <h2 id="panel-title">黄河流域候鸟生息图景</h2>
-          <p id="panel-copy">汇集流域地形、水系、湿地、候鸟与迁徙研究资料。</p>
+          <h2 id="panel-title">黄河流域候鸟生境与迁徙</h2>
+          <p id="panel-copy">从节气、湿地与物种三条线索，认识黄河流域的候鸟迁徙。</p>
         </div>
 
         <div class="sidebar-breadcrumb hidden" id="sidebar-breadcrumb" aria-live="polite">
@@ -267,34 +291,34 @@ app.innerHTML = `
 
         <nav class="view-switcher" id="view-switcher" aria-label="地图视角">
           <button class="view-button" data-view="bird"><span class="view-index">01</span><span><strong>候鸟</strong><small>物种与关联节点</small></span><span class="arrow">↗</span></button>
-          <button class="view-button" data-view="wetland"><span class="view-index">02</span><span><strong>栖息地</strong><small>沿黄停歇网络</small></span><span class="arrow">↗</span></button>
+          <button class="view-button" data-view="wetland"><span class="view-index">02</span><span><strong>生境</strong><small>沿黄停歇网络</small></span><span class="arrow">↗</span></button>
           <button class="view-button" data-view="solar"><span class="view-index">03</span><span><strong>迁徙</strong><small>节气驱动的移动节律</small></span><span class="arrow">↗</span></button>
           <button class="views-expand-button" id="expand-views" type="button" aria-label="返回视角选择"><span aria-hidden="true">←</span><span><strong>返回上一级</strong><small>视角选择</small></span></button>
         </nav>
 
+
         <section class="panel-section map-source-panel" id="map-source-panel" aria-labelledby="map-source-title">
           <div class="map-source-heading">
             <h3 id="map-source-title">地图数据来源</h3>
-            <span>DATA PROVENANCE</span>
+            <span>资料来源</span>
           </div>
           <div class="map-source-groups" id="map-source-groups" aria-live="polite">
             <p class="map-source-loading">正在读取来源台账…</p>
           </div>
         </section>
 
-        <section class="panel-section hidden" id="overview-panel">
-          <details class="sidebar-disclosure overview-disclosure">
-            <summary><span>栖息地概览</span><small>节点与物种</small></summary>
-            <div class="disclosure-content metric-grid">
-              <div><strong>${wetlands.length}</strong><span>代表性栖息地</span></div>
-              <div><strong>${catalogBirds.length}</strong><span>收录候鸟物种</span></div>
-              <div><strong>${migratoryBirds.length}</strong><span>重点物种迁徙档案</span></div>
-            </div>
-          </details>
+
+        <section class="panel-section hidden" id="wetland-panel">
+          <div class="wetland-search-head"><span><strong>生境节点</strong><small>搜索名称或省份</small></span></div>
+          <label class="bird-search-wrap"><span class="sr-only">搜索湿地</span><input id="wetland-search" type="search" placeholder="搜索湿地名称或省份" autocomplete="off" /></label>
+          <div class="wetland-search-list" id="wetland-search-list"></div>
         </section>
 
         <section class="panel-section hidden" id="bird-panel">
-          <div class="section-heading"><span>探索候鸟名录</span></div>
+          <div class="bird-explorer-head">
+            <span><strong>候鸟图鉴</strong><small>按名称、类群与保护级别检索</small></span>
+            <button class="catalog-fullscreen-toggle" id="toggle-catalog-fullscreen" type="button" aria-pressed="false"><i aria-hidden="true">⤢</i><b>全屏查看</b></button>
+          </div>
           <div class="bird-explorer-controls">
             <label class="bird-search-wrap"><span class="sr-only">搜索鸟种</span><input id="bird-search" type="search" placeholder="搜索中文名或拉丁学名" autocomplete="off" /></label>
             <div class="bird-filter-row">
@@ -310,34 +334,29 @@ app.innerHTML = `
         <section class="panel-section bird-detail-panel hidden" id="bird-detail-panel"></section>
         <section class="panel-section detail-panel hidden" id="detail-panel"></section>
         <section class="panel-section migration-panel hidden" id="migration-panel">
-          <div class="migration-mode-selector" id="migration-mode-selector">
-            <button class="migration-mode-summary" id="toggle-migration-modes" type="button" aria-expanded="false" aria-controls="migration-mode-tabs">
-              <span><small>迁徙叙事</small><strong id="migration-mode-current">群像</strong></span><i aria-hidden="true">⌄</i>
-            </button>
-            <div class="migration-mode-tabs" id="migration-mode-tabs" role="tablist" aria-label="迁徙叙事模式">
-              <button class="migration-mode-tab active" type="button" data-migration-mode="group"><span>群像</span><small>四时群飞谱</small></button>
-              <button class="migration-mode-tab" type="button" data-migration-mode="individual"><span>迁徙模拟</span><small>跟随东方白鹳或大鸨</small></button>
-            </div>
+          <div class="migration-mode-compact" role="tablist" aria-label="迁徙叙事模式">
+            <button class="migration-mode-tab active" type="button" data-migration-mode="group">群像</button>
+            <button class="migration-mode-tab" type="button" data-migration-mode="individual">迁徙模拟</button>
           </div>
           <div id="migration-group-content">
-            <div class="ensemble-context-line"><span><small>当前节气</small><strong id="ensemble-term-title">立冬</strong></span><em id="ensemble-current-label"></em><button class="ensemble-dashboard-toggle" id="open-ensemble-dashboard" type="button" aria-expanded="false">放大总台</button></div>
+            <div class="ensemble-context-line"><span><small>当前节气</small><strong id="ensemble-term-title">立冬</strong></span><em id="ensemble-current-label"></em><span class="ensemble-context-actions"><button class="ensemble-dashboard-toggle" id="open-ensemble-dashboard" type="button" aria-expanded="false">放大总台</button><a class="ensemble-fullscreen-button" id="open-ensemble-video" href="/assets/migration/migration-ensemble-asia.mp4" target="_blank" rel="noopener noreferrer" aria-label="全屏查看迁徙群像"><b>全屏</b></a></span></div>
             <div class="ensemble-dashboard-head" id="ensemble-dashboard-head">
               <button id="close-ensemble-dashboard" type="button">返回迁徙视角</button>
-              <span><strong>24 鸟迁徙总台</strong><small id="ensemble-dashboard-summary">当前节气 · 迁徙状态</small></span>
+              <span><strong>${migrationBirds.length} 种流域鸟类总台</strong><small id="ensemble-dashboard-summary">当前节气 · 迁徙状态</small></span>
               <em id="ensemble-dashboard-term">立冬</em>
             </div>
-            <a class="ensemble-fullscreen-button" id="open-ensemble-video" href="/assets/migration/migration-ensemble-asia.mp4" target="_blank" rel="noopener noreferrer" aria-label="打开全屏迁徙群像视频"><span><b>全屏查看迁徙群像</b><small>打开亚洲迁徙动画</small></span><i aria-hidden="true">⛶</i></a>
             <div class="ensemble-phase-counts" id="ensemble-phase-counts"></div>
             <div class="ensemble-filter-tabs" role="tablist" aria-label="群像鸟种筛选"><button type="button" data-ensemble-filter="all" class="active">全部</button><button type="button" data-ensemble-filter="inside">地图内</button><button type="button" data-ensemble-filter="moving">迁徙中</button><button type="button" data-ensemble-filter="staying">停留中</button></div>
+            <div class="ensemble-route-ledger" aria-label="代表性迁徙路线统计"><span><i class="spring"></i>春季实线</span><span><i class="autumn"></i>秋季虚线</span><small id="ensemble-route-count">${migratoryBirds.length} 种 · ${migrationRouteRecords.length} 条代表性路线</small></div>
             <div class="ensemble-roster" id="ensemble-roster"></div>
             <div class="ensemble-focus" id="ensemble-focus" role="region" aria-live="polite" aria-label="鸟种迁徙档案"></div>
             <details class="sidebar-disclosure ensemble-score-disclosure"><summary><span>24节气图谱</span><small>节气与鸟种联动</small></summary><div class="disclosure-content"><button class="ensemble-score-button" id="open-ensemble-score" type="button"><span><strong>打开24节气图谱</strong><small>点击格点定位对应鸟种</small></span><i aria-hidden="true">↗</i></button></div></details>
-            <div class="evidence-drawer ensemble-source-drawer" id="ensemble-source-drawer"><details><summary><span>数据来源</span><small>物种资料 · 迁徙研究 · 威胁证据</small></summary><div class="evidence-content"><p class="ensemble-source-intro">状态依据物种分布、季节窗口、迁飞区和黄河湿地资料换算到二十四节气。点位是代表性锚点，用于讲述节律，不等同于单只个体 GPS 航迹；威胁数值标注了直接证据与区域代理证据。</p><div class="ensemble-source-list" id="ensemble-source-list"></div></div></details></div>
+            <div class="evidence-drawer ensemble-source-drawer" id="ensemble-source-drawer"><details><summary><span>数据来源</span><small>物种资料 · 迁徙研究 · 威胁证据</small></summary><div class="evidence-content"><p class="ensemble-source-intro">状态依据物种分布、季节窗口、迁飞区和黄河湿地资料换算到二十四节气。点位是代表性锚点，用于讲述节律，不等同于单只个体 GPS 航迹；${migratoryBirds.length} 种迁徙鸟另配 ${migrationRouteRecords.length} 条春、秋代表性路线，来源与置信度可逐条查验。威胁数值标注了直接证据与区域代理证据。</p><div class="ensemble-source-list" id="ensemble-source-list"></div></div></details></div>
           </div>
           <div class="hidden" id="migration-individual-content">
             <div class="experience-profile">
               <div class="experience-profile-portrait"><img id="experience-profile-image" src="/assets/birds/catalog/YR-C009-default-uniform-v1.png" alt="东方白鹳透明标本图" /></div>
-              <div class="experience-profile-copy"><span class="section-kicker">FOLLOW ONE BIRD</span><h3 id="experience-profile-name">东方白鹳</h3><em id="experience-profile-latin">Ciconia boyciana</em><p id="experience-profile-copy">一只东方白鹳的代表性迁徙叙事</p></div>
+              <div class="experience-profile-copy"><span class="section-kicker">单一物种观察</span><h3 id="experience-profile-name">东方白鹳</h3><em id="experience-profile-latin">Ciconia boyciana</em><p id="experience-profile-copy">一只东方白鹳的代表性迁徙叙事</p></div>
               <label class="experience-profile-select"><span>选择鸟类</span><select id="experience-bird-select" aria-label="选择鸟类"></select></label>
             </div>
             <details class="experience-disclaimer sidebar-disclosure"><summary><span>叙事说明</span><small>位置为代表性转换</small></summary><div class="disclosure-content"><p>路线依据公开分布与保护区资料概括，不代表某一只真实个体的 GPS 航迹。</p></div></details>
@@ -349,7 +368,7 @@ app.innerHTML = `
             <section class="migration-risk-dossier" id="migration-risk-dossier" aria-labelledby="migration-risk-title">
               <header class="migration-risk-heading">
                 <div>
-                  <span class="migration-risk-kicker" id="migration-risk-kicker">PRESSURE DOSSIER</span>
+                  <span class="migration-risk-kicker" id="migration-risk-kicker">迁徙压力资料</span>
                   <h3 id="migration-risk-title">易遭受风险</h3>
                   <p>当前物种在迁徙网络中可能遭遇的风险信号。</p>
                 </div>
@@ -372,22 +391,25 @@ app.innerHTML = `
           </div>
         </section>
 
-        <div class="sidebar-footer"><span class="footer-rule"></span><span>黄河流域 · WGS 84</span><span>© 2026 千翎汇川</span></div>
+        <div class="sidebar-footer"><span class="footer-rule"></span><span>黄河流域 · WGS 84 · 2026</span></div>
       </aside>
 
       <section class="map-stage">
+        <button class="sidebar-expand-button" id="sidebar-expand" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="展开侧边栏" title="展开侧边栏">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.6"/><path d="M9.5 4.5v15M12.5 9l3 3-3 3"/></svg>
+        </button>
         <div class="journey-camera-surface" id="journey-camera-surface">
           <div class="amap-group-surface" id="amap-group-map" aria-hidden="true"></div>
           <div class="amap-habitat-surface" id="amap-habitat-map" aria-hidden="true"></div>
           <div id="map" aria-label="黄河候鸟迁徙互动地图"></div>
         </div>
         <section class="habitat-closeup-caption" id="habitat-closeup-caption" aria-hidden="true">
-          <span>HABITAT CLOSE-UP</span>
-          <strong id="habitat-closeup-name">栖息地近景</strong>
+          <span>生境近观</span>
+          <strong id="habitat-closeup-name">生境近景</strong>
           <small id="habitat-closeup-context">沿黄候鸟生境</small>
         </section>
-        <aside class="habitat-closeup-legend" id="habitat-closeup-legend" aria-label="栖息地近景图例" aria-hidden="true">
-          <header><strong>近景图例</strong><small>3D ATLAS</small></header>
+        <aside class="habitat-closeup-legend" id="habitat-closeup-legend" aria-label="生境近景图例" aria-hidden="true">
+          <header><strong>近景图例</strong><small>近景图册</small></header>
           <div class="habitat-closeup-legend-grid">
             <span><i class="closeup-lake"></i>湖泊</span>
             <span><i class="closeup-river"></i>河流</span>
@@ -402,10 +424,10 @@ app.innerHTML = `
         <section class="habitat-guide" id="habitat-guide" aria-hidden="true">
           <div class="habitat-guide-spotlight" aria-hidden="true"></div>
           <div class="habitat-guide-card" role="dialog" aria-labelledby="habitat-guide-title" aria-describedby="habitat-guide-description">
-            <h2 id="habitat-guide-title">从一处栖息地开始</h2>
+            <h2 id="habitat-guide-title">从一处生境开始</h2>
             <p id="habitat-guide-description">点击水纹标识，查看水体类型、鸟类记录与代表物种。</p>
             <div class="habitat-guide-actions">
-              <span id="habitat-guide-target-name">选择一处栖息地</span>
+              <span id="habitat-guide-target-name">选择一处生境</span>
               <button id="habitat-guide-skip" type="button">跳过引导</button>
             </div>
           </div>
@@ -419,18 +441,19 @@ app.innerHTML = `
           <i class="ensemble-term-notice-progress" aria-hidden="true"></i>
         </section>
         <aside class="ensemble-state-legend" id="ensemble-state-legend" aria-label="群像迁徙科学图例">
-          <div class="ensemble-state-legend-head"><strong>迁徙图例</strong><small>SEASONAL SCHEMATIC</small></div>
+          <div class="ensemble-state-legend-head"><strong>迁徙图例</strong><small>季节关系示意</small></div>
           <div class="ensemble-state-legend-grid">
-            <span class="legend-symbol-row"><i class="legend-growth-ribbon"></i><b>迁徙路径</b><small>由粗端起始，沿尖端方向迁移</small></span>
-            <span class="legend-symbol-row"><i class="legend-flight-bird"></i><b>当前鸟位</b><small>鸟形标记表示动画演示位置</small></span>
-            <span class="legend-symbol-row"><i class="legend-bird-stack"></i><b>湿地节点</b><small>数字表示本节气关联物种数</small></span>
+            <span class="legend-symbol-row"><i class="legend-growth-ribbon"></i><b>迁徙路径</b><small>粗端起点，尖端为方向</small></span>
+            <span class="legend-symbol-row"><i class="legend-flight-bird"></i><b>当前鸟位</b><small>动画中的实时位置</small></span>
+            <span class="legend-symbol-row"><i class="legend-bird-stack"></i><b>湿地节点</b><small>数字为本节气鸟种数</small></span>
           </div>
           <div class="ensemble-state-key" aria-label="迁徙阶段颜色"><span><i class="arrival"></i>迁入</span><span><i class="stay"></i>停留</span><span><i class="departure"></i>迁出</span></div>
-          <p>迁徙路线为季节性示意，不等同于单只个体 GPS 追踪航迹。</p>
+          <div class="ensemble-season-key" aria-label="代表性迁徙路线线型"><span><i class="spring"></i>春季 · 实线</span><span><i class="autumn"></i>秋季 · 虚线</span></div>
+          <p>${migratoryBirds.length} 种迁徙鸟各配春、秋一条代表性季节路线（共 ${migrationRouteRecords.length} 条），默认不叠加；选中鸟种后显示该鸟种两条路线。路线为物种层面示意，不等同于单只个体 GPS 追踪航迹。</p>
         </aside>
         <section class="ensemble-context-drawer" id="ensemble-context-drawer" aria-live="polite" aria-hidden="true"></section>
         <aside class="journey-zone-legend" id="journey-zone-legend" aria-label="迁徙四分区图例">
-          <span>RANGE ZONES · 四分区</span>
+          <span>代表性分布区 · 四分区</span>
           <div><i class="breeding"></i><b>繁殖地</b></div>
           <div><i class="stopover"></i><b>停歇地</b></div>
           <div><i class="passage"></i><b>迁徙通道</b></div>
@@ -439,16 +462,16 @@ app.innerHTML = `
           <div><i class="wetlands"></i><b>重点湿地</b></div>
           <div><i class="seas"></i><b>海域定位</b></div>
         </aside>
-        <div class="map-overlay-title"><span class="map-eyebrow">A LIVING RIVER ATLAS</span><span class="map-title">一河 · 三视角 · 二十四节气</span><span class="map-mode-chip" id="map-mode-chip">全流域总览</span></div>
+        <div class="map-overlay-title"><span class="map-eyebrow">黄河生态图册 · 生境与迁徙</span><span class="map-title">黄河流域 · 候鸟生境与迁徙</span><span class="map-mode-chip" id="map-mode-chip">全流域总览</span></div>
         <div class="map-tools">
-          <button class="icon-button" id="reset-map" title="回到全流域范围" aria-label="回到全流域范围">⌂</button>
-          <button class="icon-button habitat-closeup-exit hidden" id="exit-habitat-closeup" title="返回流域地图" aria-label="返回流域地图">←</button>
-          <button class="icon-button habitat-guide-tool hidden" id="open-habitat-guide" title="查看栖息地引导" aria-label="查看栖息地引导">?</button>
-          <button class="icon-button journey-tool hidden" id="journey-follow-toggle" title="切换跟踪视角" aria-label="切换跟踪视角">◎</button>
-          <button class="icon-button journey-tool hidden" id="journey-panorama" title="查看迁徙全景" aria-label="查看迁徙全景">⌘</button>
-          <button class="icon-button journey-tool hidden" id="journey-zones-toggle" title="隐藏迁徙分区" aria-label="隐藏迁徙分区" aria-pressed="true">◈</button>
-          <button class="icon-button journey-tool hidden" id="journey-exit" title="退出迁徙模拟" aria-label="退出迁徙模拟">×</button>
-          <button class="icon-button" id="toggle-map-layers" title="打开图层控制" aria-label="打开图层控制" aria-expanded="false">☷</button>
+          <button class="icon-button" id="reset-map" title="回到全流域范围" aria-label="回到全流域范围"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></button>
+          <button class="icon-button habitat-closeup-exit hidden" id="exit-habitat-closeup" title="返回流域地图" aria-label="返回流域地图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="icon-button habitat-guide-tool hidden" id="open-habitat-guide" title="查看生境引导" aria-label="查看生境引导"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.6"/><path d="M12 17.2h.01"/></svg></button>
+          <button class="icon-button journey-tool hidden" id="journey-follow-toggle" title="切换跟踪视角" aria-label="切换跟踪视角"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+          <button class="icon-button journey-tool hidden" id="journey-panorama" title="查看迁徙全景" aria-label="查看迁徙全景"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M8 10h8M8 13.5h5"/></svg></button>
+          <button class="icon-button journey-tool hidden" id="journey-zones-toggle" title="隐藏迁徙分区" aria-label="隐藏迁徙分区" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 8 8-8 8-8-8 8-8Z"/><path d="M4 12h16M12 4v16"/></svg></button>
+          <button class="icon-button journey-tool hidden" id="journey-exit" title="退出迁徙模拟" aria-label="退出迁徙模拟"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+          <button class="icon-button" id="toggle-map-layers" title="打开图层控制" aria-label="打开图层控制" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 8 4.5-8 4.5-8-4.5L12 4Z"/><path d="m4 12.5 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg></button>
           <div class="map-layer-menu" id="map-layer-menu" hidden>
             <div class="map-layer-menu-heading"><span>图层</span><small>地图背景</small></div>
             <button class="layer-toggle active" id="toggle-terrain" type="button" aria-pressed="true"><i>⌁</i><span>地形纹理</span></button>
@@ -496,7 +519,7 @@ app.innerHTML = `
               <div class="legend-source-note">市级城市默认点上 / 下居中；发生遮挡时启用引线。</div>
               <div class="legend-divider"></div>
               <div><span class="legend-wetland-button" aria-hidden="true"><i></i><i></i><i></i></span><span>湿地按钮 · 点击查看详情</span></div>
-              <div class="legend-note">实色水体面可点击；栖息地水体与湿地按钮联动。</div>
+              <div class="legend-note">实色水体面可点击；生境水体与湿地按钮联动。</div>
               <div><span class="legend-wetland-button legend-wetland-context-button" aria-hidden="true"><i></i><i></i><i></i></span><span>流域外迁飞关联湿地</span></div>
               <div><span class="river-rank-sample" aria-hidden="true"><i class="rank-1"></i><i class="rank-2"></i><i class="rank-3"></i><i class="rank-4"></i></span><span>一级至四级水系</span></div>
               <div><span class="legend-line legend-river-outside"></span><span>流域外水系背景</span></div>
@@ -528,12 +551,12 @@ app.innerHTML = `
     <section class="habitat-bird-transition-layer" id="habitat-bird-transition" aria-hidden="true"></section>
 
     <section class="ensemble-score-drawer" id="ensemble-score-drawer" aria-hidden="true">
-      <div class="ensemble-score-header"><span><small>点击格点定位鸟种与节气</small><strong>24节气迁徙图谱</strong></span><div class="ensemble-score-legend" aria-label="图谱图例"><span><i class="arrival"></i>到达</span><span><i class="stay"></i>停留</span><span><i class="departure"></i>离开</span><span><i class="outside"></i>流域外</span></div><button id="close-ensemble-score" type="button" aria-label="收起24节气图谱">↓</button></div>
+      <div class="ensemble-score-header"><span><small>点击格点定位鸟种与节气</small><strong>24节气迁徙图谱</strong></span><div class="ensemble-score-legend" aria-label="图谱图例"><span><i class="arrival"></i>到达</span><span><i class="stay"></i>停留</span><span><i class="departure"></i>离开</span><span><i class="outside"></i>流域外</span></div><button id="close-ensemble-score" type="button" aria-label="收起24节气图谱"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
       <div class="ensemble-score-grid" id="ensemble-score-grid"></div>
     </section>
 
     <section class="timeline hidden" id="timeline">
-      <div class="timeline-intro"><span class="section-kicker">MIGRATION CYCLE</span><strong id="term-name">立冬</strong><span id="term-index">农历九月廿九</span><small id="term-status">当前迁徙阶段 · 关联节点 0</small></div>
+      <div class="timeline-intro"><span class="section-kicker">节气与迁徙</span><strong id="term-name">立冬</strong><span id="term-index">农历九月廿九</span><small id="term-status">当前迁徙阶段 · 关联节点 0</small></div>
       <div class="timeline-track-wrap"><div class="timeline-track" id="term-track"></div><input id="term-slider" type="range" min="0" max="23" value="18" aria-label="候鸟迁徙时间轴" /></div>
       <div class="timeline-actions"><button class="step-button" id="prev-term" title="上一个迁徙阶段">←</button><button class="play-button" id="play-term"><span>▶</span> 演示迁徙节律</button><button class="step-button" id="next-term" title="下一个迁徙阶段">→</button></div>
     </section>
@@ -580,12 +603,30 @@ const routeFromLocation = () => {
   return { view: 'home', selectedWetland: null, selectedBird: null, migrationMode: 'group' }
 }
 const syncNavigationLabel = () => {
+  const back = document.querySelector('#expand-views')
+  if (back) {
+    const strong = back.querySelector('strong')
+    const small = back.querySelector('small')
+    let context = 'default'
+    if (state.selectedBird) context = 'bird'
+    else if (state.selectedWetland) context = 'wetland'
+    else if (state.view === 'solar' && (state.migrationMode === 'individual' || state.experienceJourneyActive)) context = 'solar'
+    const labels = {
+      wetland: ['查看其它生境', '返回生境列表'],
+      bird: ['返回候鸟图鉴', '全部物种'],
+      solar: ['返回迁徙总览', '群像与模拟'],
+      default: ['切换视角', '候鸟 · 生境 · 迁徙'],
+    }
+    const [main, sub] = labels[context] || labels.default
+    if (strong) strong.textContent = main
+    if (small) small.textContent = sub
+  }
   const label = document.querySelector('#top-status-label')
   if (!label) return
   if (state.selectedBird) label.textContent = `${birdsById.get(state.selectedBird)?.name || '候鸟'} · 关联节点`
-  else if (state.selectedWetland) label.textContent = `${wetlandsById.get(state.selectedWetland)?.name || '栖息地'} · 节点详情`
+  else if (state.selectedWetland) label.textContent = `${wetlandsById.get(state.selectedWetland)?.name || '生境'} · 节点详情`
   else if (state.view === 'solar') label.textContent = state.migrationMode === 'individual' ? '迁徙旅程 · 跟随模式' : '迁徙群像 · 节气演示'
-  else if (state.view === 'wetland') label.textContent = '栖息地节点模式'
+  else if (state.view === 'wetland') label.textContent = '生境节点模式'
   else if (state.view === 'bird') label.textContent = '候鸟关联模式'
   else label.textContent = '全流域探索模式'
 }
@@ -629,15 +670,7 @@ const welcomeMapReady = new Promise((resolve, reject) => {
   resolveWelcomeMap = resolve
   rejectWelcomeMap = reject
 })
-initializeWelcomeCover({
-  mapReady: welcomeMapReady,
-  getMapLandingFrame: () => {
-    const surface = map.getContainer()
-    const bounds = surface.getBoundingClientRect()
-    const anchor = map.latLngToContainerPoint([36.2, 108.3])
-    return { surface, bounds, anchor: { x: anchor.x, y: anchor.y } }
-  },
-})
+initializeWelcomeCover({ mapReady: welcomeMapReady })
 
 const studyBounds = L.latLngBounds([[32, 90], [44, 120]])
 const studyViewportBounds = studyBounds.pad(-0.002)
@@ -810,6 +843,10 @@ let amapHabitatCameraContext = null
 let amapHabitatCameraCorrectionFrame = 0
 let amapHabitatCameraCorrectionActive = false
 let amapHabitatCameraEventsBound = false
+let amapHabitatCameraLockUntil = 0
+let amapHabitatCameraUnlockTimer = 0
+let amapHabitatResizeSize = ''
+let amapHabitatCameraCorrectionCount = 0
 let habitatCloseupManifestPromise = null
 const habitatCloseupImagePromises = new Map()
 const featuredHabitatCloseupIds = new Set(['w09', 'w13', 'w15', 'w16', 'w19'])
@@ -841,10 +878,12 @@ const preloadHabitatCloseupImage = (url) => {
   const promise = new Promise((resolve, reject) => {
     const image = new Image()
     let settled = false
+    // Preloading only hides the first paint flash; a slow or missing image
+    // must never block the close-up from opening.
     const timer = window.setTimeout(() => {
       if (settled) return
       settled = true
-      reject(new Error('Habitat close-up image timed out'))
+      resolve(url)
     }, 4500)
     image.onload = () => {
       if (settled) return
@@ -857,7 +896,7 @@ const preloadHabitatCloseupImage = (url) => {
       if (settled) return
       settled = true
       window.clearTimeout(timer)
-      reject(new Error('Habitat close-up image failed to load'))
+      resolve(url)
     }
     image.src = url
   })
@@ -936,18 +975,39 @@ const amapLngLatPair = (value) => {
   return [Number(longitude), Number(latitude)]
 }
 
+const clearAmapHabitatCameraLock = () => {
+  if (amapHabitatCameraUnlockTimer) window.clearTimeout(amapHabitatCameraUnlockTimer)
+  amapHabitatCameraUnlockTimer = 0
+  amapHabitatCameraLockUntil = 0
+  amapHabitatCameraCorrectionActive = false
+}
+
+const lockAmapHabitatCamera = (duration = 800) => {
+  amapHabitatCameraCorrectionActive = true
+  amapHabitatCameraLockUntil = Date.now() + duration
+  if (amapHabitatCameraUnlockTimer) window.clearTimeout(amapHabitatCameraUnlockTimer)
+  amapHabitatCameraUnlockTimer = window.setTimeout(() => {
+    amapHabitatCameraUnlockTimer = 0
+    amapHabitatCameraLockUntil = 0
+    amapHabitatCameraCorrectionActive = false
+  }, duration)
+}
+
+const amapHabitatCameraBusy = () => amapHabitatCameraCorrectionActive || Date.now() < amapHabitatCameraLockUntil
+
 const constrainAmapHabitatViewport = () => {
-  if (!state.habitatCloseupActive || !amapHabitatMap || !amapHabitatCameraContext || amapHabitatCameraCorrectionActive) return
+  if (!state.habitatCloseupActive || !amapHabitatMap || !amapHabitatCameraContext || amapHabitatCameraBusy()) return
   const context = amapHabitatCameraContext
   const pitch = Number(amapHabitatMap.getPitch?.()) || 42
   const rotation = Number(amapHabitatMap.getRotation?.()) || 0
   const requiredZoom = habitatViewportCoverZoom(context.imageSouthWest, context.imageNorthEast, pitch, rotation)
   const currentZoom = Number(amapHabitatMap.getZoom?.(2))
-  if (Number.isFinite(currentZoom) && currentZoom < requiredZoom - .01) {
+  if (Number.isFinite(currentZoom) && currentZoom < requiredZoom - .02) {
+    if (amapHabitatCameraCorrectionCount >= 2) return
+    amapHabitatCameraCorrectionCount += 1
     const center = amapLngLatPair(amapHabitatMap.getCenter?.()) || context.focusCenter
-    amapHabitatCameraCorrectionActive = true
+    lockAmapHabitatCamera(700)
     amapHabitatMap.setZoomAndCenter?.(requiredZoom, center, true, 0)
-    window.setTimeout(() => { amapHabitatCameraCorrectionActive = false }, 0)
     if (amapHabitatSurface) {
       amapHabitatSurface.dataset.minimumZoom = requiredZoom.toFixed(2)
       amapHabitatSurface.dataset.actualZoom = requiredZoom.toFixed(2)
@@ -962,21 +1022,30 @@ const constrainAmapHabitatViewport = () => {
   if (!visibleSouthWest || !visibleNorthEast || !currentCenter) return
   const [imageWest, imageSouth] = context.imageSouthWest
   const [imageEast, imageNorth] = context.imageNorthEast
-  const visibleWidth = visibleNorthEast[0] - visibleSouthWest[0]
-  const visibleHeight = visibleNorthEast[1] - visibleSouthWest[1]
-  let nextLongitude = currentCenter[0]
-  let nextLatitude = currentCenter[1]
-  if (visibleWidth >= imageEast - imageWest) nextLongitude = (imageWest + imageEast) / 2
-  else if (visibleSouthWest[0] < imageWest) nextLongitude += imageWest - visibleSouthWest[0]
-  else if (visibleNorthEast[0] > imageEast) nextLongitude -= visibleNorthEast[0] - imageEast
-  if (visibleHeight >= imageNorth - imageSouth) nextLatitude = (imageSouth + imageNorth) / 2
-  else if (visibleSouthWest[1] < imageSouth) nextLatitude += imageSouth - visibleSouthWest[1]
-  else if (visibleNorthEast[1] > imageNorth) nextLatitude -= visibleNorthEast[1] - imageNorth
-  if (Math.abs(nextLongitude - currentCenter[0]) < 1e-6 && Math.abs(nextLatitude - currentCenter[1]) < 1e-6) return
-  amapHabitatCameraCorrectionActive = true
+  // Clamp the current centre into the interval that still keeps the atlas
+  // covering the viewport. Unlike hard-centring this leaves a valid user pan
+  // (and the focus centre chosen by fitAmapHabitatViewport) untouched, so the
+  // fit and the constraint cannot push the camera back and forth.
+  const halfWidth = Math.abs(visibleNorthEast[0] - visibleSouthWest[0]) / 2
+  const halfHeight = Math.abs(visibleNorthEast[1] - visibleSouthWest[1]) / 2
+  const minLongitude = imageWest + halfWidth
+  const maxLongitude = imageEast - halfWidth
+  const minLatitude = imageSouth + halfHeight
+  const maxLatitude = imageNorth - halfHeight
+  // During an intermediate pitch/rotation frame the projected viewport can be
+  // wider than the atlas. Do not create an inverted clamp interval that would
+  // push the camera to one side; the zoom correction above owns that case.
+  if (minLongitude > maxLongitude || minLatitude > maxLatitude) return
+  const tolerance = 5e-5
+  const nextLongitude = Math.min(maxLongitude, Math.max(minLongitude, currentCenter[0]))
+  const nextLatitude = Math.min(maxLatitude, Math.max(minLatitude, currentCenter[1]))
+  if (Math.abs(nextLongitude - currentCenter[0]) < tolerance && Math.abs(nextLatitude - currentCenter[1]) < tolerance) return
+  if (amapHabitatCameraCorrectionCount >= 2) return
+  amapHabitatCameraCorrectionCount += 1
+  lockAmapHabitatCamera(700)
   amapHabitatMap.setCenter?.([nextLongitude, nextLatitude], true, 0)
-  window.setTimeout(() => { amapHabitatCameraCorrectionActive = false }, 0)
 }
+
 
 const scheduleAmapHabitatViewportConstraint = () => {
   if (amapHabitatCameraCorrectionFrame) window.cancelAnimationFrame(amapHabitatCameraCorrectionFrame)
@@ -998,13 +1067,32 @@ const unbindAmapHabitatCameraEvents = () => {
   amapHabitatCameraEventsBound = false
 }
 
-const fitAmapHabitatViewport = (context, immediately = true) => {
+const AMAP_HABITAT_PITCH = 42
+const AMAP_HABITAT_ROTATION = 8
+
+const fitAmapHabitatViewport = (context, immediately = true, force = false) => {
   if (!amapHabitatMap || !context) return null
   const { focusCenter, imageSouthWest, imageNorthEast } = context
-  const coverZoom = habitatViewportCoverZoom(imageSouthWest, imageNorthEast, 42, 8)
+  const coverZoom = habitatViewportCoverZoom(imageSouthWest, imageNorthEast, AMAP_HABITAT_PITCH, AMAP_HABITAT_ROTATION)
+  context.coverZoom = coverZoom
+  const currentZoom = Number(amapHabitatMap.getZoom?.(2))
+  const currentPitch = Number(amapHabitatMap.getPitch?.())
+  const currentRotation = Number(amapHabitatMap.getRotation?.())
+  const currentCenter = amapLngLatPair(amapHabitatMap.getCenter?.())
+  const aligned = Boolean(currentCenter)
+    && Math.abs(currentCenter[0] - focusCenter[0]) < 1e-5
+    && Math.abs(currentCenter[1] - focusCenter[1]) < 1e-5
+    && Number.isFinite(currentZoom) && Math.abs(currentZoom - coverZoom) < .02
+    && Number.isFinite(currentPitch) && Math.abs(currentPitch - AMAP_HABITAT_PITCH) < .5
+    && Number.isFinite(currentRotation) && Math.abs(currentRotation - AMAP_HABITAT_ROTATION) < .5
+  if (!force && aligned) {
+    if (amapHabitatSurface && Number.isFinite(currentZoom)) amapHabitatSurface.dataset.actualZoom = currentZoom.toFixed(2)
+    return coverZoom
+  }
   amapHabitatMap.clearLimitBounds?.()
-  amapHabitatMap.setPitch(42, immediately)
-  amapHabitatMap.setRotation(8, immediately)
+  lockAmapHabitatCamera(900)
+  amapHabitatMap.setPitch?.(AMAP_HABITAT_PITCH, immediately)
+  amapHabitatMap.setRotation?.(AMAP_HABITAT_ROTATION, immediately)
   if (typeof amapHabitatMap.setZoomAndCenter === 'function') amapHabitatMap.setZoomAndCenter(coverZoom, focusCenter, immediately, 0)
   else {
     amapHabitatMap.setCenter(focusCenter, immediately)
@@ -1014,12 +1102,12 @@ const fitAmapHabitatViewport = (context, immediately = true) => {
     amapHabitatSurface.dataset.coverZoom = coverZoom.toFixed(2)
     window.setTimeout(() => {
       const actualZoom = amapHabitatMap?.getZoom?.(2)
-      if (Number.isFinite(actualZoom)) amapHabitatSurface.dataset.actualZoom = actualZoom.toFixed(2)
+      if (Number.isFinite(actualZoom) && amapHabitatSurface) amapHabitatSurface.dataset.actualZoom = actualZoom.toFixed(2)
     }, 160)
   }
-  context.coverZoom = coverZoom
   return coverZoom
 }
+
 
 const createAmapHabitatMarker = (AMap, wetland, center) => {
   amapHabitatMarker?.setMap(null)
@@ -1027,7 +1115,7 @@ const createAmapHabitatMarker = (AMap, wetland, center) => {
   const markerElement = document.createElement('div')
   markerElement.className = 'amap-habitat-marker'
   markerElement.style.setProperty('--habitat-marker-color', color)
-  markerElement.innerHTML = `<span class="amap-habitat-marker-ripple"></span><span class="amap-habitat-marker-symbol"><i></i><i></i><i></i></span><strong>${escapeHtml(wetlandLabelText(wetland))}</strong>`
+  markerElement.innerHTML = `<span class="amap-habitat-marker-symbol"><i></i><i></i><i></i></span><strong>${escapeHtml(wetlandLabelText(wetland))}</strong>`
   amapHabitatMarker = new AMap.Marker({
     position: center,
     content: markerElement,
@@ -1091,6 +1179,11 @@ const initAmapHabitatMap = (wetland, closeup) => {
       .catch(() => {
         amapHabitatUnavailable = true
         amapHabitatSurface.dataset.status = 'error'
+        clearAmapHabitatCameraLock()
+        amapHabitatResizeSize = ''
+        amapHabitatCameraCorrectionCount = 0
+        if (amapHabitatCameraCorrectionFrame) window.cancelAnimationFrame(amapHabitatCameraCorrectionFrame)
+        amapHabitatCameraCorrectionFrame = 0
         return null
       })
   }
@@ -1151,12 +1244,12 @@ const setHabitatCloseupChrome = (wetland, visible) => {
   habitatCloseupCaption?.setAttribute('aria-hidden', String(!visible))
   habitatCloseupLegend?.classList.toggle('is-visible', visible)
   habitatCloseupLegend?.setAttribute('aria-hidden', String(!visible))
-  document.querySelector('#exit-habitat-closeup')?.classList.toggle('hidden', !state.habitatCloseupActive)
+  document.querySelector('#exit-habitat-closeup')?.classList.toggle('hidden', !visible)
   if (wetland) {
     const title = document.querySelector('#habitat-closeup-name')
     const context = document.querySelector('#habitat-closeup-context')
     if (title) title.textContent = wetland.name
-    if (context) context.textContent = `${wetland.province} · ${wetland.type || '候鸟栖息地'}`
+    if (context) context.textContent = `${wetland.province} · ${wetland.type || '候鸟生境'}`
   }
 }
 
@@ -1165,6 +1258,11 @@ const closeHabitatCloseup = () => {
   state.habitatCloseupActive = false
   state.habitatCloseupWetlandId = null
   amapHabitatCameraContext = null
+  clearAmapHabitatCameraLock()
+  amapHabitatResizeSize = ''
+  if (amapHabitatCameraCorrectionFrame) window.cancelAnimationFrame(amapHabitatCameraCorrectionFrame)
+  amapHabitatCameraCorrectionFrame = 0
+  amapHabitatCameraCorrectionCount = 0
   amapHabitatMap?.clearLimitBounds?.()
   amapHabitatMap?.setZooms?.([7, 20])
   amapHabitatMarker?.setMap(null)
@@ -1177,17 +1275,36 @@ const closeHabitatCloseup = () => {
   setHabitatCloseupChrome(null, false)
 }
 
+const rollbackHabitatCloseup = (wetlandId, token) => {
+  if (
+    token !== amapHabitatSelectionToken
+    || state.selectedWetland !== wetlandId
+    || state.view !== 'wetland'
+  ) return
+  // Leave no navigation residue: closing only the AMap layer used to keep
+  // #wetland/<id> selected, so the next resize or history restore reopened the
+  // same failing close-up again.
+  closeHabitatCloseup()
+  returnToHabitatOverview({ history: false })
+  if (!restoringNavigation) writeNavigationState({ replace: true })
+}
+
 const openHabitatCloseup = (wetland, { animate = true } = {}) => {
-  if (!wetland || window.innerWidth < 901) return
+  if (!wetland) return
   if (!featuredHabitatCloseupIds.has(wetland.id)) {
     closeHabitatCloseup()
     return
   }
+  // A repeated tap on the same habitat must not restart AMap loading. Besides
+  // flickering, that created overlapping ready/error callbacks and could leave
+  // the close-up half-open.
+  if (state.habitatCloseupActive && state.habitatCloseupWetlandId === wetland.id) return
+  clearHabitatQuality()
+  amapHabitatCameraCorrectionCount = 0
   const token = ++amapHabitatSelectionToken
   state.habitatCloseupActive = true
   state.habitatCloseupWetlandId = wetland.id
   setHabitatCloseupChrome(wetland, false)
-  document.querySelector('#exit-habitat-closeup')?.classList.remove('hidden')
   loadHabitatCloseupManifest()
     .then((manifest) => {
       const closeup = manifest.get(wetland.id)
@@ -1199,7 +1316,7 @@ const openHabitatCloseup = (wetland, { animate = true } = {}) => {
     })
     .then(({ closeup, context }) => {
       if (!context || token !== amapHabitatSelectionToken || state.selectedWetland !== wetland.id) {
-        if (!context && token === amapHabitatSelectionToken) closeHabitatCloseup()
+        if (!context) rollbackHabitatCloseup(wetland.id, token)
         return
       }
       const { AMap, markerCenter, imageBounds } = context
@@ -1219,12 +1336,179 @@ const openHabitatCloseup = (wetland, { animate = true } = {}) => {
       const reduced = habitatMotionReduced() || !animate
       window.setTimeout(() => {
         if (token !== amapHabitatSelectionToken || !state.habitatCloseupActive || state.selectedWetland !== wetland.id) return
+        // One deferred refit after layout settles. It is idempotent, so when the
+        // camera already matches the cover view no extra move/zoom event is
+        // emitted and no feedback loop can start.
         fitAmapHabitatViewport(context, true)
         amapHabitatMap.setStatus({ dragEnable: true, zoomEnable: true, doubleClickZoom: true, scrollWheel: true, rotateEnable: true, pitchEnable: true })
       }, reduced ? 0 : 650)
     }).catch(() => {
-      if (token === amapHabitatSelectionToken && state.selectedWetland === wetland.id) closeHabitatCloseup()
+      rollbackHabitatCloseup(wetland.id, token)
     })
+}
+
+/* ---------- 生境质量 ----------
+   Four evaluated sites share one cartographic language: a clipped InVEST
+   raster on the paper map, a quiet five-class legend, and a compact reading
+   card in the sidebar. The module deliberately keeps the existing wetland
+   identity, navigation and close-up paths untouched. */
+const habitatQualitySites = Array.isArray(habitatQualityData.sites) ? habitatQualityData.sites : []
+const habitatQualitySiteByWetlandId = new Map(habitatQualitySites.map((site) => [site.wetlandId, site]))
+const habitatQualityYears = Array.isArray(habitatQualityData.years) && habitatQualityData.years.length
+  ? habitatQualityData.years.map(Number)
+  : [2016, 2020, 2024]
+const habitatQualityClasses = Array.isArray(habitatQualityData.classes) ? habitatQualityData.classes : []
+const habitatQualityReadouts = {
+  w12: '湖面滩涂为高值核心，近年略有回升。',
+  w26: '中等质量为主，近八年小幅下降。',
+  w16: '高值区主导，整体良好，近年略降。',
+  w09: '低值占比高，近八年下降明显。',
+  w35: '中等质量为主，三期基本稳定，低值区不足3%。',
+}
+let habitatQualityLayer = null
+
+const habitatQualitySiteFor = (wetlandId) => habitatQualitySiteByWetlandId.get(wetlandId) ?? null
+const habitatQualityRecordFor = (site, year = state.habitatQualityYear) => {
+  if (!site) return null
+  return site.years?.[String(year)] ?? site.years?.[String(site.defaultYear)] ?? Object.values(site.years ?? {})[0] ?? null
+}
+const habitatQualityBoundsFor = (record) => record
+  ? L.latLngBounds([[record.bounds.south, record.bounds.west], [record.bounds.north, record.bounds.east]])
+  : null
+const habitatQualityIsActive = () => Boolean(
+  state.habitatQualityActive
+  && state.habitatQualitySiteId
+  && habitatQualitySiteByWetlandId.has(state.habitatQualitySiteId),
+)
+const habitatQualityClassColor = (label) => habitatQualityClasses.find((item) => item.label === label)?.color ?? '#9fc08f'
+const formatQualityPercent = (share, digits = 1) => `${(Math.max(0, Number(share) || 0) * 100).toFixed(digits)}%`
+const habitatQualityTrendText = (site) => {
+  const value = Number(site?.trend?.meanDeltaPct) || 0
+  if (Math.abs(value) < 0.15) return '基本持平'
+  return `${value > 0 ? '+' : '−'}${Math.abs(value).toFixed(1)}%`
+}
+const habitatQualityTrendClass = (site) => {
+  const value = Number(site?.trend?.meanDeltaPct) || 0
+  if (Math.abs(value) < 0.15) return 'is-neutral'
+  return value > 0 ? 'is-up' : 'is-down'
+}
+
+const removeHabitatQualityLayer = () => {
+  if (!habitatQualityLayer) return
+  map.removeLayer(habitatQualityLayer)
+  habitatQualityLayer = null
+}
+const drawHabitatQualityLayer = () => {
+  const site = habitatQualitySiteFor(state.habitatQualitySiteId)
+  if (!site || !state.habitatQualityActive) return
+  const record = habitatQualityRecordFor(site)
+  const bounds = habitatQualityBoundsFor(record)
+  if (!record || !bounds) return
+  removeHabitatQualityLayer()
+  habitatQualityLayer = L.imageOverlay(record.imageUrl, bounds, {
+    pane: 'habitatQualityPane',
+    opacity: 0.82,
+    interactive: false,
+    className: 'habitat-quality-overlay',
+    alt: `${site.shortName} ${record.year} 年生境质量分布`,
+  }).addTo(map)
+  habitatQualityLayer.getElement()?.setAttribute('aria-hidden', 'true')
+}
+const focusHabitatQualityView = (site, { animate = true } = {}) => {
+  const record = habitatQualityRecordFor(site)
+  const bounds = habitatQualityBoundsFor(record)
+  if (!bounds) return
+  const mapSize = map.getSize()
+  const mapRect = map.getContainer().getBoundingClientRect()
+  const legend = document.querySelector('#map-legend')
+  const legendStyle = legend ? window.getComputedStyle(legend) : null
+  const legendVisible = Boolean(
+    legend
+    && legendStyle
+    && legendStyle.display !== 'none'
+    && legendStyle.visibility !== 'hidden'
+    && Number(legendStyle.opacity || 1) > 0,
+  )
+  // Park the raster to the right of the sidebar and the quality legend so the
+  // distribution never sits under a reading surface. The legend's live right
+  // edge is used instead of a fixed offset, keeping phone-to-desktop layouts
+  // aligned; the relative cap still protects narrow desktop map space.
+  const safeLeft = legendVisible
+    ? Math.round(legend.getBoundingClientRect().right - mapRect.left + 26)
+    : Math.round((document.querySelector('.sidebar')?.getBoundingClientRect().right ?? 0) - mapRect.left + 74)
+  // Desktop always clears the legend, even at 1024 px where the sidebar and
+  // legend together occupy more than half the map. The compact layout keeps a
+  // proportional cap because its legend starts collapsed into a small toggle.
+  const compactLayout = window.matchMedia('(max-width: 900px)').matches
+  const leftInset = compactLayout
+    ? Math.max(44, Math.min(safeLeft, Math.round(mapSize.x * 0.46)))
+    : Math.max(44, safeLeft)
+  const topInset = Math.min(96, Math.round(mapSize.y * 0.18))
+  const options = {
+    paddingTopLeft: [leftInset, topInset],
+    paddingBottomRight: [44, 62],
+    maxZoom: 10,
+    animate,
+    duration: animate ? 0.9 : undefined,
+    easeLinearity: 0.2,
+  }
+  if (animate) map.flyToBounds(bounds, options)
+  else map.fitBounds(bounds, options)
+}
+const clearHabitatQuality = ({ keepSite = false } = {}) => {
+  removeHabitatQualityLayer()
+  state.habitatQualityActive = false
+  if (!keepSite) state.habitatQualitySiteId = null
+  document.querySelector('.map-stage')?.classList.remove('habitat-quality-mode')
+}
+const openHabitatQuality = (siteId, { year = state.habitatQualityYear, fit = true } = {}) => {
+  const site = habitatQualitySiteFor(siteId)
+  if (!site) return false
+  closeHabitatCloseup()
+  state.habitatQualitySiteId = site.wetlandId
+  const requestedYear = Number(year)
+  state.habitatQualityYear = habitatQualityYears.includes(requestedYear)
+    ? requestedYear
+    : Number(site.defaultYear) || habitatQualityData.defaultYear
+  state.habitatQualityActive = true
+  document.querySelector('.map-stage')?.classList.add('habitat-quality-mode')
+  drawHabitatQualityLayer()
+  if (fit) focusHabitatQualityView(site)
+  return true
+}
+const setHabitatQualityYear = (year) => {
+  const nextYear = Number(year)
+  if (!habitatQualityYears.includes(nextYear)) return
+  state.habitatQualityYear = nextYear
+  const site = habitatQualitySiteFor(state.habitatQualitySiteId)
+  if (site && state.habitatQualityActive) drawHabitatQualityLayer()
+  if (site && state.selectedWetland === site.wetlandId) renderDetail(wetlandsById.get(site.wetlandId))
+  updateMapState()
+}
+
+const habitatQualityProfileMarkup = (wetland) => {
+  const site = habitatQualitySiteFor(wetland?.id)
+  if (!site) return ''
+  const record = habitatQualityRecordFor(site)
+  if (!record) return ''
+  const trendTone = habitatQualityTrendClass(site)
+  const classes = Array.isArray(record.classes) ? record.classes : []
+  const bar = classes.map((item) => `<i style="width:${(Math.max(0, Number(item.share) || 0) * 100).toFixed(2)}%;--hq-segment:${habitatQualityClassColor(item.label)}" title="${escapeHtml(item.label)} ${formatQualityPercent(item.share)}"></i>`).join('')
+  const labels = classes.map((item) => `<span><i style="--hq-segment:${habitatQualityClassColor(item.label)}"></i>${escapeHtml(item.label)} <b>${Number(item.share * 100).toFixed(1)}</b></span>`).join('')
+  const years = habitatQualityYears.map((year) => `<button type="button" class="${state.habitatQualityYear === year ? 'is-active' : ''}" data-quality-year="${year}" aria-pressed="${String(state.habitatQualityYear === year)}">${year}</button>`).join('')
+  const closeupButton = featuredHabitatCloseupIds.has(wetland.id)
+    ? '<button type="button" data-quality-closeup>查看生境近景</button>'
+    : ''
+  return `<section class="hq-profile" aria-label="生境质量">
+    <header class="hq-profile-head"><strong>生境质量</strong><div class="hq-year-switch" role="group" aria-label="生境质量评估年份">${years}</div></header>
+    <div class="hq-profile-subhead"><span>区域相对指数</span></div>
+    <div class="hq-profile-score"><b>${Number(record.meanQuality).toFixed(3)}</b><em class="hq-trend ${trendTone}">2016–2024 ${habitatQualityTrendText(site)}</em></div>
+    <div class="hq-classbar" role="img" aria-label="生境质量五级分布">${bar}</div>
+    <div class="hq-classlabels">${labels}</div>
+    <p class="hq-readout"><span>解读</span>${escapeHtml(habitatQualityReadouts[site.wetlandId] || '')}</p>
+    <div class="hq-profile-actions"><button type="button" data-quality-focus>${state.habitatQualityActive ? '定位质量分布' : '显示质量分布'}</button>${closeupButton}</div>
+    <details class="hq-method"><summary>数据与方法</summary><p>${escapeHtml(habitatQualityData.method)} · ${escapeHtml(habitatQualityData.source)}。评估面积 ${Number(record.evaluatedAreaKm2).toLocaleString('zh-CN')} km²。${escapeHtml(habitatQualityData.indexNote)}不代表实时监测。${site.frameNote ? escapeHtml(site.frameNote) : ''}</p></details>
+  </section>`
 }
 
 window.addEventListener('beforeunload', () => {
@@ -1243,6 +1527,9 @@ window.addEventListener('beforeunload', () => {
   amapHabitatBuildings = null
   amapHabitatMapReadyPromise = null
   amapHabitatCameraContext = null
+  clearAmapHabitatCameraLock()
+  amapHabitatResizeSize = ''
+  amapHabitatCameraCorrectionCount = 0
   if (amapHabitatCameraCorrectionFrame) window.cancelAnimationFrame(amapHabitatCameraCorrectionFrame)
   amapHabitatCameraCorrectionFrame = 0
   amapHabitatCameraCorrectionActive = false
@@ -1250,8 +1537,14 @@ window.addEventListener('beforeunload', () => {
 
 window.addEventListener('resize', () => {
   if (!state.habitatCloseupActive || !amapHabitatCameraContext || !amapHabitatMap) return
+  const width = amapHabitatSurface?.clientWidth || 0
+  const height = amapHabitatSurface?.clientHeight || 0
+  const sizeKey = `${width}x${height}`
+  if (!width || !height || sizeKey === amapHabitatResizeSize) return
+  amapHabitatResizeSize = sizeKey
   window.requestAnimationFrame(() => {
-    amapHabitatMap?.resize?.()
+    if (!state.habitatCloseupActive || !amapHabitatCameraContext || !amapHabitatMap) return
+    amapHabitatMap.resize?.()
     fitAmapHabitatViewport(amapHabitatCameraContext, true)
   })
 })
@@ -1277,6 +1570,9 @@ clampFocusCenter = (center, zoom, padding = focusPadding) => {
 // out-of-frame states, and guard the correction so moveend cannot recurse.
 let correctingStudyBounds = false
 const enforceStudyBounds = () => {
+  // The expanded migration dashboard intentionally zooms out beyond the
+  // study frame so the whole basin can sit beside the floating sidebar.
+  if (state.ensembleDashboardExpanded) return
   if (state.experienceJourneyActive) return
   if (correctingStudyBounds) return
   const current = map.getBounds()
@@ -1320,8 +1616,12 @@ createMapPane('habitatSurfacePane', 244)
 // lake polygons overlap the generalized river line at this scale.
 createMapPane('mainRiverPane', 245)
 createMapPane('geoUnitPane', 252)
+// Habitat quality sits above geographic tints but beneath labels and wetland
+// markers, so the raster reads as a cartographic layer rather than a modal.
+createMapPane('habitatQualityPane', 258)
 createMapPane('labelPane', 260)
 createMapPane('amapPane', 266)
+createMapPane('ensembleSeasonRoutePane', 408)
 createMapPane('connectionPane', 410)
 createMapPane('migrationRoutePane', 414)
 createMapPane('habitatRoutePane', 420)
@@ -2032,11 +2332,28 @@ const legendSymbolMarkup = (item) => {
   if (item.symbol === 'river') return '<span class="river-rank-sample" aria-hidden="true"><i class="rank-1"></i><i class="rank-2"></i><i class="rank-3"></i><i class="rank-4"></i></span>'
   if (item.symbol === 'connection') return `<span class="legend-connection-sample" style="--legend-line-color:${escapeHtml(item.color)}" aria-hidden="true"></span>`
   if (item.symbol === 'water') return `<span class="legend-area-swatch legend-water-area-swatch" style="--legend-area-color:${escapeHtml(item.color)}" aria-hidden="true"></span>`
+  if (item.symbol === 'quality') return `<span class="legend-quality-swatch" style="--legend-quality-color:${escapeHtml(item.color)}" aria-hidden="true"></span>`
+  if (item.symbol === 'quality-note') return '<span class="legend-quality-note-mark" aria-hidden="true">i</span>'
   return `<span class="legend-area-swatch legend-geo-area-swatch" data-geo-unit="${escapeHtml(item.key)}" style="--legend-area-color:${escapeHtml(item.color)}" aria-hidden="true"></span>`
 }
 const mapLegendItems = () => {
+  if (habitatQualityIsActive()) {
+    const site = habitatQualitySiteFor(state.habitatQualitySiteId)
+    const record = habitatQualityRecordFor(site)
+    const classItems = [...habitatQualityClasses].reverse().map((item) => ({
+      geometry: 'area',
+      symbol: 'quality',
+      label: `${item.label} ${item.min.toFixed(1)}–${Math.min(1, item.max).toFixed(1)}`,
+      color: item.color,
+    }))
+    return [
+      { geometry: 'note', symbol: 'quality-note', label: `${site?.shortName || '生境'} · ${record?.year ?? state.habitatQualityYear} 年` },
+      ...classItems,
+      { geometry: 'note', symbol: 'quality-note', label: '区内相对指数' },
+    ]
+  }
   const items = [{ geometry: 'point', symbol: 'city', label: '城市' }]
-  if (state.view === 'bird' || state.view === 'wetland') items.push({ geometry: 'point', symbol: 'habitat', label: '栖息地' })
+  if (state.view === 'bird' || state.view === 'wetland') items.push({ geometry: 'point', symbol: 'habitat', label: '生境' })
   items.push({ geometry: 'line', symbol: 'river', label: '河流水系' })
   const selectedBird = state.view === 'bird' ? birdsById.get(state.selectedBird) : null
   if (selectedBird && birdWetlands(selectedBird).length > 1) items.push({ geometry: 'line', symbol: 'connection', label: '候鸟关联路径', color: birdColor(selectedBird) })
@@ -2050,7 +2367,7 @@ const renderMapLegend = () => {
   if (title) title.textContent = {
     home: '图例 · 全流域',
     bird: '图例 · 候鸟',
-    wetland: '图例 · 栖息地',
+    wetland: habitatQualityIsActive() ? '图例 · 生境质量' : '图例 · 生境',
     solar: '图例 · 底图',
   }[state.view] || '图例'
   if (!list) return
@@ -2067,7 +2384,7 @@ const renderMapLegend = () => {
       domainIndex === 0 ? 'is-area-section-first' : '',
     ].filter(Boolean).join(' ')
     const domainAttribute = item.domain ? ` data-domain="${item.domain}"` : ''
-    return `<li class="${classNames}" data-geometry="${item.geometry}"${domainAttribute}><span class="legend-symbol-slot">${legendSymbolMarkup(item)}</span><span class="legend-item-label">${escapeHtml(item.label)}</span></li>`
+    return `<li class="${classNames}" data-geometry="${item.geometry}" data-symbol="${escapeHtml(item.symbol)}"${domainAttribute}><span class="legend-symbol-slot">${legendSymbolMarkup(item)}</span><span class="legend-item-label">${escapeHtml(item.label)}</span></li>`
   }).join('')
   list.classList.remove('is-refreshed')
   window.requestAnimationFrame(() => list.classList.add('is-refreshed'))
@@ -2277,7 +2594,7 @@ const renderHabitatSurfaceLayer = (data) => {
       if (wetlandId && bounds.isValid()) habitatSurfaceBoundsByWetland.set(wetlandId, bounds)
       const definition = habitatWaterClasses[feature.properties?.waterClass] || habitatWaterClasses.lake
       layer.on('add', () => layer.getElement()?.setAttribute('data-wetland-id', feature.properties?.wetlandId || ''))
-      layer.bindTooltip(`${wetland?.name || feature.properties?.wetlandName || '栖息地'} · ${definition.label}`, { direction: 'top', sticky: true, className: 'classified-lake-tooltip' })
+      layer.bindTooltip(`${wetland?.name || feature.properties?.wetlandName || '生境'} · ${definition.label}`, { direction: 'top', sticky: true, className: 'classified-lake-tooltip' })
       layer.on('mouseover', () => layer.setStyle({ weight: 1.65, opacity: 1, fillOpacity: 0.94 }))
       layer.on('mouseout', () => layer.setStyle(habitatSurfaceStyle(feature)))
       layer.on('click', (event) => {
@@ -3501,7 +3818,7 @@ const journeyBasinIcon = () => L.divIcon({
   className: 'journey-basin-label',
   iconSize: [0, 0],
   iconAnchor: [0, 0],
-  html: '<span><small>YELLOW RIVER · STUDY AREA</small><b>黄河流域</b><i></i></span>',
+  html: '<span><small>黄河研究区域</small><b>黄河流域</b><i></i></span>',
 })
 const journeyZoneLabelIcon = (id, label) => L.divIcon({
   className: `journey-zone-map-label journey-zone-map-label-${id}`,
@@ -4518,10 +4835,10 @@ const renderExperienceOverviewFallbackSvg = (stage) => {
   const currentPoint = stage?.mapPoint || fallbackRoute[4]
   const [cx, cy] = eastAsiaSvgPoint(currentPoint)
   const fallbackProject = ([lon, lat]) => eastAsiaSvgPoint([lat, lon])
-  return `<div class="experience-map-heading"><span><b>东亚迁徙概览</b><small class="experience-map-subtitle">${escapeHtml(journeyCaveatText(journeyProfile()))}</small></span><i>LOCATOR MAP · 50m</i></div>
+  return `<div class="experience-map-heading"><span><b>东亚迁徙概览</b><small class="experience-map-subtitle">${escapeHtml(journeyCaveatText(journeyProfile()))}</small></span><i>区位图 · 50m</i></div>
     <div class="experience-map-viewport"><svg class="east-asia-map" viewBox="0 0 ${ATLAS_VIEWBOX_WIDTH} ${atlasViewboxHeight()}" role="img" aria-label="东方白鹳东亚迁徙概览示意图">
       ${atlasPatternDefs}
-      <rect width="${ATLAS_VIEWBOX_WIDTH}" height="${atlasViewboxHeight()}" fill="#e6eef0" />
+      <rect width="${ATLAS_VIEWBOX_WIDTH}" height="${atlasViewboxHeight()}" fill="#f3f8f6" />
       ${atlasGraticule(fallbackProject)}
       <g transform="scale(1 ${atlasViewboxHeight() / 300})">
         <path class="east-asia-land" d="M28 221 L47 172 L76 144 L92 110 L128 91 L157 61 L206 47 L247 18 L316 16 L359 34 L418 29 L469 42 L512 27 L571 50 L600 91 L583 121 L601 154 L578 176 L555 169 L539 188 L509 180 L487 199 L458 192 L433 210 L399 205 L374 228 L335 224 L311 250 L270 253 L236 240 L205 250 L166 238 L127 248 L91 233 L57 246 Z" />
@@ -4609,10 +4926,10 @@ const renderExperienceOverviewSvg = (stage) => {
   const labelPoint = (point) => project([point[1], point[0]]).map((value) => value.toFixed(1))
    const [yx, yy] = labelPoint([39.8, 107.2])
   const mapSubtitle = journeyCaveatText(journeyProfile())
-  return `<div class="experience-map-heading"><span><b>东亚迁徙概览</b><small class="experience-map-subtitle">${escapeHtml(mapSubtitle)}</small></span><i>LOCATOR MAP · 50m</i></div>
+  return `<div class="experience-map-heading"><span><b>东亚迁徙概览</b><small class="experience-map-subtitle">${escapeHtml(mapSubtitle)}</small></span><i>区位图 · 50m</i></div>
     <div class="experience-map-viewport"><svg class="east-asia-map east-asia-map-data" viewBox="0 0 ${ATLAS_VIEWBOX_WIDTH} ${atlasViewboxHeight()}" role="img" aria-label="基于 Natural Earth 的东亚迁徙概览">
       ${atlasPatternDefs}
-      <rect width="${ATLAS_VIEWBOX_WIDTH}" height="${atlasViewboxHeight()}" fill="#e6eef0" />
+      <rect width="${ATLAS_VIEWBOX_WIDTH}" height="${atlasViewboxHeight()}" fill="#f3f8f6" />
       ${atlasGraticule(project)}
       ${layerPaths('land', 'east-asia-context-land')}
       ${atlasCountryBoundaryMarkup(features, path)}
@@ -4780,7 +5097,7 @@ const renderHabitatExperience = () => {
   const stage = getExperienceStage()
   if (!config || !sites.length) {
     overlay?.classList.add('visible', 'is-empty')
-    if (overlay) overlay.innerHTML = `<span class="overlay-kicker">INDIVIDUAL HABITAT EXPERIENCE</span><strong>${escapeHtml(bird?.name || '候鸟')}</strong><small>该物种暂无独立生境体检</small>`
+    if (overlay) overlay.innerHTML = `<span class="overlay-kicker">单一物种观察</span><strong>${escapeHtml(bird?.name || '候鸟')}</strong><small>该物种暂无独立生境体检</small>`
     return
   }
   const route = sites.map(wetlandLatLng)
@@ -4799,7 +5116,7 @@ const renderHabitatExperience = () => {
     experienceBirdMarker = L.marker(routePosition, { pane: 'habitatPane', icon: L.divIcon({ className: 'experience-bird-marker', iconSize: [30, 30], iconAnchor: [15, 15], html: `<span>✦</span>` }), interactive: false, keyboard: false }).addTo(habitatFocusGroup)
   }
   overlay?.classList.add('visible')
-  if (overlay) overlay.innerHTML = `<span class="overlay-kicker">FOLLOW ONE BIRD</span><strong>${escapeHtml(stage?.title || bird.name)}</strong><small>${escapeHtml(stage?.season || terms[state.termIndex])} · ${escapeHtml(stage?.region || '')}</small><em>${state.experienceScenario === 'protected' ? '保护停歇地情景' : '代表性叙事阶段'}</em>`
+  if (overlay) overlay.innerHTML = `<span class="overlay-kicker">单一物种观察</span><strong>${escapeHtml(stage?.title || bird.name)}</strong><small>${escapeHtml(stage?.season || terms[state.termIndex])} · ${escapeHtml(stage?.region || '')}</small><em>${state.experienceScenario === 'protected' ? '保护停歇地情景' : '代表性叙事阶段'}</em>`
 }
 
 const migrationTermRecord = (record, termIndex = state.termIndex) => migrationPointsById.get(record?.birdId)?.terms?.[termIndex] || null
@@ -4882,6 +5199,9 @@ const ensembleArrowLayers = new Map()
 const ensembleArrowHitLayers = new Map()
 const ensembleArrowHeadLayers = new Map()
 const ensembleFlightBirdLayers = new Map()
+const ensembleSeasonRouteLayers = new Map()
+const ensembleSeasonRouteHitLayers = new Map()
+const ensembleSeasonRoutePointLayers = new Map()
 const ensembleArrowAnimationTimers = new Map()
 const ensembleArrowAnimationFrames = new Map()
 const ensembleFlightRuntimes = new Map()
@@ -5504,6 +5824,107 @@ function renderEnsembleContext() {
   drawer.querySelectorAll('[data-context-bird]').forEach((button) => button.addEventListener('click', () => selectEnsembleBird(button.dataset.contextBird)))
 }
 
+
+const ensembleRouteRoleLabels = { wintering: '越冬地', stopover: '停歇地', breeding: '繁殖地' }
+const ensembleConfidenceLabels = { high: '高', medium: '中', low: '低' }
+const ensembleRoutePath = (route) => (route?.points ?? []).map((point) => point.name).join(' → ')
+const ensembleRouteSourceLabel = (route) => (route?.sourceGroups ?? []).map((group) => group === 'birdlife' ? 'BirdLife' : group === 'gbif' ? 'GBIF' : group).join(' + ')
+const ensembleRouteSummaryMarkup = (record) => {
+  const routes = migrationRoutesByBirdId.get(record?.birdId) ?? []
+  if (!routes.length) return ''
+  const rows = ['spring', 'autumn'].map((season) => {
+    const route = routes.find((item) => item.season === season)
+    if (!route) return ''
+    return '<div class="ensemble-route-summary-row season-' + season + '"><span><i></i>' + migrationRouteSeasonLabels[season] + '代表性路线</span><b>' + escapeHtml(ensembleRoutePath(route)) + '</b><small>约 ' + route.distanceKm.toLocaleString('zh-CN') + ' km · ' + escapeHtml(ensembleRouteSourceLabel(route)) + ' · 置信度' + (ensembleConfidenceLabels[route.confidence] || '中') + '</small></div>'
+  }).join('')
+  return '<div class="ensemble-route-summary"><p><strong>迁徙路线摘要</strong><small>物种层面季节性连接</small></p>' + rows + '<em>路线用于表达季节方向与流域节点关系，不是单只个体 GPS 航迹。</em></div>'
+}
+const ensembleRouteTooltip = (route) => '<strong>' + escapeHtml(route.birdName) + ' · ' + migrationRouteSeasonLabels[route.season] + '代表性路线</strong><span>' + escapeHtml(ensembleRoutePath(route)) + '</span><small>约 ' + route.distanceKm.toLocaleString('zh-CN') + ' km · ' + escapeHtml(ensembleRouteSourceLabel(route)) + ' · 置信度' + (ensembleConfidenceLabels[route.confidence] || '中') + '<br/>代表性季节连接，不是 GPS 航迹</small>'
+const clearEnsembleSeasonRouteLayers = () => {
+  ensembleSeasonRouteLayers.forEach((layer) => layer.remove())
+  ensembleSeasonRouteHitLayers.forEach((layer) => layer.remove())
+  ensembleSeasonRoutePointLayers.forEach((layer) => layer.remove())
+  ensembleSeasonRouteLayers.clear()
+  ensembleSeasonRouteHitLayers.clear()
+  ensembleSeasonRoutePointLayers.clear()
+}
+function renderEnsembleSeasonRouteLayers() {
+  const filter = state.ensembleFilter || 'all'
+  const filteredBirdIds = new Set(migratoryBirds.filter((record) => {
+    const point = migrationTermRecord(record)
+    if (filter === 'inside') return point?.presence === 'inside'
+    if (filter === 'moving') return ['arrival', 'departure'].includes(point?.phase)
+    if (filter === 'staying') return point?.phase === 'stay'
+    return true
+  }).map((record) => record.birdId))
+  const focusId = state.ensembleFocusBirdId
+  const desiredRoutes = new Set()
+  migrationRouteRecords.forEach((route) => {
+    if (!focusId || route.birdId !== focusId) return
+    const record = migrationBirdById.get(route.birdId)
+    if (!record) return
+    const bird = primaryBirdById.get(route.birdId) || birdsById.get(route.birdId)
+    const color = birdColor(bird)
+    const opacity = .94
+    const weight = 3.3
+    const dashArray = route.season === 'autumn' ? '9 7' : null
+    const latlngs = route.points.map((point) => [point.coordinates[1], point.coordinates[0]])
+    const key = route.id
+    desiredRoutes.add(key)
+    let layer = ensembleSeasonRouteLayers.get(key)
+    if (!layer) {
+      layer = L.polyline(latlngs, { pane: 'ensembleSeasonRoutePane', color, weight, opacity, dashArray, lineCap: 'round', lineJoin: 'round', interactive: false, bubblingMouseEvents: true, className: 'ensemble-season-route season-' + route.season }).addTo(migrationRouteGroup)
+      ensembleSeasonRouteLayers.set(key, layer)
+    } else {
+      layer.setLatLngs(latlngs)
+    }
+    layer.setStyle({ color, weight, opacity, dashArray })
+    let hitLayer = ensembleSeasonRouteHitLayers.get(key)
+    if (!hitLayer) {
+      hitLayer = L.polyline(latlngs, { pane: 'ensembleSeasonRoutePane', color: '#000', weight: 22, opacity: 0, lineCap: 'round', interactive: true, bubblingMouseEvents: true, className: 'ensemble-season-route-hit' }).addTo(migrationRouteGroup)
+      hitLayer.on('click', () => selectEnsembleBird(route.birdId))
+      hitLayer.bindTooltip(ensembleRouteTooltip(route), { sticky: true, direction: 'top', opacity: .98, className: 'ensemble-season-route-tooltip' })
+      ensembleSeasonRouteHitLayers.set(key, hitLayer)
+    } else {
+      hitLayer.setLatLngs(latlngs)
+      hitLayer.setStyle({ weight: 22 })
+      hitLayer.setTooltipContent(ensembleRouteTooltip(route))
+    }
+  })
+  ensembleSeasonRouteLayers.forEach((layer, key) => { if (!desiredRoutes.has(key)) { layer.remove(); ensembleSeasonRouteLayers.delete(key) } })
+  ensembleSeasonRouteHitLayers.forEach((layer, key) => { if (!desiredRoutes.has(key)) { layer.remove(); ensembleSeasonRouteHitLayers.delete(key) } })
+  const desiredNodes = new Set()
+  if (focusId) {
+    migrationRouteRecords.filter((route) => route.birdId === focusId).forEach((route) => {
+      route.points.forEach((point) => {
+        const key = focusId + ':' + point.role + ':' + point.coordinates.join(',')
+        if (desiredNodes.has(key)) return
+        desiredNodes.add(key)
+        const latlng = [point.coordinates[1], point.coordinates[0]]
+        const roleColor = point.role === 'wintering' ? '#607fa1' : point.role === 'breeding' ? '#9b7650' : '#4b8583'
+        let node = ensembleSeasonRoutePointLayers.get(key)
+        if (!node) {
+          node = L.circleMarker(latlng, { pane: 'migrationBirdPane', radius: point.role === 'stopover' ? 5.4 : 4.6, color: 'rgba(251,249,242,.96)', weight: 1.5, fillColor: roleColor, fillOpacity: .96, className: 'ensemble-season-route-node role-' + point.role }).addTo(migrationBirdGroup)
+          node.on('click', () => selectEnsembleBird(focusId))
+          node.bindTooltip('<strong>' + ensembleRouteRoleLabels[point.role] + '</strong> ' + escapeHtml(point.name) + '<small>代表性路线节点 · ' + (point.inBasin ? '黄河流域内' : '流域外') + '</small>', { direction: 'top', opacity: .98, className: 'ensemble-season-route-tooltip' })
+          ensembleSeasonRoutePointLayers.set(key, node)
+        }
+        node.setLatLng(latlng)
+      })
+    })
+  }
+  ensembleSeasonRoutePointLayers.forEach((layer, key) => { if (!desiredNodes.has(key)) { layer.remove(); ensembleSeasonRoutePointLayers.delete(key) } })
+  const ledger = document.querySelector('#ensemble-route-count')
+  if (ledger) {
+    const focusRecord = focusId ? migrationBirdById.get(focusId) : null
+    const focusedRouteCount = focusId ? migrationRouteRecords.filter((route) => route.birdId === focusId).length : 0
+    const text = focusRecord
+      ? focusRecord.name + ' · ' + focusedRouteCount + ' 条代表性路线'
+      : filteredBirdIds.size + ' 种 · ' + migrationRouteRecords.length + ' 条 · 选中显示'
+    ledger.textContent = text
+    ledger.title = text
+  }
+}
 function renderMigrationEnsemble() {
   const overlay = document.querySelector('#migration-ensemble-overlay')
   const stateLegend = document.querySelector('#ensemble-state-legend')
@@ -5525,6 +5946,7 @@ function renderMigrationEnsemble() {
     ensembleArrowHitLayers.forEach((layer) => layer.remove())
     ensembleArrowHeadLayers.forEach((layer) => layer.remove())
     ensembleFlightBirdLayers.forEach((layer) => layer.remove())
+    clearEnsembleSeasonRouteLayers()
     ensemblePointLayers.clear(); ensemblePointLeaderLayers.clear(); ensembleTrailLayers.clear(); ensembleArrowLayers.clear(); ensembleArrowHitLayers.clear(); ensembleArrowHeadLayers.clear(); ensembleFlightBirdLayers.clear(); ensembleArrowAnimationTimers.clear(); ensembleArrowAnimationFrames.clear(); ensembleFlightRuntimes.clear(); ensemblePointPositions.clear()
     ensembleHasRendered = false
     ensembleSceneKey = null
@@ -5637,7 +6059,8 @@ function renderMigrationEnsemble() {
   ensemblePointLeaderLayers.forEach((layer, key) => { if (!desiredLeaderKeys.has(key)) { layer.remove(); ensemblePointLeaderLayers.delete(key) } })
 
   const desiredTrailKeys = new Set()
-  displayRecords.forEach((record) => {
+  const trailRecords = focused ? displayRecords.filter((record) => record.birdId === focused.birdId) : []
+  trailRecords.forEach((record) => {
     const positions = []
     for (let index = Math.max(0, state.termIndex - 3); index <= state.termIndex; index += 1) {
       const point = migrationTermRecord(record, index)
@@ -5654,6 +6077,7 @@ function renderMigrationEnsemble() {
   })
   ensembleTrailLayers.forEach((layer, key) => { if (!desiredTrailKeys.has(key)) { layer.remove(); ensembleTrailLayers.delete(key) } })
 
+  renderEnsembleSeasonRouteLayers()
   const desiredArrowKeys = new Set(arrowEvents.map(({ record, event }) => ensembleEventKey(record, event.phase)))
   ensembleArrowLayers.forEach((layer, key) => {
     if (desiredArrowKeys.has(key)) return
@@ -5905,12 +6329,12 @@ fetch('/data/amap-hydro-pois-wgs84.geojson')
   .catch(() => {})
 
 const wetlandLabelText = (wetland) => {
-  const source = String(wetland?.name || '栖息地').replace(/[（(](?:国际重要湿地|国家重要湿地|国家级自然保护区|省级自然保护区|自治区级自然保护区|湿地公园|自然保护区)[）)]/g, '')
+  const source = String(wetland?.name || '生境').replace(/[（(](?:国际重要湿地|国家重要湿地|国家级自然保护区|省级自然保护区|自治区级自然保护区|湿地公园|自然保护区)[）)]/g, '')
   const compact = source
     .replace(/国际重要湿地|国家重要湿地|国家级自然保护区|省级自然保护区|自治区级自然保护区|湿地公园|自然保护区/g, '')
     .replace(/[·\s]+$/g, '')
     .trim()
-  return compact.length > 12 ? `${compact.slice(0, 11)}…` : compact || source || '栖息地'
+  return compact.length > 12 ? `${compact.slice(0, 11)}…` : compact || source || '生境'
 }
 const wetlandLabelVisible = (wetland, active = false) => {
   if (!wetland) return false
@@ -6286,6 +6710,8 @@ const updateHabitatGuidePosition = () => {
   guide.style.setProperty('--habitat-guide-card-top', `${position.top}px`)
   guide.dataset.cardSide = position.side
 }
+let habitatGuideRetryTimer = null
+let habitatGuideRetryCount = 0
 const scheduleHabitatGuide = () => {
   if (habitatGuideFrame !== null) window.cancelAnimationFrame(habitatGuideFrame)
   habitatGuideFrame = window.requestAnimationFrame(() => {
@@ -6294,7 +6720,20 @@ const scheduleHabitatGuide = () => {
       updateHabitatGuidePosition()
       return
     }
-    if (state.view === 'wetland' && !habitatGuideCompleted()) startHabitatGuide()
+    if (state.view !== 'wetland' || habitatGuideCompleted()) {
+      habitatGuideRetryCount = 0
+      return
+    }
+    if (startHabitatGuide()) {
+      habitatGuideRetryCount = 0
+      return
+    }
+    if (habitatGuideRetryCount >= 12 || habitatGuideRetryTimer !== null) return
+    habitatGuideRetryCount += 1
+    habitatGuideRetryTimer = window.setTimeout(() => {
+      habitatGuideRetryTimer = null
+      if (state.view === 'wetland' && !state.habitatGuideActive) scheduleHabitatGuide()
+    }, 180)
   })
 }
 const startHabitatGuide = ({ force = false } = {}) => {
@@ -6317,6 +6756,9 @@ const completeHabitatGuide = ({ restoreFocus = false } = {}) => {
   state.habitatGuideTargetId = null
   if (habitatGuideFrame !== null) window.cancelAnimationFrame(habitatGuideFrame)
   habitatGuideFrame = null
+  if (habitatGuideRetryTimer !== null) window.clearTimeout(habitatGuideRetryTimer)
+  habitatGuideRetryTimer = null
+  habitatGuideRetryCount = 0
   const guide = habitatGuideElement()
   guide?.classList.remove('is-visible')
   guide?.setAttribute('aria-hidden', 'true')
@@ -6352,6 +6794,7 @@ function selectedBirdWetlands() {
 function renderMarkers() {
   const homeMode = state.view === 'home'
   const ensembleMode = state.view === 'solar' && state.migrationMode === 'group'
+  const qualityMode = state.view === 'wetland' && habitatQualityIsActive()
   const focusedMigration = state.view === 'solar' && state.migrationMode === 'group' && state.ensembleFocusBirdId
     ? migrationBirdById.get(state.ensembleFocusBirdId)
     : null
@@ -6366,7 +6809,8 @@ function renderMarkers() {
   wetlands.forEach((wetland) => {
     const isRelated = !related || related.has(wetland.id)
     const isActive = wetland.id === state.selectedWetland || (related?.has(wetland.id) && state.view === 'bird')
-    const shouldMute = Boolean(related && !isRelated)
+    const qualityMute = qualityMode && wetland.id !== state.habitatQualitySiteId && !habitatQualitySiteByWetlandId.has(wetland.id)
+    const shouldMute = Boolean(related && !isRelated) || qualityMute
     const activityCount = activeEnsemble.filter((record) => migrationState(record) !== 'absent' && migrationWetlandsFor(record).some((site) => site.id === wetland.id)).length
     const marker = markers.get(wetland.id)
     wetlandMarkerVisuals.set(wetland.id, { active: isActive, muted: shouldMute })
@@ -6412,9 +6856,13 @@ function updateMapState() {
   const selectedBird = state.selectedBird ? birdsById.get(state.selectedBird) : null
   const ensembleMode = state.view === 'solar' && state.migrationMode === 'group'
   const amapBackgroundActive = useAmapGroupBasemap && ensembleMode && !amapGroupUnavailable && amapGroupSurface?.classList.contains('is-ready')
-  const labels = { home: '全流域总览', wetland: '栖息地节点模式', bird: selectedBird ? `${selectedBird.name}关联模式` : '候鸟关联模式', solar: state.migrationMode === 'individual' ? `${getExperienceBird()?.name || '个体'}生境体验` : '群像迁徙' }
+  const qualitySite = habitatQualityIsActive() ? habitatQualitySiteFor(state.habitatQualitySiteId) : null
+  const qualityRecord = qualitySite ? habitatQualityRecordFor(qualitySite) : null
+  const labels = { home: '全流域总览', wetland: qualitySite ? `生境质量 · ${qualitySite.shortName} ${qualityRecord?.year ?? state.habitatQualityYear}` : '生境节点模式', bird: selectedBird ? `${selectedBird.name}关联模式` : '候鸟关联模式', solar: state.migrationMode === 'individual' ? `${getExperienceBird()?.name || '个体'}生境体验` : '群像迁徙' }
   chip.textContent = labels[state.view]
+  stage.dataset.habitatQuality = qualitySite ? 'active' : 'off'
   stage.classList.toggle('amap-group-mode', amapBackgroundActive)
+  stage.classList.toggle('habitat-quality-mode', Boolean(qualitySite))
   document.querySelector('#open-habitat-guide')?.classList.toggle('hidden', state.view !== 'wetland')
   if (ensembleMode && useAmapGroupBasemap) scheduleAmapGroupMapInit()
   else cancelAmapGroupMapInit()
@@ -6438,11 +6886,36 @@ function selectWetland(id, { restore = false, history = true } = {}) {
   state.habitatBirdReturnWetlandId = null
   state.selectedWetland = id
   const wetland = wetlands.find((item) => item.id === id)
+  const qualitySite = habitatQualitySiteFor(id)
   const shouldPushNavigation = history && !restoringNavigation && state.view === 'wetland' && Boolean(wetland)
+  if (qualitySite) {
+    const year = state.habitatQualitySiteId === id ? state.habitatQualityYear : qualitySite.defaultYear
+    openHabitatQuality(id, { year, fit: false })
+  } else {
+    clearHabitatQuality()
+  }
   renderDetail(wetland)
   renderMarkers()
   if (!wetland) return
   if (shouldPushNavigation) writeNavigationState()
+  if (qualitySite) {
+    if (!restore) {
+      let arrived = false
+      const arrive = () => {
+        if (arrived) return
+        arrived = true
+        if (state.selectedWetland !== id) return
+        syncHabitatTransitionOrigin(wetland)
+        startHabitatBirdTransition(wetland)
+      }
+      map.once('moveend', arrive)
+      // flyToBounds can settle without emitting moveend on some viewport
+      // sizes (for example when the raster already fills the safe area).
+      window.setTimeout(arrive, 1400)
+    }
+    focusHabitatQualityView(qualitySite, { animate: !restore })
+    return
+  }
   const targetZoom = Math.min(focusMaxZoom, Math.max(studyMinZoom + 0.8, map.getZoom() + 0.9))
   const targetCenter = clampFocusCenter(wetlandLatLng(wetland), targetZoom)
   openHabitatCloseup(wetland, { animate: !restore })
@@ -6468,13 +6941,29 @@ function renderSidebarChrome() {
       ? `${returnWetland.name} / ${birdsById.get(state.selectedBird)?.name || '物种详情'}`
       : `候鸟 / ${birdsById.get(state.selectedBird)?.name || '物种详情'}`
   } else if (state.selectedWetland) {
-    text = `栖息地 / ${wetlandsById.get(state.selectedWetland)?.name || '节点详情'}`
+    text = `生境 / ${wetlandsById.get(state.selectedWetland)?.name || '节点详情'}`
   } else if (state.view === 'solar' && state.migrationMode === 'individual' && state.experienceJourneyActive) {
     text = `迁徙 / ${getExperienceBird()?.name || '个体旅程'}`
   }
   breadcrumb.classList.toggle('hidden', !text)
   label.textContent = text
   breadcrumb.setAttribute('aria-hidden', String(!text))
+}
+function returnToHabitatOverview({ history = true } = {}) {
+  if (state.habitatGuideActive) completeHabitatGuide()
+  const wasWetlandView = state.view === 'wetland'
+  state.selectedWetland = null
+  state.habitatBirdReturnWetlandId = null
+  renderDetail(null)
+  if (!wasWetlandView) {
+    switchView('wetland', { history })
+  } else {
+    renderBirdList()
+    updatePanel()
+    renderMarkers()
+    if (history && !restoringNavigation) writeNavigationState({ replace: true })
+  }
+  setWholeBasinView({ animate: true })
 }
 function navigateSidebarBack({ revealViewChooser = false } = {}) {
   if (revealViewChooser) revealViewChooserAfterRestore = true
@@ -6763,7 +7252,7 @@ const habitatBirdSectionMarkup = (wetland, linkedBirds) => {
     .map((role) => ({ role, count: roleRecords.filter((record) => record.roles.includes(role)).length }))
     .filter((item) => item.count)
   const countMarkup = counts.length
-    ? `<div class="habitat-role-summary" aria-label="栖息地鸟种角色统计">${counts.map(({ role, count }) => `<span class="role-${role}"><i></i>${habitatRoleLabels[role]} <strong>${count}</strong></span>`).join('')}</div>`
+    ? `<div class="habitat-role-summary" aria-label="生境鸟种角色统计">${counts.map(({ role, count }) => `<span class="role-${role}"><i></i>${habitatRoleLabels[role]} <strong>${count}</strong></span>`).join('')}</div>`
     : ''
   const rows = allBirds.map((bird) => {
     const record = roleByBird.get(bird.id)
@@ -6773,11 +7262,21 @@ const habitatBirdSectionMarkup = (wetland, linkedBirds) => {
       : `<span class="habitat-bird-season">${escapeHtml([bird.group, bird.protection].filter((value) => value && !/待核|待补|未提供/.test(value)).join(' · '))}</span>`
     return `<button class="habitat-bird-row ${record ? 'has-role' : ''}" type="button" data-habitat-bird="${escapeHtml(bird.id)}" data-wetland-id="${escapeHtml(wetland.id)}">${habitatBirdImageMarkup(bird)}<span class="habitat-bird-copy"><span class="habitat-bird-title"><strong>${escapeHtml(bird.name)}</strong>${badges ? `<span class="habitat-role-badges">${badges}</span>` : ''}</span><em>${escapeHtml(bird.latin || '')}</em>${supportingCopy}</span><span class="habitat-bird-open" aria-hidden="true">›</span></button>`
   }).join('')
-  return `<section class="habitat-bird-section"><header><span><small>BIRDS AT THIS HABITAT</small><strong>在这里的鸟</strong></span><span class="habitat-drawer-progress" aria-hidden="true"><i></i><small>0/0</small></span><b>${String(allBirds.length).padStart(2, '0')}</b></header>${countMarkup}<div class="habitat-bird-rows">${rows}</div></section>`
+  return `<section class="habitat-bird-section"><header><span><small>此节点鸟种</small><strong>在这里的鸟</strong></span><span class="habitat-drawer-progress" aria-hidden="true"><i></i><small>0/0</small></span><b>${String(allBirds.length).padStart(2, '0')}</b></header>${countMarkup}<div class="habitat-bird-rows">${rows}</div></section>`
 }
 function renderDetail(wetland) {
   const detail = document.querySelector('#detail-panel')
-  if (!wetland) { detail.classList.add('hidden'); cancelHabitatBirdTransition(); closeHabitatCloseup(); renderAmapAssist(null); amapLiveGroup.clearLayers(); renderSidebarChrome(); return }
+  if (!wetland) {
+    detail.classList.add('hidden')
+    cancelHabitatBirdTransition()
+    clearHabitatQuality()
+    closeHabitatCloseup()
+    renderAmapAssist(null)
+    amapLiveGroup.clearLayers()
+    renderSidebarChrome()
+    syncNavigationLabel()
+    return
+  }
   const linkedCatalogBirds = catalogBirds.filter((bird) => birdWetlands(bird).includes(wetland.id))
   renderAmapAssist(null)
   amapLiveGroup.clearLayers()
@@ -6787,10 +7286,25 @@ function renderDetail(wetland) {
   const waterClassLabel = waterClass?.label || '其他水体'
   const protection = wetland.protection && !/来源表未提供|待核验|待补充/.test(wetland.protection) ? wetland.protection : ''
   const tags = [wetland.type, protection].filter(Boolean).map((value) => `<span>${escapeHtml(value)}</span>`).join('')
-  const featuredRow = wetland.featuredSpecies?.length ? `<div class="detail-row"><span>特色物种</span><strong>${escapeHtml(wetland.featuredSpecies.join(' · '))}</strong></div>` : ''
-  detail.innerHTML = `<div class="detail-heading"><span class="section-kicker">SELECTED HABITAT</span></div><h3>${escapeHtml(wetland.name)}</h3><p class="detail-location">${escapeHtml(wetland.province)} · ${escapeHtml(wetland.flowSegment ?? '黄河流域')} · ${anchorLatitude.toFixed(3)}°N, ${anchorLongitude.toFixed(3)}°E</p><div class="detail-tags">${tags}</div><div class="detail-row"><span>水体分类</span><strong>${escapeHtml(waterClassLabel)}</strong></div><div class="detail-row"><span>鸟类记录</span><strong>${escapeHtml(wetland.totalBirds ?? '')}</strong></div>${featuredRow}${habitatBirdSectionMarkup(wetland, linkedCatalogBirds)}`
+  const featuredCell = wetland.featuredSpecies?.length ? `<div class="detail-meta-cell detail-meta-wide"><span>特色物种</span><strong>${escapeHtml(wetland.featuredSpecies.join(' · '))}</strong></div>` : ''
+  const qualityProfile = habitatQualityProfileMarkup(wetland)
+  detail.innerHTML = `<h3 class="detail-name">${escapeHtml(wetland.name)}</h3><p class="detail-location">${escapeHtml(wetland.province)} · ${escapeHtml(wetland.flowSegment ?? '黄河流域')} <span>${anchorLatitude.toFixed(3)}°N, ${anchorLongitude.toFixed(3)}°E</span></p><div class="detail-tags">${tags}</div><button class="application-brief-trigger" type="button" data-application-brief-open="wetland" data-application-brief-target="${escapeHtml(wetland.id)}"><span>查看湿地资料</span><small>资料卡</small></button><div class="detail-meta-strip"><div class="detail-meta-cell"><span>水体分类</span><strong>${escapeHtml(waterClassLabel)}</strong></div><div class="detail-meta-cell"><span>鸟类记录</span><strong>${escapeHtml(wetland.totalBirds ?? '')}</strong></div>${featuredCell}</div>${qualityProfile}${habitatBirdSectionMarkup(wetland, linkedCatalogBirds)}`
   detail.querySelectorAll('[data-habitat-bird]').forEach((button) => button.addEventListener('click', () => selectBirdFromHabitat(button.dataset.habitatBird, button.dataset.wetlandId)))
+  detail.querySelectorAll('[data-quality-year]').forEach((button) => button.addEventListener('click', () => setHabitatQualityYear(Number(button.dataset.qualityYear))))
+  detail.querySelector('[data-quality-focus]')?.addEventListener('click', () => {
+    const site = habitatQualitySiteFor(wetland.id)
+    if (!site) return
+    if (!state.habitatQualityActive || state.habitatQualitySiteId !== wetland.id) {
+      openHabitatQuality(wetland.id, { year: state.habitatQualityYear })
+      renderDetail(wetland)
+      renderMarkers()
+      return
+    }
+    focusHabitatQualityView(site)
+  })
+  detail.querySelector('[data-quality-closeup]')?.addEventListener('click', () => openHabitatCloseup(wetland, { animate: true }))
   renderSidebarChrome()
+  syncNavigationLabel()
 }
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]))
@@ -6889,6 +7403,7 @@ function selectBirdFromHabitat(id, wetlandId) {
 }
 function selectBird(id, { preserveHabitatReturn = false, history = true } = {}) {
   map.stop()
+  setCatalogFullscreen(false)
   birdCardAudio?.pause()
   if (!preserveHabitatReturn) state.habitatBirdReturnWetlandId = null
   state.selectedBird = id
@@ -6952,7 +7467,7 @@ function birdAudioMarkup(bird) {
     ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">打开官方来源</a>`
     : ''
   const metadata = [audio.title, audio.recordist, audio.location, audio.recordedDate].filter(Boolean).map(escapeHtml).join(' · ')
-  return `<section class="bird-audio-block" data-bird-audio-block><div class="bird-audio-heading"><span>物种声音</span><strong>${escapeHtml(audioStatusLabel(audio))}</strong></div><audio data-bird-audio controls preload="none" aria-label="播放${escapeHtml(bird.name)}声音"><source src="${escapeHtml(audio.localPath)}" type="${escapeHtml(audio.contentType || 'audio/mpeg')}" /></audio><p class="bird-audio-meta">${metadata || '代表性录音'}${sourceLink ? ` · ${sourceLink}` : ''}</p><p class="bird-audio-fallback" data-audio-fallback hidden>本地音频加载失败。${sourceLink}</p></section>`
+  return `<section class="bird-audio-block" data-bird-audio-block><div class="bird-audio-heading"><span>物种声音</span><strong>${escapeHtml(audioStatusLabel(audio))}</strong></div><div class="bird-audio-player" data-audio-player data-bird-name="${escapeHtml(bird.name)}"><audio data-bird-audio preload="metadata" aria-label="播放${escapeHtml(bird.name)}声音"><source src="${escapeHtml(audio.localPath)}" type="${escapeHtml(audio.contentType || 'audio/mpeg')}" /></audio><button class="bird-audio-toggle" type="button" data-audio-toggle aria-label="播放${escapeHtml(bird.name)}声音" aria-pressed="false"><svg class="audio-icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2 12.5 8 5 12.8Z" fill="currentColor"/></svg><svg class="audio-icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 3.5h2.5v9H4.6zm4.3 0h2.5v9H8.9z" fill="currentColor"/></svg></button><div class="bird-audio-track" data-audio-track role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span class="bird-audio-fill" data-audio-fill></span></div><span class="bird-audio-time"><b data-audio-current>0:00</b><i>/</i><b data-audio-duration>--:--</b></span></div><p class="bird-audio-meta">${metadata || '代表性录音'}${sourceLink ? ` · ${sourceLink}` : ''}</p><p class="bird-audio-fallback" data-audio-fallback hidden>本地音频加载失败。${sourceLink}</p></section>`
 }
 
 let birdCardAudio = null
@@ -6986,14 +7501,80 @@ const toggleBirdCardAudio = (birdId) => {
   birdCardAudio.play().catch(() => syncBirdCardAudioMarks())
   syncBirdCardAudioMarks()
 }
+function formatAudioTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
+  const total = Math.floor(seconds)
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`
+}
 function bindBirdAudioFallback(container) {
   container?.querySelectorAll('audio[data-bird-audio]').forEach((audio) => {
+    const block = audio.closest('[data-bird-audio-block]')
+    const player = block?.querySelector('[data-audio-player]')
+    const toggle = block?.querySelector('[data-audio-toggle]')
+    const track = block?.querySelector('[data-audio-track]')
+    const fill = block?.querySelector('[data-audio-fill]')
+    const current = block?.querySelector('[data-audio-current]')
+    const duration = block?.querySelector('[data-audio-duration]')
+    const fallback = block?.querySelector('[data-audio-fallback]')
+    if (!player || !toggle || !track || !fill) return
+    const sync = () => {
+      const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0
+      const ratio = total ? Math.min(1, Math.max(0, audio.currentTime / total)) : 0
+      fill.style.width = `${ratio * 100}%`
+      track.setAttribute('aria-valuenow', String(Math.round(ratio * 100)))
+      if (current) current.textContent = formatAudioTime(audio.currentTime)
+      if (duration) duration.textContent = total ? formatAudioTime(total) : '--:--'
+      const playing = !audio.paused && !audio.ended
+      player.classList.toggle('is-playing', playing)
+      player.classList.toggle('is-ready', Boolean(total))
+      toggle.setAttribute('aria-pressed', String(playing))
+      toggle.setAttribute('aria-label', playing ? '暂停声音' : `播放${player.dataset.birdName || '鸟类'}声音`)
+    }
+    const seekFromClientX = (clientX) => {
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return
+      const rect = track.getBoundingClientRect()
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width))
+      audio.currentTime = ratio * audio.duration
+      sync()
+    }
+    toggle.addEventListener('click', () => {
+      if (audio.paused || audio.ended) audio.play().catch(() => {})
+      else audio.pause()
+    })
+    track.addEventListener('click', (event) => seekFromClientX(event.clientX))
+    track.addEventListener('keydown', (event) => {
+      if (!Number.isFinite(audio.duration) || !audio.duration) return
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+      event.preventDefault()
+      const delta = event.key === 'ArrowRight' ? 5 : -5
+      audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + delta))
+      sync()
+    })
+    audio.addEventListener('loadedmetadata', sync)
+    audio.addEventListener('durationchange', sync)
+    audio.addEventListener('timeupdate', sync)
+    audio.addEventListener('play', sync)
+    audio.addEventListener('pause', sync)
+    audio.addEventListener('ended', sync)
     audio.addEventListener('error', () => {
-      audio.hidden = true
-      const fallback = audio.closest('[data-bird-audio-block]')?.querySelector('[data-audio-fallback]')
+      player.hidden = true
       if (fallback) fallback.hidden = false
     }, { once: true })
+    sync()
   })
+}
+function renderWetlandSearch() {
+  const list = document.querySelector('#wetland-search-list')
+  const input = document.querySelector('#wetland-search')
+  if (!list || !input) return
+  const query = input.value.trim().toLowerCase()
+  const matched = wetlands
+    .filter((wetland) => !query || `${wetland.name} ${wetland.province ?? ''} ${wetland.flowSegment ?? ''}`.toLowerCase().includes(query))
+    .slice(0, query ? 14 : 8)
+  list.innerHTML = matched.length
+    ? matched.map((wetland) => `<button type="button" class="wetland-search-item" data-wetland-id="${escapeHtml(wetland.id)}"><span><strong>${escapeHtml(wetland.name)}</strong><small>${escapeHtml(wetland.province ?? '')} · ${escapeHtml(wetland.flowSegment ?? '黄河流域')}</small></span><i aria-hidden="true">›</i></button>`).join('')
+    : '<p class="wetland-search-empty">未找到匹配湿地</p>'
+  list.querySelectorAll('[data-wetland-id]').forEach((button) => button.addEventListener('click', () => selectWetland(button.dataset.wetlandId)))
 }
 function renderBirdList() {
   const list = document.querySelector('#bird-list')
@@ -7002,7 +7583,7 @@ function renderBirdList() {
   const filtered = explorerBirds
     .filter(birdMatchesFilters)
     .sort((a, b) => (Number(b.tier === 'primary') - Number(a.tier === 'primary')) || ((a.primaryRank ?? 999) - (b.primaryRank ?? 999)) || (Number(b.occurrenceCount ?? birdWetlands(b).length) - Number(a.occurrenceCount ?? birdWetlands(a).length)) || a.name.localeCompare(b.name, 'zh-CN'))
-  if (summary) summary.textContent = `显示 ${filtered.length} 条 · 收录 ${catalogBirds.length + candidateBirds.length} 条 · 可映射 ${filtered.filter((bird) => birdWetlands(bird).length).length} 条`
+  if (summary) summary.textContent = `收录 ${explorerBirds.length} 条`
   list.innerHTML = filtered.map((bird) => {
     const isSelected = state.selectedBird === bird.id
     const protection = birdProtectionLabel(bird)
@@ -7044,7 +7625,7 @@ function renderBirdDetail(bird) {
   const detailTags = [bird.protection, bird.iucn, bird.residency]
     .filter((value) => value && !/(待核|待补|待确认|待复核)/.test(value))
     .map((value) => `<span>${escapeHtml(value)}</span>`).join('')
-  panel.innerHTML = `<div class="bird-detail-top"><span class="section-kicker">SELECTED BIRD</span></div><div class="bird-detail-hero ${hasSexVariants ? 'has-sex-toggle' : ''}">${detailHero}</div><div class="bird-detail-kicker">${escapeHtml(bird.group || '候鸟')}</div><h3>${escapeHtml(bird.name)}</h3><p class="bird-detail-latin">${escapeHtml(bird.latin)}</p>${detailTags ? `<div class="bird-detail-tags">${detailTags}</div>` : ''}<p class="bird-detail-intro">${escapeHtml(bird.introduction || bird.note || '')}</p>${birdAudioMarkup(bird)}<div class="bird-info-block"><div class="bird-info-heading"><span>黄河关联湿地</span><strong>${mapped.length ? String(mapped.length).padStart(2, '0') : '—'}</strong></div>${mapped.length ? `<div class="bird-wetland-chips">${mapped.map((wetland) => `<span>${escapeHtml(wetland.name)}</span>`).join('')}</div>` : ''}</div><div class="bird-info-block"><div class="bird-info-heading"><span>分布记录</span></div><p class="bird-detail-text">${escapeHtml(bird.distribution || bird.wetlandText || '')}</p></div>`
+  panel.innerHTML = `<div class="bird-detail-top"><span class="section-kicker">物种档案</span></div><div class="bird-detail-hero ${hasSexVariants ? 'has-sex-toggle' : ''}">${detailHero}</div><div class="bird-detail-kicker">${escapeHtml(bird.group || '候鸟')}</div><h3>${escapeHtml(bird.name)}</h3><p class="bird-detail-latin">${escapeHtml(bird.latin)}</p>${detailTags ? `<div class="bird-detail-tags">${detailTags}</div>` : ''}<p class="bird-detail-intro">${escapeHtml(bird.introduction || bird.note || '')}</p><button class="application-brief-trigger" type="button" data-application-brief-open="bird" data-application-brief-target="${escapeHtml(bird.id)}"><span>生成物种科普卡</span><small>物种科普卡</small></button>${birdAudioMarkup(bird)}<div class="bird-info-block"><div class="bird-info-heading"><span>黄河关联湿地</span><strong>${mapped.length ? String(mapped.length).padStart(2, '0') : '—'}</strong></div>${mapped.length ? `<div class="bird-wetland-chips">${mapped.map((wetland) => `<span>${escapeHtml(wetland.name)}</span>`).join('')}</div>` : ''}</div><div class="bird-info-block"><div class="bird-info-heading"><span>分布记录</span></div><p class="bird-detail-text">${escapeHtml(bird.distribution || bird.wetlandText || '')}</p></div>`
   bindBirdImageFallback(panel)
   bindBirdAudioFallback(panel)
   const sexStack = panel.querySelector('[data-sex-stack]')
@@ -7132,14 +7713,61 @@ function renderEnsembleSources() {
   }).join('')}</div></section>`).join('') + evidenceMarkup
   list.dataset.ready = 'true'
 }
+let ensembleDashboardSavedView = null
+const ensembleDashboardMapPadding = () => {
+  const mapRect = map.getContainer().getBoundingClientRect()
+  const sidebarRect = document.querySelector('.sidebar')?.getBoundingClientRect()
+  const timelineRect = document.querySelector('.timeline')?.getBoundingClientRect()
+  const left = sidebarRect ? Math.max(0, sidebarRect.right - mapRect.left) + 16 : 16
+  const bottom = timelineRect ? Math.max(0, mapRect.bottom - timelineRect.top) + 14 : 18
+  return {
+    paddingTopLeft: L.point(Math.round(left), 16),
+    paddingBottomRight: L.point(18, Math.round(bottom)),
+  }
+}
+const fitEnsembleDashboardBasin = ({ animate = true } = {}) => {
+  // The sidebar floats above the map, so the basin must be fitted into the
+  // visible strip on its right rather than into the full map container.
+  map.setMaxBounds(null)
+  map.setMinZoom(3)
+  const { paddingTopLeft, paddingBottomRight } = ensembleDashboardMapPadding()
+  // Leave breathing room around the basin so the whole Yellow River frame
+  // reads at a glance rather than pressing against the sidebar and timeline.
+  const dashboardBounds = basinBounds.pad(0.05)
+  const fitZoom = map.getBoundsZoom(dashboardBounds, false, paddingTopLeft.clone().add(paddingBottomRight))
+  if (!Number.isFinite(fitZoom)) return
+  const dashboardMinZoom = Math.min(studyMinZoom, Math.max(3, Math.floor((fitZoom - 0.01) * 4) / 4))
+  map.setMinZoom(dashboardMinZoom)
+  map.fitBounds(dashboardBounds, {
+    paddingTopLeft,
+    paddingBottomRight,
+    animate,
+    duration: animate ? 0.55 : 0,
+  })
+}
+const releaseEnsembleDashboardMapView = ({ restoreView = false } = {}) => {
+  const saved = ensembleDashboardSavedView
+  ensembleDashboardSavedView = null
+  map.setMinZoom(studyMinZoom)
+  map.setMaxBounds(studyBounds)
+  if (restoreView && saved) {
+    map.setView(saved.center, Math.max(studyMinZoom, saved.zoom), { animate: true, duration: 0.5 })
+  }
+}
 function setEnsembleDashboardExpanded(expanded) {
-  state.ensembleDashboardExpanded = Boolean(expanded)
+  const next = Boolean(expanded)
+  if (next && !state.ensembleDashboardExpanded) {
+    ensembleDashboardSavedView = { center: map.getCenter(), zoom: map.getZoom() }
+  }
+  state.ensembleDashboardExpanded = next
   document.querySelector('.shell')?.classList.toggle('ensemble-dashboard-open', state.ensembleDashboardExpanded)
   renderEnsemblePanel()
   const roster = document.querySelector('#ensemble-roster')
   if (roster) roster.scrollTop = 0
   window.requestAnimationFrame(() => {
     map.invalidateSize({ pan: false })
+    if (next) fitEnsembleDashboardBasin({ animate: true })
+    else releaseEnsembleDashboardMapView({ restoreView: true })
     renderMigrationEnsemble()
   })
 }
@@ -7162,14 +7790,22 @@ const ensembleRosterRowMarkup = ({ record, point }, expanded = false) => {
   const statusLabel = point?.phase ? migrationStateLabels[point.phase] : '流域外'
   const subLabel = point?.stayType ? migrationStayTypeLabels[point.stayType] : ''
   const location = point?.presence === 'inside' ? point.locationName : `流域外${point?.outsideRegion ? ` · ${point.outsideRegion}` : ''}`
-  const route = expanded ? ensembleRosterRoute(record) : null
-  const secondary = expanded
-    ? `<small class="ensemble-roster-route"><span title="${escapeHtml(route.originFull)}"><em>来源</em><b>${escapeHtml(route.origin)}</b></span><i aria-hidden="true"></i><span title="${escapeHtml(route.destinationFull)}"><em>去往</em><b>${escapeHtml(route.destination)}</b></span></small>`
-    : `<small>${escapeHtml(location)}</small>`
-  return `<button type="button" class="ensemble-bird-row phase-${phase} state-${point?.stayType || phase} ${expanded ? 'is-dashboard-row' : ''} ${point?.presence === 'outside' ? 'is-outside' : ''} ${state.ensembleFocusBirdId === record.birdId ? 'active' : ''}" data-ensemble-bird="${escapeHtml(record.birdId)}">${imagePath ? `<img src="${escapeHtml(imagePath)}" alt="" />` : '<span class="ensemble-bird-dot"></span>'}<span><strong>${escapeHtml(record.name)}</strong>${secondary}</span><em class="ensemble-state-badge phase-${phase} state-${point?.stayType || phase}"><b>${escapeHtml(statusLabel)}</b>${subLabel ? `<small>${escapeHtml(subLabel)}</small>` : ''}</em></button>`
+  const active = state.ensembleFocusBirdId === record.birdId
+  const rowClasses = `ensemble-bird-row phase-${phase} state-${point?.stayType || phase} ${expanded ? 'is-dashboard-row' : ''} ${point?.presence === 'outside' ? 'is-outside' : ''} ${active ? 'active' : ''}`
+  const imageMarkup = imagePath ? `<img src="${escapeHtml(imagePath)}" alt="" />` : '<span class="ensemble-bird-dot"></span>'
+  if (expanded) {
+    const badgeLabel = point?.presence === 'inside' ? (subLabel || statusLabel) : '流域外'
+    const place = point?.presence === 'inside' ? location : point?.outsideRegion || location
+    const route = ensembleRosterRoute(record)
+    const tooltip = [record.name, badgeLabel, place, `来源 ${route.originFull}`, `去往 ${route.destinationFull}`].filter(Boolean).join(' · ')
+    return `<button type="button" class="${rowClasses}" data-ensemble-bird="${escapeHtml(record.birdId)}" title="${escapeHtml(tooltip)}">${imageMarkup}<span class="dashboard-bird-copy"><strong>${escapeHtml(record.name)}</strong><small>${escapeHtml(place || '流域外')}</small></span><em class="ensemble-state-badge phase-${phase} state-${point?.stayType || phase}"><b>${escapeHtml(badgeLabel)}</b></em></button>`
+  }
+  return `<button type="button" class="${rowClasses}" data-ensemble-bird="${escapeHtml(record.birdId)}">${imageMarkup}<span><strong>${escapeHtml(record.name)}</strong><small>${escapeHtml(location)}</small></span><em class="ensemble-state-badge phase-${phase} state-${point?.stayType || phase}"><b>${escapeHtml(statusLabel)}</b>${subLabel ? `<small>${escapeHtml(subLabel)}</small>` : ''}</em></button>`
 }
 function renderEnsemblePanel() {
-  const rows = migratoryBirds.map((record) => ({ record, point: migrationTermRecord(record) }))
+  // 总台要回答“流域内现在有哪些鸟”，因此展开时纳入全年留居鸟；
+  // 折叠态仍聚焦迁徙鸟，避免与迁徙叙事、路线统计混在一起。
+  const rows = (state.ensembleDashboardExpanded ? migrationBirds : migratoryBirds).map((record) => ({ record, point: migrationTermRecord(record) }))
   const active = rows.filter(({ point }) => point?.presence === 'inside')
   const moving = rows.filter(({ point }) => ['arrival', 'departure'].includes(point?.phase))
   const counts = {
@@ -7177,6 +7813,7 @@ function renderEnsemblePanel() {
     stopover: active.filter(({ point }) => point.phase === 'stay' && point.stayType === 'stopover').length,
     breeding: active.filter(({ point }) => point.phase === 'stay' && point.stayType === 'breeding').length,
     wintering: active.filter(({ point }) => point.phase === 'stay' && point.stayType === 'wintering').length,
+    resident: active.filter(({ point }) => point.phase === 'stay' && point.stayType === 'resident').length,
     departure: active.filter(({ point }) => point.phase === 'departure').length,
   }
   document.querySelector('.shell')?.classList.toggle('ensemble-dashboard-open', state.ensembleDashboardExpanded)
@@ -7184,9 +7821,19 @@ function renderEnsemblePanel() {
   const dashboardTerm = document.querySelector('#ensemble-dashboard-term')
   if (dashboardTerm) dashboardTerm.textContent = terms[state.termIndex]
   const dashboardSummary = document.querySelector('#ensemble-dashboard-summary')
-  if (dashboardSummary) dashboardSummary.textContent = `${moving.length} 种处于到达/离开阶段 · ${active.length} 种在流域内 · 每波最多 ${ENSEMBLE_FLIGHT_BATCH_SIZE} 只`
+  if (dashboardSummary) {
+    const statusSummary = [
+      counts.arrival ? `到达 ${counts.arrival}` : '',
+      counts.stopover ? `停歇 ${counts.stopover}` : '',
+      counts.breeding ? `繁殖 ${counts.breeding}` : '',
+      counts.wintering ? `越冬 ${counts.wintering}` : '',
+      counts.resident ? `留居 ${counts.resident}` : '',
+      counts.departure ? `离开 ${counts.departure}` : '',
+    ].filter(Boolean).join(' · ')
+    dashboardSummary.textContent = `流域内 ${active.length} 种全部列出${statusSummary ? ` · ${statusSummary}` : ''} · 流域外 ${rows.length - active.length} 种`
+  }
   const phaseCounts = document.querySelector('#ensemble-phase-counts')
-  if (phaseCounts) phaseCounts.innerHTML = `<div class="phase-arrival"><span>到达</span><strong>${String(counts.arrival).padStart(2, '0')}</strong></div><div class="phase-stopover"><span>停歇</span><strong>${String(counts.stopover).padStart(2, '0')}</strong></div><div class="phase-breeding"><span>繁殖/留居</span><strong>${String(counts.breeding).padStart(2, '0')}</strong></div><div class="phase-wintering"><span>越冬</span><strong>${String(counts.wintering).padStart(2, '0')}</strong></div><div class="phase-departure"><span>离开</span><strong>${String(counts.departure).padStart(2, '0')}</strong></div>`
+  if (phaseCounts) phaseCounts.innerHTML = `<div class="phase-arrival"><span>到达</span><strong>${String(counts.arrival).padStart(2, '0')}</strong></div><div class="phase-stopover"><span>停歇</span><strong>${String(counts.stopover).padStart(2, '0')}</strong></div><div class="phase-breeding"><span>繁殖/留居</span><strong>${String(counts.breeding + counts.resident).padStart(2, '0')}</strong></div><div class="phase-wintering"><span>越冬</span><strong>${String(counts.wintering).padStart(2, '0')}</strong></div><div class="phase-departure"><span>离开</span><strong>${String(counts.departure).padStart(2, '0')}</strong></div>`
   const currentLabel = document.querySelector('#ensemble-current-label')
   if (currentLabel) currentLabel.textContent = active.length ? `${active.length} 种在流域内` : '暂无地图内记录'
   document.querySelector('#ensemble-term-title')?.replaceChildren(document.createTextNode(terms[state.termIndex]))
@@ -7195,14 +7842,37 @@ function renderEnsemblePanel() {
   const filtered = state.ensembleDashboardExpanded ? rows : rows.filter(({ point }) => filter === 'inside' ? point?.presence === 'inside' : filter === 'moving' ? ['arrival', 'departure'].includes(point?.phase) : filter === 'staying' ? point?.phase === 'stay' : true)
   const phaseOrder = { arrival: 0, departure: 1, stay: 2, absent: 3 }
   if (roster) {
+    const previousScrollTop = roster.scrollTop
     if (state.ensembleDashboardExpanded) {
+      const insideRows = filtered.filter(({ point }) => point?.presence === 'inside')
+      const outsideRows = filtered.filter(({ point }) => point?.presence !== 'inside')
+      const stayRows = (stayType) => insideRows.filter(({ point }) => point?.phase === 'stay' && point?.stayType === stayType)
+      const dashboardGroupColors = { arrival: '#b08a4e', stopover: '#4b8583', breeding: '#9b7650', wintering: '#607fa1', resident: '#6c8d76', departure: '#c76f55' }
       const dashboardGroups = [
-        { key: 'moving', label: '本节气到达 / 离开', note: `航迹分波次播放，每波最多 ${ENSEMBLE_FLIGHT_BATCH_SIZE} 只`, rows: filtered.filter(({ point }) => ['arrival', 'departure'].includes(point?.phase)) },
-        { key: 'staying', label: '流域内停留', note: '停歇、繁殖或越冬', rows: filtered.filter(({ point }) => point?.presence === 'inside' && point?.phase === 'stay') },
-        { key: 'outside', label: '流域外关联', note: '当前节气不在黄河流域内', rows: filtered.filter(({ point }) => point?.presence !== 'inside') },
+        { key: 'arrival', label: '到达', note: '正在进入流域', rows: insideRows.filter(({ point }) => point?.phase === 'arrival') },
+        { key: 'stopover', label: '停歇', note: '过境补给', rows: stayRows('stopover') },
+        { key: 'breeding', label: '繁殖', note: '流域内繁殖 / 育雏', rows: stayRows('breeding') },
+        { key: 'wintering', label: '越冬', note: '在流域内越冬', rows: stayRows('wintering') },
+        { key: 'resident', label: '留居', note: '全年可见', rows: stayRows('resident') },
+        { key: 'departure', label: '离开', note: '正在迁出流域', rows: insideRows.filter(({ point }) => point?.phase === 'departure') },
       ].filter((group) => group.rows.length)
-      roster.innerHTML = dashboardGroups.map((group) => `<section class="ensemble-role-group dashboard-group dashboard-${group.key}"><div class="ensemble-role-heading"><span><strong>${group.label}</strong><small>${group.rows.length} 种</small></span><em>${group.note}</em></div><div class="ensemble-role-list">${group.rows.sort((a, b) => Number(b.record.birdId === state.ensembleFocusBirdId) - Number(a.record.birdId === state.ensembleFocusBirdId) || phaseOrder[a.point?.phase || 'absent'] - phaseOrder[b.point?.phase || 'absent'] || a.record.name.localeCompare(b.record.name, 'zh-CN')).map((row) => ensembleRosterRowMarkup(row, true)).join('')}</div></section>`).join('')
+      const sortDashboardRows = (groupRows) => groupRows.sort((a, b) => Number(b.record.birdId === state.ensembleFocusBirdId) - Number(a.record.birdId === state.ensembleFocusBirdId) || phaseOrder[a.point?.phase || 'absent'] - phaseOrder[b.point?.phase || 'absent'] || a.record.name.localeCompare(b.record.name, 'zh-CN'))
+      const insideMarkup = dashboardGroups.map((group) => `<section class="ensemble-role-group dashboard-group dashboard-${group.key}"><div class="ensemble-role-heading"><span><i style="--role-color:${dashboardGroupColors[group.key]}"></i><strong>${group.label}</strong><small>${group.rows.length} 种</small></span><em>${group.note}</em></div><div class="ensemble-role-list">${sortDashboardRows(group.rows).map((row) => ensembleRosterRowMarkup(row, true)).join('')}</div></section>`).join('')
+      const outsideMarkup = outsideRows.length
+        ? `<details class="dashboard-outside-group"><summary><span><strong>流域外关联</strong><small>${outsideRows.length} 种</small></span><em>当前节气不在黄河流域内</em></summary><div class="ensemble-role-list dashboard-outside-list">${sortDashboardRows(outsideRows).map((row) => ensembleRosterRowMarkup(row, true)).join('')}</div></details>`
+        : ''
+      const denseDashboard = insideRows.length > 32 || (window.innerHeight <= 820 && insideRows.length > 28)
+      roster.classList.toggle('dashboard-dense', denseDashboard)
+      // 1366×768 等短屏遇到 40 种以上一起在流域内时，改用四列“索引式”鸟卡，
+      // 保留鸟名与状态、隐藏次要落点文字（落点仍可在 title 中查看），确保全部首屏可见。
+      roster.classList.toggle('dashboard-index', window.innerHeight <= 820 && insideRows.length >= 40)
+      roster.setAttribute('aria-label', `流域内 ${insideRows.length} 种鸟类，按迁徙状态分组`)
+      roster.innerHTML = insideRows.length
+        ? `${insideMarkup}${outsideMarkup}`
+        : outsideMarkup || '<p class="ensemble-empty">当前节气没有匹配的鸟种。</p>'
     } else {
+      roster.classList.remove('dashboard-dense', 'dashboard-index')
+      roster.removeAttribute('aria-label')
       const roleGroups = ensembleRoleOrder.map((role) => {
         const groupRows = filtered.filter(({ record }) => migrationRoleFor(record) === role).sort((a, b) => phaseOrder[a.point?.phase || 'absent'] - phaseOrder[b.point?.phase || 'absent'] || a.record.name.localeCompare(b.record.name, 'zh-CN'))
         return { role, rows: groupRows }
@@ -7215,6 +7885,7 @@ function renderEnsemblePanel() {
           }).join('')
         : '<p class="ensemble-empty">当前筛选没有匹配的鸟种。</p>'
     }
+    if (state.ensembleDashboardExpanded && previousScrollTop > 0) roster.scrollTop = previousScrollTop
     roster.querySelectorAll('[data-ensemble-bird]').forEach((button) => button.addEventListener('click', () => selectEnsembleBird(button.dataset.ensembleBird)))
   }
   const focus = document.querySelector('#ensemble-focus')
@@ -7222,12 +7893,12 @@ function renderEnsemblePanel() {
   const point = record ? migrationTermRecord(record) : null
   if (focus) {
     focus.classList.toggle('visible', Boolean(record))
-    focus.innerHTML = record ? `<div class="ensemble-focus-heading"><span>${escapeHtml(record.birdId)}</span><button type="button" id="clear-ensemble-focus" aria-label="关闭鸟种迁徙档案"><i aria-hidden="true"></i></button></div><strong>${escapeHtml(record.name)} · ${escapeHtml(point?.phase ? migrationStateLabels[point.phase] : '流域外')}${point?.stayType ? ` · ${escapeHtml(migrationStayTypeLabels[point.stayType])}` : ''}</strong><p>${escapeHtml(point?.locationName || point?.outsideRegion || record.routeSummary)}</p><dl><div><dt>繁殖地</dt><dd>${escapeHtml(record.breedingArea)}</dd></div><div><dt>越冬地</dt><dd>${escapeHtml(record.winteringArea)}</dd></div><div><dt>时间窗口</dt><dd>${escapeHtml(record.annualWindow)}</dd></div></dl><small>${escapeHtml(omitEditorialReviewNotes(record.sourceText || point?.note, '来源未收录'))}</small>` : ''
+    focus.innerHTML = record ? `<div class="ensemble-focus-heading"><span>${escapeHtml(record.birdId)}</span><button type="button" id="clear-ensemble-focus" aria-label="关闭鸟种迁徙档案"><i aria-hidden="true"></i></button></div><strong>${escapeHtml(record.name)} · ${escapeHtml(point?.phase ? migrationStateLabels[point.phase] : '流域外')}${point?.stayType ? ` · ${escapeHtml(migrationStayTypeLabels[point.stayType])}` : ''}</strong><p>${escapeHtml(point?.locationName || point?.outsideRegion || record.routeSummary)}</p><dl><div><dt>繁殖地</dt><dd>${escapeHtml(record.breedingArea)}</dd></div><div><dt>越冬地</dt><dd>${escapeHtml(record.winteringArea)}</dd></div><div><dt>时间窗口</dt><dd>${escapeHtml(record.annualWindow)}</dd></div></dl>${ensembleRouteSummaryMarkup(record)}<small>${escapeHtml(omitEditorialReviewNotes(record.sourceText || point?.note, '来源未收录'))}</small>` : ''
     focus.querySelector('#clear-ensemble-focus')?.addEventListener('click', () => selectEnsembleBird(null))
   }
   document.querySelectorAll('[data-ensemble-filter]').forEach((button) => {
     button.classList.toggle('active', button.dataset.ensembleFilter === filter)
-    button.onclick = () => { state.ensembleFilter = button.dataset.ensembleFilter; renderEnsemblePanel() }
+    button.onclick = () => { state.ensembleFilter = button.dataset.ensembleFilter; renderEnsemblePanel(); renderMigrationEnsemble() }
   })
   const openDashboard = document.querySelector('#open-ensemble-dashboard')
   const closeDashboard = document.querySelector('#close-ensemble-dashboard')
@@ -7303,6 +7974,7 @@ function selectEnsembleBird(id) {
   state.ensembleFocusBirdId = id && state.ensembleFocusBirdId !== id ? id : null
   renderEnsemblePanel()
   renderMarkers()
+  if (state.view === 'solar' && state.migrationMode === 'group') renderMigrationEnsemble()
   if (state.ensembleScoreOpen) renderEnsembleScore()
   const record = state.ensembleFocusBirdId ? migrationBirdById.get(state.ensembleFocusBirdId) : null
   const point = record ? migrationTermRecord(record) : null
@@ -7783,7 +8455,7 @@ function renderExperiencePanel() {
   state.experienceBirdDataStatus = hasJourney ? 'available' : 'pending'
   if (!hasJourney || !hasRoute) {
     stageNav.innerHTML = '<div class="experience-route-heading"><span>年度旅程</span></div><div class="experience-route-tabs"><button type="button" class="experience-route-tab active"><strong>四分区</strong><small>繁殖 · 停歇 · 迁徙 · 越冬</small></button><button type="button" class="experience-route-tab"><strong>24 节气</strong><small>年度时间轴</small></button></div>'
-    stageCard.innerHTML = `<div class="experience-empty-state"><span>INDIVIDUAL STORY</span><strong>${escapeHtml(bird?.name || '候鸟')} · 年度迁徙故事</strong><p>当前物种暂无独立代表性路线，仅展示物种入口。</p></div>`
+    stageCard.innerHTML = `<div class="experience-empty-state"><span>单一物种</span><strong>${escapeHtml(bird?.name || '候鸟')} · 年度迁徙故事</strong><p>当前物种暂无独立代表性路线，仅展示物种入口。</p></div>`
     overviewMap.innerHTML = '<div class="experience-map-placeholder"><span>迁徙舞台</span><strong>暂无独立路线</strong><small>当前不生成推测位置。</small></div>'
   } else {
     if (!eastAsiaOverviewData) loadEastAsiaContext()
@@ -7791,7 +8463,7 @@ function renderExperiencePanel() {
     const sample = journeySample(route)
     const routeName = route?.properties?.name || state.experienceRouteId
     const record = journeyTermData()
-    stageNav.innerHTML = `<div class="experience-route-heading"><span>24 节气年度旅程</span><button id="exit-journey" type="button">退出旅程</button></div><div class="journey-route-summary"><small>REPRESENTATIVE ANNUAL JOURNEY</small><strong>${escapeHtml(routeName)}</strong><p>${escapeHtml(profile.routeSummary)}</p></div>`
+    stageNav.innerHTML = `<div class="experience-route-heading"><span>24 节气年度旅程</span><button id="exit-journey" type="button">退出旅程</button></div><div class="journey-route-summary"><small>代表性年度迁徙</small><strong>${escapeHtml(routeName)}</strong><p>${escapeHtml(profile.routeSummary)}</p></div>`
     stageNav.querySelector('#exit-journey')?.addEventListener('click', () => { cancelEnsemblePlayback(); state.migrationMode = 'group'; state.termIndex = 0; state.migrationFrame = frameForTerm(0); ensembleSceneKey = null; state.migrationModeChooserOpen = false; exitJourneyMode(); renderMigrationPanel(); renderMarkers(); updatePanel(); writeNavigationState() })
     stageCard.innerHTML = `<div class="stage-card-top"><span class="stage-card-kicker" id="journey-phase-inline">${escapeHtml(record?.term || terms[state.termIndex])} · ${escapeHtml(displayStage.season)}</span><span class="stage-card-index">${escapeHtml(termDate(state.termIndex).lunar)}</span></div><h3 id="journey-location-inline">${escapeHtml(record?.location || '位置待加载')}</h3><p class="stage-voice">“${escapeHtml(displayStage.voice)}”</p><div class="stage-facts"><span><small>此刻任务</small><strong>${escapeHtml(displayStage.task)}</strong></span><span><small>位置依据</small><strong>${escapeHtml(record?.basis || '季节窗口转换')}</strong></span></div><div class="stage-risk-line"><span>代表性风险提示</span><strong>${escapeHtml(displayStage.threat)}</strong></div>`
     const overviewRenderKey = `${state.experienceBirdId}:${state.experienceRouteId}:atlas-v4`
@@ -7819,7 +8491,7 @@ function renderExperiencePanel() {
   const siteConfig = config?.sites?.[state.experienceWetlandId]
   if (metrics) {
     metrics.innerHTML = hasJourney
-      ? `<div class="journey-risk-summary"><span>REPRESENTATIVE RISK · ${escapeHtml(terms[state.termIndex])}</span><strong>${escapeHtml(stage.threat)}</strong><p>${escapeHtml(stage.evidence)}</p></div>`
+      ? `<div class="journey-risk-summary"><span>代表性压力 · ${escapeHtml(terms[state.termIndex])}</span><strong>${escapeHtml(stage.threat)}</strong><p>${escapeHtml(stage.evidence)}</p></div>`
       : '<div class="journey-risk-summary"><span>生境提示</span><strong>暂无独立资料</strong><p>当前不展示推测性路线或生境指标。</p></div>'
   }
   const scenarioButton = document.querySelector('#scenario-toggle')
@@ -7870,7 +8542,7 @@ function renderMigrationRiskPanel() {
   const proxyCount = records.filter((record) => ['regional-proxy', 'flyway-proxy'].includes(record.evidenceLevel)).length
   const quantifiedCount = records.filter((record) => record.value !== null && record.value !== undefined).length
   const kicker = document.querySelector('#migration-risk-kicker')
-  if (kicker) kicker.textContent = `PRESSURE DOSSIER · ${species.label}`
+  if (kicker) kicker.textContent = `迁徙压力资料 · ${species.label}`
   const description = dossier.querySelector('.migration-risk-heading p')
   if (description) description.textContent = `${species.label} · ${species.latin} 的迁徙风险档案。`
   const signals = document.querySelector('#migration-risk-signals')
@@ -7943,12 +8615,15 @@ function selectExperienceSite(id) {
 function updatePanel({ deferMigrationExperience = false } = {}) {
   const title = document.querySelector('#panel-title')
   const copy = document.querySelector('#panel-copy')
-  if (state.view === 'home') { title.textContent = '黄河流域候鸟生息图景'; copy.textContent = '汇集流域地形、水系、湿地、候鸟与迁徙研究资料。' }
-  if (state.view === 'wetland') { title.textContent = '栖息地视角'; copy.textContent = '沿黄湿地与候鸟关联节点。' }
-  if (state.view === 'bird') { const bird = birdsById.get(state.selectedBird); title.textContent = bird ? bird.name : '候鸟图鉴'; copy.textContent = bird ? '物种资料与地图关联。' : '搜索物种，查看其已记录的黄河流域关联湿地。' }
+  if (state.view === 'home') { title.textContent = '黄河流域候鸟生境与迁徙'; copy.textContent = '汇集流域地形、湿地节点、候鸟物种与迁徙知识资料。' }
+  if (state.view === 'wetland') { title.textContent = '生境视角'; copy.textContent = '沿黄湿地与候鸟关联节点。' }
+  if (state.view === 'bird') { const bird = birdsById.get(state.selectedBird); title.textContent = bird ? bird.name : '候鸟图鉴'; copy.textContent = bird ? '物种知识与地图关联。' : '搜索物种，查看其已记录的黄河流域关联湿地。' }
   if (state.view === 'solar') { const profile = journeyProfile(); title.textContent = state.migrationMode === 'individual' ? `${profile?.name || getExperienceBird()?.name || '候鸟'} · 迁徙旅程` : '迁徙群像'; copy.textContent = state.migrationMode === 'individual' ? '路线、节气位置与生境提示。' : '候鸟一般性迁徙路线。' }
+  document.querySelector('#application-entry-panel')?.classList.toggle('hidden', state.view !== 'home')
   document.querySelector('#map-source-panel').classList.toggle('hidden', state.view !== 'home')
-  document.querySelector('#overview-panel').classList.toggle('hidden', state.view !== 'wetland')
+  const wetlandPanel = document.querySelector('#wetland-panel')
+  wetlandPanel?.classList.toggle('hidden', state.view !== 'wetland' || Boolean(state.selectedWetland))
+  if (state.view === 'wetland' && !state.selectedWetland) renderWetlandSearch()
   document.querySelector('#bird-panel').classList.toggle('hidden', state.view !== 'bird' || Boolean(state.selectedBird))
   document.querySelector('#bird-detail-panel').classList.toggle('hidden', state.view !== 'bird' || !state.selectedBird)
   document.querySelector('#timeline')?.classList.toggle('hidden', state.view !== 'solar')
@@ -7966,13 +8641,16 @@ function switchView(view, { history = true } = {}) {
     exitJourneyMode()
     state.ensembleFocusBirdId = null
     state.ensembleContext = null
+    const dashboardWasOpen = state.ensembleDashboardExpanded
     state.ensembleDashboardExpanded = false
     state.ensembleMotionPaused = false
     syncEnsemblePausedAnimations(false)
     document.querySelector('.shell')?.classList.remove('ensemble-dashboard-open', 'ensemble-observation-paused')
+    if (dashboardWasOpen) releaseEnsembleDashboardMapView()
   }
   state.view = view
   state.migrationModeChooserOpen = false
+  setHomeSidebarCollapsed(false)
   const homeMode = view === 'home'
   state.viewsCollapsed = !homeMode
   setViewsCollapsed(!homeMode)
@@ -8009,6 +8687,24 @@ function setViewsCollapsed(collapsed) {
   sidebar?.classList.toggle('is-home', state.view === 'home')
 }
 
+function setHomeSidebarCollapsed(collapsed, { moveFocus = false } = {}) {
+  const next = Boolean(collapsed) && state.view === 'home' && window.innerWidth >= 901
+  state.homeSidebarCollapsed = next
+  const shell = document.querySelector('.shell')
+  const sidebar = document.querySelector('#sidebar')
+  const collapseButton = document.querySelector('#sidebar-collapse')
+  const expandButton = document.querySelector('#sidebar-expand')
+  shell?.classList.toggle('home-sidebar-collapsed', next)
+  if (sidebar) {
+    sidebar.toggleAttribute('inert', next)
+    if (next) sidebar.setAttribute('aria-hidden', 'true')
+    else sidebar.removeAttribute('aria-hidden')
+  }
+  collapseButton?.setAttribute('aria-expanded', String(!next))
+  expandButton?.setAttribute('aria-expanded', String(!next))
+  if (moveFocus) (next ? expandButton : collapseButton)?.focus({ preventScroll: true })
+}
+
 wetlands.forEach((wetland) => {
   const marker = L.marker(wetlandLatLng(wetland), { icon: markerIcon(wetland), keyboard: false, title: wetland.name })
   marker.on('click', () => selectWetland(wetland.id))
@@ -8024,6 +8720,17 @@ if (window.innerWidth >= 901) {
   else window.setTimeout(preloadJourneyResources, 320)
 }
 document.querySelectorAll('.view-button').forEach((button) => button.addEventListener('click', () => switchView(button.dataset.view)))
+document.querySelector('#sidebar-collapse')?.addEventListener('click', () => setHomeSidebarCollapsed(true, { moveFocus: true }))
+document.querySelector('#sidebar-expand')?.addEventListener('click', () => setHomeSidebarCollapsed(false, { moveFocus: true }))
+window.addEventListener('resize', () => {
+  if (state.homeSidebarCollapsed && window.innerWidth < 901) setHomeSidebarCollapsed(false)
+  if (!state.ensembleDashboardExpanded) return
+  window.requestAnimationFrame(() => {
+    map.invalidateSize({ pan: false })
+    fitEnsembleDashboardBasin({ animate: false })
+    renderMigrationEnsemble()
+  })
+})
 document.querySelector('.view-button[data-view="solar"]')?.addEventListener('pointerenter', preloadJourneyResources, { once: true })
 document.querySelector('.view-button[data-view="solar"]')?.addEventListener('focus', preloadJourneyResources, { once: true })
 document.querySelector('#open-habitat-guide')?.addEventListener('click', (event) => {
@@ -8054,10 +8761,12 @@ document.querySelectorAll('.migration-mode-tab[data-migration-mode]').forEach((b
   }
   state.ensembleFocusBirdId = null
   state.ensembleContext = null
+  const dashboardWasOpen = state.ensembleDashboardExpanded
   state.ensembleDashboardExpanded = false
   state.ensembleMotionPaused = false
   syncEnsemblePausedAnimations(false)
   document.querySelector('.shell')?.classList.remove('ensemble-dashboard-open', 'ensemble-observation-paused')
+  if (dashboardWasOpen) releaseEnsembleDashboardMapView()
   state.migrationMode = button.dataset.migrationMode
   state.migrationModeChooserOpen = false
   setLegendCollapsed(true)
@@ -8130,8 +8839,29 @@ document.querySelector('#scenario-toggle').addEventListener('click', () => {
 })
 document.querySelector('#expand-views').addEventListener('click', () => {
   state.migrationModeChooserOpen = false
+  if (state.selectedWetland) {
+    returnToHabitatOverview()
+    return
+  }
   navigateSidebarBack({ revealViewChooser: true })
 })
+function setCatalogFullscreen(active) {
+  const shell = document.querySelector('.shell')
+  const button = document.querySelector('#toggle-catalog-fullscreen')
+  if (!shell || !button) return
+  shell.classList.toggle('catalog-fullscreen', Boolean(active))
+  button.setAttribute('aria-pressed', String(Boolean(active)))
+  const label = button.querySelector('b')
+  if (label) label.textContent = active ? '退出全屏' : '全屏查看'
+}
+document.querySelector('#toggle-catalog-fullscreen')?.addEventListener('click', () => {
+  const shell = document.querySelector('.shell')
+  setCatalogFullscreen(!shell?.classList.contains('catalog-fullscreen'))
+})
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') setCatalogFullscreen(false)
+})
+document.querySelector('#wetland-search')?.addEventListener('input', renderWetlandSearch)
 document.querySelector('#sidebar-breadcrumb-back')?.addEventListener('click', navigateSidebarBack)
 document.querySelector('#bird-search').addEventListener('input', (event) => { state.birdSearch = event.target.value; renderBirdList() })
 document.querySelector('#bird-group-filter').addEventListener('change', (event) => { state.birdGroup = event.target.value; renderBirdList() })
@@ -8451,6 +9181,8 @@ const setLegendCollapsed = (collapsed) => {
   const toggle = document.querySelector('#toggle-legend')
   legend.classList.toggle('is-collapsed', collapsed)
   toggle.setAttribute('aria-expanded', String(!collapsed))
+  toggle.setAttribute('aria-label', collapsed ? '展开图例' : '收起图例')
+  toggle.setAttribute('title', collapsed ? '展开图例' : '收起图例')
   toggle.querySelector('.legend-toggle-mark').textContent = collapsed ? '+' : '−'
   // Legend bounds are an obstacle for wetland buttons, but changing the
   // legend does not require rebuilding every river and lake text label.
@@ -8531,5 +9263,23 @@ Promise.all([welcomeTerrainReady, welcomeBasinReady, welcomeRiverReady, welcomeG
   .then(() => new Promise((resolve) => map.whenReady(() => window.requestAnimationFrame(() => window.requestAnimationFrame(resolve)))))
   .then(resolveWelcomeMap, rejectWelcomeMap)
 
-window.__mapApp = { map, state, wetlands, birds: specimenBirds, catalogBirds, primaryBirds, candidateBirds, explorerBirds, habitatBirdRoles: habitatBirdRoleRecords, migrationBirds, terms, developerMode, closeHabitatCloseup, zoneDrawing: zoneDrawingEnabled ? { draft: zoneDrawingDraft, exportGeoJSON: downloadZoneDrawingGeoJSON, getGeoJSON: zoneDrawingGeoJSON, leave: leaveDeveloperMode } : null }
+const applicationBriefs = createApplicationBriefController({
+  navigateToWetland: (id) => {
+    if (state.view === 'wetland' && state.selectedWetland === id) return
+    switchView('wetland', { history: false })
+    selectWetland(id)
+  },
+  navigateToBird: (id) => {
+    if (state.view === 'bird' && state.selectedBird === id) return
+    switchView('bird', { history: false })
+    selectBird(id)
+  },
+  getCurrentTerm: () => ({ name: terms[state.termIndex], ...termDate(state.termIndex), index: state.termIndex }),
+})
+
+window.__mapApp = { map, state, wetlands, birds: specimenBirds, catalogBirds, primaryBirds, candidateBirds, explorerBirds, habitatBirdRoles: habitatBirdRoleRecords, migrationBirds, terms, developerMode, closeHabitatCloseup, applicationBriefs, zoneDrawing: zoneDrawingEnabled ? { draft: zoneDrawingDraft, exportGeoJSON: downloadZoneDrawingGeoJSON, getGeoJSON: zoneDrawingGeoJSON, leave: leaveDeveloperMode } : null }
+
+
+
+
 

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { stubRemoteFonts } from './support/offline-fonts.js'
 
 test.use({
   launchOptions: {
@@ -7,6 +8,7 @@ test.use({
 })
 
 test.setTimeout(90000)
+test.beforeEach(async ({ page }) => { await stubRemoteFonts(page) })
 
 const enterMap = async (page) => {
   const welcome = page.locator('#welcome-overlay')
@@ -14,7 +16,10 @@ const enterMap = async (page) => {
   await welcome.waitFor({ state: 'visible', timeout: 3000 }).catch(() => {})
   if (await welcome.isVisible().catch(() => false)) {
     await page.locator('#welcome-enter').click({ force: true })
-    await expect(welcome).toBeHidden()
+    // During the opening sequence the entry button first holds the cover.
+    // Escape releases it immediately, avoiding a test-only race with the film.
+    if (await welcome.isVisible().catch(() => false)) await page.keyboard.press('Escape')
+    await expect(welcome).toBeHidden({ timeout: 10000 })
   }
 }
 
@@ -110,12 +115,19 @@ for (const viewport of [
     await enterMap(page)
     await enterHabitatView(page)
 
-    await page.locator('.wetland-w16 .wetland-button').click()
+    const openWetland = async (id) => {
+      const button = page.locator(`.wetland-${id} .wetland-button`)
+      await button.focus()
+      await page.keyboard.press('Enter')
+    }
+    await openWetland('w16')
     const detail = page.locator('#detail-panel')
     await expect(detail).toBeVisible()
-    await expect(page.locator('#amap-habitat-map')).toHaveAttribute('data-closeup-wetland-id', 'w16', { timeout: 10000 })
+    await expect.poll(() => page.evaluate(() => window.__mapApp.state.habitatQualitySiteId)).toBe('w16')
     const transitionBirds = page.locator('#habitat-bird-transition .habitat-transition-bird')
     await expect.poll(() => transitionBirds.count()).toBeGreaterThan(0)
+    const qualityCloseup = detail.locator('[data-quality-closeup]')
+    await expect(qualityCloseup).toBeVisible()
     expect(await transitionBirds.count()).toBeLessThanOrEqual(5)
     await expect.poll(
       () => transitionBirds.first().evaluate((element) => Number(getComputedStyle(element).opacity)),
@@ -139,6 +151,8 @@ for (const viewport of [
     expect(transitionFrame.left).toBeLessThan(viewport.width)
     expect(transitionFrame.bottom).toBeGreaterThan(0)
     expect(transitionFrame.top).toBeLessThan(viewport.height)
+    await qualityCloseup.click()
+    await expect(page.locator('#amap-habitat-map')).toHaveAttribute('data-closeup-wetland-id', 'w16', { timeout: 25000 })
     await expect(detail.locator('.habitat-bird-section > header')).toContainText('在这里的鸟')
     await expect(detail.locator('.habitat-role-summary')).toContainText('繁殖')
     await expect(detail.locator('.habitat-role-summary')).toContainText('越冬')
@@ -174,14 +188,14 @@ for (const viewport of [
     await expect.poll(() => page.evaluate(() => window.__mapApp.state.view)).toBe('bird')
     await expect(page.locator('#bird-detail-panel')).toContainText('大天鹅')
     await expect(page.locator('#sidebar-breadcrumb-label')).toContainText('青海湖')
-    await page.locator('#sidebar-breadcrumb-back').click()
+    await page.locator('#expand-views').click()
     await expect.poll(() => page.evaluate(() => window.__mapApp.state.selectedWetland)).toBe('w16')
     await expect(page.locator('#detail-panel')).toContainText('青海湖')
     expect(await page.evaluate(() => window.__amapHabitatInstances.length)).toBe(1)
 
-    await page.locator('#exit-habitat-closeup').click()
+    await expect.poll(() => page.evaluate(() => window.__mapApp.state.habitatQualitySiteId)).toBe('w16')
     await expect.poll(() => page.evaluate(() => window.__mapApp.state.habitatCloseupActive)).toBe(false)
-    await expect(page.locator('.map-stage')).not.toHaveClass(/habitat-closeup-mode/)
+    await expect(page.locator('.map-stage')).toHaveClass(/habitat-quality-mode/)
 
     await page.waitForTimeout(900)
     await page.locator('.wetland-w19 .wetland-button').evaluate((button) => button.click())
@@ -214,7 +228,9 @@ test('a non-featured habitat never initializes AMap close-up resources', async (
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' })
   await enterMap(page)
   await enterHabitatView(page)
-  await page.locator('.wetland-w01 .wetland-button').click({ force: true })
+  const w01Button = page.locator('.wetland-w01 .wetland-button')
+  await w01Button.focus()
+  await page.keyboard.press('Enter')
   await expect(page.locator('#detail-panel')).toBeVisible()
   await expect.poll(() => page.evaluate(() => window.__mapApp.state.habitatCloseupActive)).toBe(false)
   expect(await page.evaluate(() => window.__amapHabitatInstances.length)).toBe(0)

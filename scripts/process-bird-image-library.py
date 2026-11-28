@@ -15,7 +15,9 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageChops, ImageOps
+from scipy import ndimage
 
 try:
     from rembg import new_session, remove
@@ -136,20 +138,79 @@ def alpha_bbox(image: Image.Image):
     return alpha.getbbox()
 
 
+def has_white_plate(image: Image.Image) -> bool:
+    """Detect a composited white plate inside an already-RGBA image.
+
+    Alpha alone is not proof that the background was removed: several raw3
+    files carry a transparent page margin around an opaque white rectangle.
+    Such a plate produces long, perfectly straight 0 -> 255 alpha edges, while
+    real feathers never do.  A 300 px threshold is well above the longest
+    straight edge produced by plumage in this library (observed < 130 px).
+    """
+    alpha = np.asarray(image.convert("RGBA"))[:, :, 3].astype(np.int16)
+    if alpha.size == 0:
+        return False
+    longest = 0
+    longest = max(longest, int(((alpha[:, 1:] >= 245) & (alpha[:, :-1] <= 10)).sum(axis=0).max()))
+    longest = max(longest, int(((alpha[:, :-1] >= 245) & (alpha[:, 1:] <= 10)).sum(axis=0).max()))
+    longest = max(longest, int(((alpha[1:, :] >= 245) & (alpha[:-1, :] <= 10)).sum(axis=1).max()))
+    longest = max(longest, int(((alpha[:-1, :] >= 245) & (alpha[1:, :] <= 10)).sum(axis=1).max()))
+    return longest > 300
+
+
+def remove_border_white(image: Image.Image) -> Image.Image:
+    """Delete near-white paper reachable from the canvas border.
+
+    White plumage enclosed by the subject is never reachable through the
+    transparent outside margin, so it is preserved.
+    """
+    array = np.array(image.convert("RGBA"))
+    alpha = array[:, :, 3]
+    rgb = array[:, :, :3].astype(np.int16)
+    very_light = (rgb.min(axis=2) >= 244) & ((rgb.max(axis=2) - rgb.min(axis=2)) <= 8) & (alpha > 24)
+    passable = very_light | (alpha <= 24)
+    labels, _ = ndimage.label(passable)
+    border = set(labels[0, :]) | set(labels[-1, :]) | set(labels[:, 0]) | set(labels[:, -1])
+    hit = np.isin(labels, list(border)) & very_light
+    if hit.any():
+        array[hit, 3] = 0
+        image = Image.fromarray(array, "RGBA")
+    return image
+
+
+def keep_largest_component(image: Image.Image) -> Image.Image:
+    """Drop detached specks left by the matting model, keep separated feathers."""
+    array = np.array(image.convert("RGBA"))
+    alpha = array[:, :, 3]
+    labels, count = ndimage.label(alpha > 12)
+    if count <= 1:
+        return image
+    sizes = ndimage.sum(alpha > 12, labels, range(1, count + 1))
+    subject = int(sizes.max())
+    tiny = np.isin(labels, [i + 1 for i, size in enumerate(sizes) if size < subject * 0.0005])
+    if tiny.any():
+        array[tiny, 3] = 0
+        image = Image.fromarray(array, "RGBA")
+    return image
+
+
 def remove_background(image: Image.Image, session):
-    if image.mode in ("RGBA", "LA") and alpha_bbox(image):
-        return image.convert("RGBA")
-    if remove and session:
-        return remove(image.convert("RGBA"), session=session).convert("RGBA")
-    # Conservative offline fallback for plain white backgrounds.
     rgba = image.convert("RGBA")
-    pixels = []
-    for r, g, b, _ in rgba.getdata():
-        distance = max(r, g, b) - min(r, g, b)
-        alpha = 0 if r > 246 and g > 246 and b > 246 else 255
-        pixels.append((r, g, b, alpha if distance > 6 or alpha else 0))
-    rgba.putdata(pixels)
-    return rgba
+    # Keep an existing cutout only when it is genuinely background-free.
+    if alpha_bbox(rgba) and not has_white_plate(rgba):
+        return rgba
+    if remove and session:
+        rgba = remove(rgba.convert("RGB"), session=session, post_process_mask=True).convert("RGBA")
+    else:
+        # Conservative offline fallback for plain white backgrounds.
+        pixels = []
+        for r, g, b, _ in rgba.getdata():
+            distance = max(r, g, b) - min(r, g, b)
+            alpha = 0 if r > 246 and g > 246 and b > 246 else 255
+            pixels.append((r, g, b, alpha if distance > 6 or alpha else 0))
+        rgba.putdata(pixels)
+    rgba = remove_border_white(rgba)
+    return keep_largest_component(rgba)
 
 
 def normalize(source: Path, destination: Path, flip: bool, session):
@@ -227,7 +288,13 @@ def main(clean_raw3: bool):
     STAGING.mkdir(parents=True)
     TRANSPARENT.mkdir(parents=True, exist_ok=True)
     CATALOG.mkdir(parents=True, exist_ok=True)
-    session = new_session("u2net_human_seg") if new_session else None
+    if new_session:
+        try:
+            session = new_session("bria-rmbg")
+        except Exception:
+            session = new_session("u2net")
+    else:
+        session = None
     manifest_entries = {}
     audit = []
     for catalog_id in sorted(entries):
