@@ -8,7 +8,7 @@
 ## 下载安装（平板端）
 
 1. 打开 [Releases](../../releases/latest) 页面；
-2. 下载 `万羽归澜_平板横屏高清图标版_v1.0.3.apk`；
+2. 下载 `wanyu-gulan-tablet-landscape-v1.0.3.apk`；
 3. 在平板上允许「安装未知来源应用」后安装；
 4. 首次打开请横屏使用（应用已锁定横屏，无需手动旋转）。
 
@@ -30,7 +30,7 @@
 校验安装包完整性（Windows PowerShell）：
 
 ```powershell
-Get-FileHash .\万羽归澜_平板横屏高清图标版_v1.0.3.apk -Algorithm SHA256
+Get-FileHash .\wanyu-gulan-tablet-landscape-v1.0.3.apk -Algorithm SHA256
 ```
 
 ## 功能模块
